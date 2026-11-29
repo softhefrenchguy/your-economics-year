@@ -1,4 +1,18 @@
 {
+  "https://lsesueconsoc.org/wp-content/uploads/2025/08/The-Undergraduate-Policy-Competition-Information-Pack-2025.pdf": {
+    "state": "failing",
+    "reason": "Cloudflare check; copy-paste not completed",
+    "failures": 1,
+    "since": "2026-11-29",
+    "lastTried": "2026-11-29"
+  },
+  "https://lsesueconsoc.org/wp-content/uploads/2026/07/LSESU-Economics-Society-Essay-Competition-2026-Guide-inc.-v3.pdf": {
+    "state": "failing",
+    "reason": "Cloudflare check; copy-paste not completed",
+    "failures": 1,
+    "since": "2026-11-29",
+    "lastTried": "2026-11-29"
+  },
   "https://www.london.ac.uk/study/taster-courses-schools/migration-economic-problem-economic-opportunity-bk30472": {
     "state": "dead",
     "reason": "page not found (404) — the link is dead, the entry needs a new URL",

@@ -98,5 +98,85 @@
     "status": "declined",
     "date": "2026-11-15",
     "name": "Does Personal Independence Payment need reform?"
+  },
+  "https://www.lsesuesec.org/essay-en/": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "Essay Competition (ASEEDER partnership)"
+  },
+  "https://www.resolutionfoundation.org/events/degrees-of-separation/": {
+    "status": "failed-validation",
+    "date": "2026-11-29",
+    "name": "Degrees of separation"
+  },
+  "https://www.resolutionfoundation.org/events/care-package/": {
+    "status": "failed-validation",
+    "date": "2026-11-29",
+    "name": "Care package"
+  },
+  "https://www.resolutionfoundation.org/events/work-in-progress/": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "Work in progress"
+  },
+  "https://www.resolutionfoundation.org/events/the-big-baby-bust/": {
+    "status": "failed-validation",
+    "date": "2026-11-29",
+    "name": "The big baby bust"
+  },
+  "https://www.resolutionfoundation.org/events/pleasing-people-and-satisfying-markets/": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "Pleasing people and satisfying markets"
+  },
+  "https://www.gresham.ac.uk/schools-and-colleges/young-orator-year": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "Young Orator of the Year Competition"
+  },
+  "https://www.lse.ac.uk/study-at-lse/undergraduate/widening-participation/activities/lse-springboard-years-12-13": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "LSE Springboard: Year 12"
+  },
+  "https://www.lse.ac.uk/study-at-lse/undergraduate/widening-participation/activities/lse-thrive-years-12-13": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "LSE Thrive: Year 12"
+  },
+  "https://www.lse.ac.uk/study-at-lse/undergraduate/widening-participation/activities/lse-empower-year-12": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "LSE Empower: Year 12"
+  },
+  "https://www.lse.ac.uk/study-at-lse/undergraduate/widening-participation/activities/lse-explore-year-12": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "LSE Explore: Year 12"
+  },
+  "https://www.ucl.ac.uk/engage/events/2026/nov/stepping-your-study-skills-2026": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "Stepping Up Your Study Skills 2026"
+  },
+  "https://www.ucl.ac.uk/engage/events/2026/nov/experience-ucl-2026-27": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "Experience UCL 2026-27"
+  },
+  "https://www.ucl.ac.uk/engage/events/2027/jan/ucl-expand-2027": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "UCL Expand 2027"
+  },
+  "https://www.ucl.ac.uk/engage/events/2027/apr/bring-your-family-university-days-2027": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "Bring your family to university days 2027"
+  },
+  "https://www.qmul.ac.uk/outreach/access-programmes/access-to-queen-mary/": {
+    "status": "declined",
+    "date": "2026-11-29",
+    "name": "Access to Queen Mary - 18-month programme with contextual offer"
   }
 }

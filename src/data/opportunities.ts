@@ -2041,4 +2041,39 @@ export const opportunities: Opportunity[] = [
     officialUrl: "https://www.lse.ac.uk/events/cooperatives",
     dateConfidence: "confirmed",
   }),
+  entry("queen-mary-university-of-london-queen-mary-futures-economics", {
+    name: "Queen Mary Futures - Economics and Finance strand",
+    provider: "Queen Mary University of London",
+    type: "Taster / event",
+    subjects: [
+      "Economics"
+    ],
+    topics: [
+      "Economics",
+      "Finance"
+    ],
+    yearGroups: [
+      "Year 12"
+    ],
+    location: "London",
+    deliveryMode: "in-person",
+    ukWide: false,
+    minAge: null,
+    maxAge: null,
+    costType: "free",
+    applicationsOpen: "2027-02",
+    status: "open",
+    recurring: true,
+    eligibilitySummary: "Year 12 students meeting at least one Widening Participation criterion and studying subjects relevant to Economics and Finance entry requirements.",
+    eligibilityDetails: "Students must meet the programme's core requirements as well as at least one Widening Participation criterion, and should be studying subjects/qualifications that would make them eligible for the Economics and Finance course entry requirements at Queen Mary.",
+    description: "Queen Mary Futures is a widening participation programme for Year 12 students offering a subject taster in Economics and Finance, run as a series of after-school sessions on the Mile End campus, designed to give insight into university-level study of the subject.",
+    whyRelevant: "If you're interested in studying Economics or Finance at university, this programme gives you a taste of what university-level study in the subject involves, run directly by a London university's Economics and Finance department.",
+    officialUrl: "https://www.qmul.ac.uk/outreach/access-programmes/queen-mary-futures/",
+    sourceLastChecked: "2026-11-29",
+    addedOn: "2026-11-29",
+    requiresTeacher: false,
+    requiresSchoolNomination: false,
+    wideningParticipation: true,
+    dateConfidence: "confirmed"
+  }),
 ];

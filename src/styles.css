@@ -368,6 +368,17 @@ mark { color: inherit; background: none; }
 .topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .topics span { padding: 2px 8px; border-radius: 4px; background: var(--wash); color: var(--muted); font-size: 13px; }
 
+/* ---------- Deadline email sign-up ---------- */
+.alerts { display: flex; flex-direction: column; gap: 10px; max-width: 1180px; margin: 56px auto 0; padding: 0 var(--gutter); }
+.alerts h2 { font-family: var(--serif); font-size: 22px; }
+.alerts p { max-width: 62ch; }
+.alerts label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+.alerts-row { display: flex; flex-wrap: wrap; gap: 8px; max-width: 460px; }
+.alerts-row input[type="email"] { flex: 1 1 220px; min-height: 42px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--wash); color: var(--ink); font: inherit; }
+.alerts-row input[type="email"]:focus { outline: none; background: var(--field); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.alerts-note { color: var(--muted); font-size: 13px; }
+.alerts + .footer { margin-top: 32px; }
+
 /* ---------- Footer, toast, phone tab bar ---------- */
 .footer { display: flex; flex-direction: column; gap: 8px; max-width: 1180px; margin: 64px auto 0; padding: 22px var(--gutter) 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
 .footer p { max-width: 82ch; }

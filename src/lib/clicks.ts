@@ -6,12 +6,17 @@ type GoatCounter = { count: (vars: { path: string; title?: string; event?: boole
 
 export const clickPath = (id: string) => `official/${id}`;
 
-export function countOfficialClick(id: string, name: string): void {
+// One GoatCounter event. Used for official-link clicks here and for alert sign-ups (src/lib/alerts.ts).
+export function countEvent(path: string, title: string): void {
   const counter = (globalThis as { goatcounter?: GoatCounter }).goatcounter;
   if (typeof counter?.count !== "function") return;
   try {
-    counter.count({ path: clickPath(id), title: name, event: true });
+    counter.count({ path, title, event: true });
   } catch {
-    // Counting must never get in the way of opening the link.
+    // Counting must never get in the way of what the person was doing.
   }
+}
+
+export function countOfficialClick(id: string, name: string): void {
+  countEvent(clickPath(id), name);
 }

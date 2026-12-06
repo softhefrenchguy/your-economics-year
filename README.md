@@ -100,7 +100,7 @@ The timeline covers all twelve academic-year months, displaying confirmed applic
 
 Teacher actions copy a short message (with the official link) to the clipboard for the student to paste into an email, message or form themselves; nothing is sent automatically.
 
-Reminder buttons save/remove IDs in local storage. No email, push notification, account, backend or background monitoring exists. Storage errors fall back to session state and are explained in the UI. Replace the `ReminderStore` adapter and adjust the UI wording when implementing real notifications later.
+Reminder buttons save/remove IDs in local storage. No email, push notification, account, backend or background monitoring exists. Storage errors fall back to session state and are explained in the UI. The one exception is the weekly deadline email: the sign-up form (`src/components/AlertsSignup.tsx`, `src/lib/alerts.ts`) posts an email address straight to Buttondown, which stores it and sends the email; the site itself stores nothing. Replace the `ReminderStore` adapter and adjust the UI wording when implementing real notifications later.
 
 ## Data honesty
 

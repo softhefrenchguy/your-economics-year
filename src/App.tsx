@@ -32,6 +32,8 @@ import { applyTheme, currentTheme, deviceDark, savedTheme, saveTheme, type Theme
 import { OpportunityDialog } from "./components/OpportunityDialog";
 import { YearPlan } from "./components/YearPlan";
 import { TeacherPage } from "./components/TeacherPage";
+import { AlertsSignup } from "./components/AlertsSignup";
+import { alertsEnabled } from "./lib/alerts";
 
 type View = "browse" | "year" | "read" | "teachers";
 const views: { id: View; label: string; icon: IconName }[] = [
@@ -458,6 +460,8 @@ export default function App() {
 
         {view === "teachers" && <TeacherPage opportunities={live} today={today} onPrint={setPrintTerm} />}
 
+        <AlertsSignup />
+
         <footer className="footer">
           <p>
             What's open, not open yet and closed is worked out live from today's date ({formatDate(today, true)}). Each listing
@@ -523,8 +527,18 @@ export default function App() {
           <p>
             Everything you save, in the order you need to act, with a button to put the dates in your own calendar. Tick
             things off and jot down what you got from them, ready for your personal statement. When something you saved
-            gets this year's dates, it tells you. It's all kept in this browser on this device: no account, no emails.
+            gets this year's dates, it tells you. It's all kept in this browser on this device: no account, and saving something never emails you.
           </p>
+          {alertsEnabled() && (
+            <>
+              <h3>Deadlines by email</h3>
+              <p>
+                If you sign up at the bottom of the page, you get one email a week with what's closing soon and what
+                has just opened. That is the only thing that is ever emailed, and only if you ask for it. We keep your
+                email address and nothing else, and you can unsubscribe from any email.
+              </p>
+            </>
+          )}
           <h3>Sending things to your teacher</h3>
           <p>
             Some opportunities need your school to sign you up. “Copy message for my teacher” copies a short message

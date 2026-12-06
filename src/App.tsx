@@ -33,6 +33,8 @@ import { YearPlan } from "./components/YearPlan";
 import { TeacherPage } from "./components/TeacherPage";
 import { AlertsSignup } from "./components/AlertsSignup";
 import { HomePage } from "./components/HomePage";
+import { GetStarted } from "./components/GetStarted";
+import { startStore, wantStore, type StartChoices } from "./lib/start";
 import { AboutPage, ContactPage, PrivacyPage } from "./components/InfoPages";
 import { SiteFooter } from "./components/SiteFooter";
 import { PageLink } from "./components/PageLink";
@@ -63,6 +65,9 @@ export default function App() {
   const [progress, setProgress] = useState<ProgressMap>(() => progressStore.load());
   const [readProgress, setReadProgress] = useState<ProgressMap>(() => readStore.load());
   const [seen, setSeen] = useState<Seen>(() => seenStore.load());
+  // Get started: the answers, and the reading list it begins. Both stay on this device.
+  const [choices, setChoices] = useState<StartChoices>(() => startStore.load());
+  const [wanted, setWanted] = useState<string[]>(() => wantStore.load());
   // Chrome and Edge offer their own install prompt; we keep it for the button in About.
   const [installPrompt, setInstallPrompt] = useState<{ prompt: () => Promise<void> } | null>(null);
   const [selected, setSelected] = useState<Opportunity | null>(null);
@@ -255,6 +260,15 @@ export default function App() {
         : "This browser won't store your list, so it'll only last until you close the tab.",
     );
   }
+  function updateChoices(next: StartChoices) {
+    setChoices(next);
+    startStore.save(next);
+  }
+  function toggleWanted(id: string) {
+    const next = wanted.includes(id) ? wanted.filter((entry) => entry !== id) : [...wanted, id];
+    setWanted(next);
+    if (!wantStore.save(next)) setToast("This browser won't store your list, so it'll only last until you close the tab.");
+  }
   function go(next: View) {
     setView(next);
     pushPage(next, null);
@@ -315,6 +329,20 @@ export default function App() {
 
       <main id="main">
         {view === "home" && <HomePage items={live} today={today} saved={saved} onOpen={openListing} onSave={toggleSaved} onGo={go} />}
+        {view === "start" && (
+          <GetStarted
+            items={live}
+            today={today}
+            saved={saved}
+            wanted={wanted}
+            choices={choices}
+            onChoices={updateChoices}
+            onOpen={openListing}
+            onSave={toggleSaved}
+            onWant={toggleWanted}
+            onGo={go}
+          />
+        )}
         {view === "about" && <AboutPage onGo={go} onInstall={install} />}
         {view === "privacy" && <PrivacyPage />}
         {view === "contact" && <ContactPage onGo={go} />}
@@ -488,7 +516,9 @@ export default function App() {
           />
         )}
 
-        {view === "read" && <ReadListen progress={readProgress} today={today} onProgress={updateRead} />}
+        {view === "read" && (
+          <ReadListen progress={readProgress} today={today} onProgress={updateRead} wanted={wanted} onWant={toggleWanted} />
+        )}
 
         {view === "teachers" && <TeacherPage opportunities={live} today={today} onPrint={setPrintTerm} />}
 

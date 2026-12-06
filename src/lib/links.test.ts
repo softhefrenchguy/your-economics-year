@@ -11,6 +11,7 @@ describe("page addresses", () => {
     expect(at("/about/index.html")).toBe("about");
     expect(at("/your-year/")).toBe("year");
     expect(at("/privacy/")).toBe("privacy");
+    expect(at("/start/")).toBe("start");
   });
 
   it("sends an address it doesn't know to the home page", () => {

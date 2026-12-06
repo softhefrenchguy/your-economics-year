@@ -14,6 +14,7 @@ export function listingIdFromUrl(search: string): string | null {
 // Each page and the folder it lives in. Keep in step with the list in vite.config.ts.
 export const pagePaths = {
   home: "",
+  start: "start/",
   browse: "opportunities/",
   year: "your-year/",
   read: "read/",
@@ -84,6 +85,7 @@ export const listingWasPushed = () => Boolean((window.history.state as { listing
 // What the browser tab says on each page.
 export const pageTitles: Record<ViewId, string> = {
   home: "Your Economics Year · Year 12 Economics opportunities",
+  start: "Get started · Your Economics Year",
   browse: "Opportunities · Your Economics Year",
   year: "Your year · Your Economics Year",
   read: "Read & listen · Your Economics Year",

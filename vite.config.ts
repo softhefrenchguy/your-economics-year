@@ -7,7 +7,7 @@ import react from "@vitejs/plugin-react";
 // so after the build a copy of index.html goes into a folder for each page, and into 404.html so
 // an address that doesn't exist still opens the site (which then shows the home page).
 // Keep this list in step with pagePaths in src/lib/links.ts.
-const pageFolders = ["opportunities", "your-year", "read", "teachers", "about", "privacy", "contact"];
+const pageFolders = ["start", "opportunities", "your-year", "read", "teachers", "about", "privacy", "contact"];
 function pageCopies(): Plugin {
   return {
     name: "page-copies",

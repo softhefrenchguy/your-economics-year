@@ -9,10 +9,10 @@ type Go = (view: ViewId) => void;
 // About: what the site is, how the dates are kept honest, and how each part works.
 export function AboutPage({ onGo, onInstall }: { onGo: Go; onInstall: (() => void) | null }) {
   return (
-    <article className="page">
+    <article className="doc">
       <p className="eyebrow">About</p>
       <h1>What this is</h1>
-      <p className="page-lead">
+      <p className="doc-lead">
         This is a list of things Year 12 students can do outside lessons if they're thinking about economics at
         university. It covers competitions, lectures, tasters, summer schools and work experience, sorted by date.
       </p>
@@ -105,10 +105,10 @@ export function AboutPage({ onGo, onInstall }: { onGo: Go; onInstall: (() => voi
 // src/lib/*Store (what is saved on the device) and the Buttondown settings before changing it.
 export function PrivacyPage() {
   return (
-    <article className="page">
+    <article className="doc">
       <p className="eyebrow">Privacy</p>
       <h1>Privacy</h1>
-      <p className="page-lead">
+      <p className="doc-lead">
         You can use the whole site without telling us who you are. There are no accounts and no cookies.{" "}
         {alertsEnabled() &&
           "The only personal information we hold is your email address, and we only have it if you sign up for the weekly email or write to us."}
@@ -123,8 +123,8 @@ export function PrivacyPage() {
 
       <h2>What stays on your device</h2>
       <p>
-        What you save, what you tick off, your notes, your reminders, light or dark mode and the date of your last
-        visit are kept in this browser, on this device. They are never sent to us, so we can't see them. Clearing this
+        What you save, what you tick off, your notes, your reading list, your answers in Get started, light or dark
+        mode and the date of your last visit are kept in this browser, on this device. They are never sent to us, so we can't see them. Clearing this
         site's data in your browser removes them.
       </p>
 
@@ -173,17 +173,17 @@ export function PrivacyPage() {
         </a>
         .
       </p>
-      <p className="page-updated">Last updated 6 December 2026.</p>
+      <p className="doc-updated">Last updated 6 December 2026.</p>
     </article>
   );
 }
 
 export function ContactPage({ onGo }: { onGo: Go }) {
   return (
-    <article className="page">
+    <article className="doc">
       <p className="eyebrow">Contact</p>
       <h1>Get in touch</h1>
-      <p className="page-lead">
+      <p className="doc-lead">
         Email <a href={contactLink()}>{CONTACT_EMAIL}</a> and it reaches {RUN_BY}, who runs the site.
       </p>
 

@@ -49,12 +49,12 @@ export function HomePage({
           link to the official page. It's free and you don't need an account.
         </p>
         <div className="hero-actions">
-          <PageLink to="browse" onGo={onGo} className="btn btn-ink btn-big">
-            Browse opportunities <Icon name="arrow" size={16} />
+          <PageLink to="start" onGo={onGo} className="btn btn-ink btn-big">
+            Get started <Icon name="arrow" size={16} />
           </PageLink>
-          <a className="btn btn-plain btn-big" href="#how">
-            How it works
-          </a>
+          <PageLink to="browse" onGo={onGo} className="btn btn-plain btn-big">
+            Browse opportunities
+          </PageLink>
         </div>
         <dl className="stats">
           <div>

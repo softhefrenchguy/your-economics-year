@@ -28,11 +28,19 @@ function usePreview(): number {
   return narrow ? 2 : 4;
 }
 
-type Track = { progress: ProgressMap; today: string; onProgress: (id: string, entry: Progress) => void };
+type Track = {
+  progress: ProgressMap;
+  today: string;
+  onProgress: (id: string, entry: Progress) => void;
+  // What the student wants to get to (not the same as done).
+  wanted: string[];
+  onWant: (id: string) => void;
+};
 
 function Card({ item, track }: { item: Resource; track: Track }) {
   const entry = track.progress[item.id];
   const done = entry?.done ?? false;
+  const wanted = track.wanted.includes(item.id);
   return (
     <article className={`resource ${done ? "is-done" : ""}`}>
       <div className="resource-kind" aria-hidden="true">
@@ -54,6 +62,12 @@ function Card({ item, track }: { item: Resource; track: Track }) {
             </a>
           ) : (
             <span className="resource-library">Ask your school or local library</span>
+          )}
+          {!done && (
+            <button className={`resource-done ${wanted ? "is-want" : ""}`} aria-pressed={wanted} onClick={() => track.onWant(item.id)}>
+              <Icon name="bookmark" size={14} /> {wanted ? "On my list" : "Add to my list"}
+              <span className="sr-only">: {item.title}</span>
+            </button>
           )}
           <button
             className={`resource-done ${done ? "is-on" : ""}`}
@@ -123,6 +137,7 @@ export function ReadListen(track: Track) {
   const shown = kinds.filter((k) => !kind || k.id === kind);
   const count = (id: ResourceKind | null) => resources.filter((item) => !id || item.kind === id).length;
   const doneCount = resources.filter((item) => track.progress[item.id]?.done).length;
+  const list = resources.filter((item) => track.wanted.includes(item.id) && !track.progress[item.id]?.done);
 
   return (
     <div className="page">
@@ -145,6 +160,19 @@ export function ReadListen(track: Track) {
         ))}
       </div>
       <div className="page-list">
+        {list.length > 0 && (
+          <section className="list-section" aria-labelledby="read-mine">
+            <header className="section-head">
+              <h2 id="read-mine">Your list</h2>
+              <span>{list.length}</span>
+            </header>
+            <div className="resource-grid">
+              {list.map((item) => (
+                <Card key={item.id} item={item} track={track} />
+              ))}
+            </div>
+          </section>
+        )}
         {shown.map((k) => (
           <KindSection key={k.id} kind={k} full={kind !== null} track={track} />
         ))}

@@ -1,6 +1,6 @@
-// Light or dark. Until someone taps the switch the site follows the device; after that it
-// keeps their choice in this browser. index.html applies the same rule before the page draws,
-// so it never flashes the wrong colours: keep the two in step.
+// Light or dark. The site is light (the paper it is designed around) unless someone taps the
+// switch; their choice is kept in this browser. index.html applies the same rule before the
+// page draws, so it never flashes the wrong colours: keep the two in step.
 export type Theme = "light" | "dark";
 
 const key = "your-economics-year:theme:v1";
@@ -24,12 +24,10 @@ export function saveTheme(theme: Theme) {
   }
 }
 
-export const deviceDark = () => window.matchMedia("(prefers-color-scheme: dark)");
-
 export function currentTheme(): Theme {
   const shown = document.documentElement.dataset.theme;
   if (shown === "light" || shown === "dark") return shown;
-  return savedTheme() ?? (deviceDark().matches ? "dark" : "light");
+  return savedTheme() ?? "light";
 }
 
 export function applyTheme(theme: Theme) {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { opportunities } from "./data/opportunities";
 import type { Opportunity } from "./types/opportunity";
 import {
@@ -6,7 +6,6 @@ import {
   currentAcademicYear,
   emptyFilters,
   filterOpportunities,
-  formatDate,
   kindOf,
   kindOptions,
   prioritiseFree,
@@ -21,7 +20,7 @@ import type { Progress, ProgressMap } from "./lib/plan";
 import { todayISO } from "./lib/clock";
 import { reminderStore } from "./lib/reminders";
 import { freshListings, recordVisit, visitStore } from "./lib/fresh";
-import { listingIdFromUrl, listingUrl, listingWasPushed, pushPage, replacePage, siteUrl, viewFromUrl, type ViewId } from "./lib/links";
+import { listingIdFromUrl, listingUrl, listingWasPushed, pageTitles, pushPage, replacePage, siteUrl, viewFromLocation, type ViewId } from "./lib/links";
 import type { Term } from "./lib/terms";
 import { TermSheet } from "./components/TermSheet";
 import { ReadListen } from "./components/ReadListen";
@@ -33,13 +32,15 @@ import { OpportunityDialog } from "./components/OpportunityDialog";
 import { YearPlan } from "./components/YearPlan";
 import { TeacherPage } from "./components/TeacherPage";
 import { AlertsSignup } from "./components/AlertsSignup";
-import { alertsEnabled } from "./lib/alerts";
-import { PrivacySheet } from "./components/PrivacySheet";
-import { contactLink, PRIVACY_HASH, privacyRequested, RUN_BY, wrongDateLink } from "./lib/contact";
+import { HomePage } from "./components/HomePage";
+import { AboutPage, ContactPage, PrivacyPage } from "./components/InfoPages";
+import { SiteFooter } from "./components/SiteFooter";
+import { PageLink } from "./components/PageLink";
 
 type View = ViewId;
+// The pages in the main menu. The wordmark is the way home on a computer; phones get a Home tab.
 const views: { id: View; label: string; icon: IconName }[] = [
-  { id: "browse", label: "Browse", icon: "home" },
+  { id: "browse", label: "Opportunities", icon: "search" },
   { id: "year", label: "Your year", icon: "calendar" },
   { id: "read", label: "Read & listen", icon: "headphones" },
   { id: "teachers", label: "Teachers", icon: "mail" },
@@ -54,7 +55,7 @@ const statuses: { id: BrowseTab; label: string; line: string }[] = [
 ];
 
 export default function App() {
-  const [view, setView] = useState<View>(() => viewFromUrl(window.location.search));
+  const [view, setView] = useState<View>(() => viewFromLocation(window.location));
   const [status, setStatus] = useState<BrowseTab>("open");
   const [filters, setFilters] = useState<FilterState>(emptyFilters);
   const [newOnly, setNewOnly] = useState(false);
@@ -67,12 +68,10 @@ export default function App() {
   const [selected, setSelected] = useState<Opportunity | null>(null);
   const [printTerm, setPrintTerm] = useState<Term | null>(null);
   const [toast, setToast] = useState("");
-  const [about, setAbout] = useState(false);
   // Phones only: the chart starts folded away so the listings are on the first screen.
   const [chartOpen, setChartOpen] = useState(false);
   // Phones only: the filters fold behind one button so search and the tabs come first.
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const aboutDialog = useRef<HTMLDialogElement>(null);
   // Light or dark: light until the switch is used (see src/lib/theme.ts).
   const [theme, setTheme] = useState<Theme>(currentTheme);
   useEffect(() => applyTheme(theme), [theme]);
@@ -151,7 +150,7 @@ export default function App() {
     const item = withEffectiveStatus(opportunities, today).find((entry) => entry.id === id);
     if (item) setSelected(item);
     else {
-      replacePage(viewFromUrl(window.location.search), null);
+      replacePage(viewFromLocation(window.location), null);
       setToast("That listing isn't on the site any more. Here's everything that's on now.");
     }
   }, [today]);
@@ -159,21 +158,21 @@ export default function App() {
   useEffect(() => {
     const follow = () => {
       const id = listingIdFromUrl(window.location.search);
-      setView(viewFromUrl(window.location.search));
+      setView(viewFromLocation(window.location));
       setSelected(id ? (withEffectiveStatus(opportunities, today).find((entry) => entry.id === id) ?? null) : null);
     };
     window.addEventListener("popstate", follow);
     return () => window.removeEventListener("popstate", follow);
   }, [today]);
-  // The browser tab is named after the open listing, so a bookmark or a history entry says what it is.
+  // An address in the old style (?view=year, #privacy, a bare ?listing=) is rewritten to the page's own.
   useEffect(() => {
-    if (!selected) return;
-    const title = document.title;
-    document.title = `${selected.name} · Your Economics Year`;
-    return () => {
-      document.title = title;
-    };
-  }, [selected]);
+    replacePage(viewFromLocation(window.location), listingIdFromUrl(window.location.search));
+  }, []);
+  // The browser tab is named after the page, or the open listing, so a bookmark or a history
+  // entry says what it is.
+  useEffect(() => {
+    document.title = selected ? `${selected.name} · Your Economics Year` : pageTitles[view];
+  }, [selected, view]);
   function openListing(item: Opportunity) {
     setSelected(item);
     pushPage(view, item.id);
@@ -242,27 +241,6 @@ export default function App() {
       window.removeEventListener("appinstalled", installed);
     };
   }, []);
-  useEffect(() => {
-    if (about) aboutDialog.current?.showModal();
-    else aboutDialog.current?.close();
-  }, [about]);
-  // The privacy note has its own address (#privacy), so it can be linked to from anywhere.
-  const [privacy, setPrivacy] = useState(() => privacyRequested(window.location.hash));
-  useEffect(() => {
-    const read = () => setPrivacy(privacyRequested(window.location.hash));
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
-  }, []);
-  function openPrivacy() {
-    setAbout(false);
-    if (!privacyRequested(window.location.hash)) window.history.replaceState(window.history.state, "", PRIVACY_HASH);
-    setPrivacy(true);
-  }
-  function closePrivacy() {
-    if (privacyRequested(window.location.hash))
-      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
-    setPrivacy(false);
-  }
 
   function toggleSaved(id: string) {
     const removing = saved.includes(id);
@@ -282,6 +260,12 @@ export default function App() {
     pushPage(next, null);
     window.scrollTo({ top: 0 });
   }
+  const install = installPrompt
+    ? async () => {
+        await installPrompt.prompt();
+        setInstallPrompt(null);
+      }
+    : null;
   const listProps = { today, saved, onOpen: openListing, onSave: toggleSaved };
   function updateProgress(id: string, entry: Progress) {
     const next = { ...progress, [id]: entry };
@@ -301,21 +285,23 @@ export default function App() {
       </a>
       <header className="masthead">
         <div className="masthead-inner">
-          <button className="wordmark" onClick={() => { go("browse"); setStatus("open"); }}>
+          <PageLink to="home" onGo={go} className="wordmark">
             Your Economics Year
-          </button>
+          </PageLink>
           <nav className="topnav" aria-label="Main">
             {views.map((v) => (
-              <button key={v.id} aria-current={view === v.id ? "page" : undefined} onClick={() => go(v.id)}>
+              <PageLink key={v.id} to={v.id} onGo={go} current={view === v.id}>
                 {v.label}
                 {v.id === "year" && saved.length > 0 && <span className="count">{saved.length}</span>}
-              </button>
+              </PageLink>
             ))}
-            <button onClick={() => setAbout(true)}>About</button>
+            <PageLink to="about" onGo={go} current={view === "about"}>
+              About
+            </PageLink>
           </nav>
-          <button className="about-link" onClick={() => setAbout(true)}>
+          <PageLink to="about" onGo={go} className="about-link" current={view === "about"}>
             About
-          </button>
+          </PageLink>
           <button
             className="theme-btn"
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
@@ -328,6 +314,11 @@ export default function App() {
       </header>
 
       <main id="main">
+        {view === "home" && <HomePage items={live} today={today} saved={saved} onOpen={openListing} onSave={toggleSaved} onGo={go} />}
+        {view === "about" && <AboutPage onGo={go} onInstall={install} />}
+        {view === "privacy" && <PrivacyPage />}
+        {view === "contact" && <ContactPage onGo={go} />}
+
         {view === "browse" && (
           <div className="paper">
             <aside className="lead-col">
@@ -503,30 +494,20 @@ export default function App() {
 
         <AlertsSignup />
 
-        <footer className="footer">
-          <p>
-            What's open, not open yet and closed is worked out live from today's date ({formatDate(today, true)}). Each listing
-            shows when it was last checked against its official page, which always has the final word.
-          </p>
-          <p>
-            Independent and student-built, run by {RUN_BY}. Not affiliated with any organiser listed here.
-          </p>
-          <nav className="footer-links" aria-label="About this site">
-            <button onClick={() => setAbout(true)}>About</button>
-            <button onClick={openPrivacy}>Privacy</button>
-            <a href={contactLink()}>Contact</a>
-            <a href={wrongDateLink()}>Report a wrong date</a>
-          </nav>
-        </footer>
+        <SiteFooter today={today} onGo={go} />
       </main>
 
       <nav className="tabbar" aria-label="Main">
+        <PageLink to="home" onGo={go} current={view === "home"}>
+          <Icon name="home" size={21} />
+          <span>Home</span>
+        </PageLink>
         {views.map((v) => (
-          <button key={v.id} aria-current={view === v.id ? "page" : undefined} onClick={() => go(v.id)}>
+          <PageLink key={v.id} to={v.id} onGo={go} current={view === v.id}>
             <Icon name={v.icon} size={21} />
-            <span>{v.label}</span>
+            <span>{v.id === "browse" ? "Browse" : v.label}</span>
             {v.id === "year" && saved.length > 0 && <span className="dot">{saved.length}</span>}
-          </button>
+          </PageLink>
         ))}
       </nav>
 
@@ -540,93 +521,6 @@ export default function App() {
         />
       )}
       {printTerm && <TermSheet items={live} term={printTerm} today={today} siteUrl={siteUrl()} />}
-      <PrivacySheet open={privacy} onClose={closePrivacy} />
-
-      <dialog
-        ref={aboutDialog}
-        className="sheet"
-        aria-labelledby="about-title"
-        onCancel={() => setAbout(false)}
-        onClick={(event) => {
-          if (event.target === aboutDialog.current) setAbout(false);
-        }}
-      >
-        <div className="sheet-inner">
-          <button className="sheet-close" aria-label="Close" onClick={() => setAbout(false)}>
-            <Icon name="close" />
-          </button>
-          <h2 id="about-title">What this is</h2>
-          <p>
-            Real things to do beyond the classroom for Year 12 students thinking about Economics at university:
-            competitions, lectures, tasters, summer schools and work experience, in date order.
-          </p>
-          <h3>Where the information comes from</h3>
-          <p>
-            Every listing links to its organiser's official page and shows when it was last checked. When next
-            year's dates aren't out yet, you'll see last year's month, clearly marked "last year". Nothing is guessed,
-            and the chart counts only real dates.
-          </p>
-          <h3>Open now and Not open yet</h3>
-          <p>
-            <strong>Open now:</strong> apply, sign up or turn up now. <strong>Not open yet:</strong> everything coming
-            up, in the order it opens. A card saying <strong>“Opens”</strong> has a confirmed date. A card saying{" "}
-            <strong>“not announced yet”</strong> ran last year and hasn't published this year's dates, so it shows last
-            year's date, marked “last yr”.
-          </p>
-          <h3>Your year</h3>
-          <p>
-            Everything you save, in the order you need to act, with a button to put the dates in your own calendar. Tick
-            things off and jot down what you got from them, ready for your personal statement. When something you saved
-            gets this year's dates, it tells you. It's all kept in this browser on this device: no account, and saving something never emails you.
-          </p>
-          {alertsEnabled() && (
-            <>
-              <h3>Deadlines by email</h3>
-              <p>
-                If you sign up at the bottom of the page, you get one email a week with what's closing soon and what
-                has just opened. That is the only thing that is ever emailed, and only if you ask for it. We keep your
-                email address and nothing else, and you can unsubscribe from any email.
-              </p>
-            </>
-          )}
-          <h3>Sending things to your teacher</h3>
-          <p>
-            Some opportunities need your school to sign you up. “Copy message for my teacher” copies a short message
-            with the official link for you to paste into an email or chat yourself. Nothing is sent for you.
-          </p>
-          <h3>Read &amp; listen</h3>
-          <p>
-            Books, podcasts, free courses and websites for the weeks between events. Tick off what you've done and add a
-            line on it; it goes in Your year with everything else.
-          </p>
-          <h3>Sharing a listing</h3>
-          <p>
-            Every listing has its own link. Use <strong>Share</strong> in a listing to send it to a friend or post it in a
-            class chat.
-          </p>
-          <h3>For teachers</h3>
-          <p>
-            The Teachers page lists what needs a school to sign students up, and prints a one-page list of what's on each
-            term, to put up or email out.
-          </p>
-          <h3>Put it on your phone</h3>
-          <p>
-            It works like an app from your home screen. On an iPhone, tap Share, then <strong>Add to Home Screen</strong>.
-            On Android, open the browser menu and tap <strong>Install app</strong> or <strong>Add to home screen</strong>.
-          </p>
-          {installPrompt && (
-            <button
-              className="btn btn-ink install-btn"
-              onClick={async () => {
-                await installPrompt.prompt();
-                setInstallPrompt(null);
-              }}
-            >
-              <Icon name="download" size={16} /> Install on this device
-            </button>
-          )}
-        </div>
-      </dialog>
 
       <div className="toast-region" role="status" aria-live="polite">
         {toast && (

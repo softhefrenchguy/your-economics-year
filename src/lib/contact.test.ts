@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONTACT_EMAIL, privacyRequested, wrongDateLink } from "./contact";
+import { CONTACT_EMAIL, wrongDateLink } from "./contact";
 
 describe("contact links", () => {
   it("addresses a wrong-date report to the site's own address and names the listing", () => {
@@ -11,11 +11,5 @@ describe("contact links", () => {
 
   it("still works with no listing", () => {
     expect(decodeURIComponent(wrongDateLink())).toContain("subject=Wrong date or detail&");
-  });
-
-  it("opens the privacy note only for its own address", () => {
-    expect(privacyRequested("#privacy")).toBe(true);
-    expect(privacyRequested("")).toBe(false);
-    expect(privacyRequested("#main")).toBe(false);
   });
 });

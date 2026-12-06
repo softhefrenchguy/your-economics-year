@@ -14,6 +14,8 @@ export function wrongDateLink(listing?: { name: string; id: string }): string {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-// The privacy note opens from its own address (<site>/#privacy), so it can be linked to.
-export const PRIVACY_HASH = "#privacy";
-export const privacyRequested = (hash: string) => hash === PRIVACY_HASH;
+// Where the site posts. Only accounts whose address has been checked go here.
+export const SOCIALS = [
+  { name: "Instagram", url: "https://www.instagram.com/youreconomicsyear/" },
+  { name: "YouTube", url: "https://www.youtube.com/@YourEconomicsYear" },
+];

@@ -17,3 +17,22 @@ export const alertsAction = (username: string = ALERTS_USERNAME) =>
 
 // Counts "someone pressed sign up" in GoatCounter. No email address is sent to GoatCounter.
 export const countAlertSignup = () => countEvent("alerts/signup", "Deadline email sign-up");
+
+// After the form is sent, Buttondown sends the person back here: <site>/?alerts=sent once the address
+// is in (they still have to confirm by email), and <site>/?alerts=confirmed after they click the link
+// in that email. Both addresses are set in Buttondown under Settings > Subscribing > Redirects.
+export type AlertsReturn = "sent" | "confirmed";
+const RETURN_PARAM = "alerts";
+
+export function alertsReturnFromUrl(search: string): AlertsReturn | null {
+  const value = new URLSearchParams(search).get(RETURN_PARAM);
+  return value === "sent" || value === "confirmed" ? value : null;
+}
+
+// Takes ?alerts=... out of the address bar, so a refresh or a shared link doesn't repeat the message.
+export function clearAlertsReturn(): void {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has(RETURN_PARAM)) return;
+  url.searchParams.delete(RETURN_PARAM);
+  window.history.replaceState(null, "", url);
+}

@@ -377,6 +377,7 @@ mark { color: inherit; background: none; }
 .alerts-row input[type="email"] { flex: 1 1 220px; min-height: 42px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--wash); color: var(--ink); font: inherit; }
 .alerts-row input[type="email"]:focus { outline: none; background: var(--field); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .alerts-note { color: var(--muted); font-size: 13px; }
+.alerts-done { margin: 10px 0 0; padding: 14px 16px; border-radius: 6px; background: var(--wash); }
 .alerts + .footer { margin-top: 32px; }
 
 /* ---------- Footer, toast, phone tab bar ---------- */

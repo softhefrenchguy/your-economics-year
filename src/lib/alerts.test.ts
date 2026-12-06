@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ALERTS_USERNAME, alertsAction, alertsEnabled, countAlertSignup } from "./alerts";
+import { ALERTS_USERNAME, alertsAction, alertsEnabled, alertsReturnFromUrl, countAlertSignup } from "./alerts";
 
 const g = globalThis as { goatcounter?: unknown };
 
@@ -26,5 +26,12 @@ describe("deadline email sign-up", () => {
     g.goatcounter = { count };
     countAlertSignup();
     expect(count).toHaveBeenCalledWith({ path: "alerts/signup", title: "Deadline email sign-up", event: true });
+  });
+
+  it("reads where Buttondown sent the person back from, and ignores anything else", () => {
+    expect(alertsReturnFromUrl("?alerts=sent")).toBe("sent");
+    expect(alertsReturnFromUrl("?listing=abc&alerts=confirmed")).toBe("confirmed");
+    expect(alertsReturnFromUrl("?alerts=<script>")).toBeNull();
+    expect(alertsReturnFromUrl("")).toBeNull();
   });
 });

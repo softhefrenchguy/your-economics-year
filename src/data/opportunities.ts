@@ -773,7 +773,7 @@ export const opportunities: Opportunity[] = [
     status: "open",
     recurring: true,
     expectedWindow:
-      "Rolling enrollment — your school can register at any point and run it from 12 weeks up to a full academic year.",
+      "Rolling enrolment — your school can register at any point and run it from 12 weeks up to a full academic year.",
     eligibilitySummary:
       "Runs through your school, which registers and pays a per-company fee (published as £560 for state schools, £2,500 for independent schools) — there's no direct individual sign-up.",
     eligibilityDetails:
@@ -1512,6 +1512,8 @@ export const opportunities: Opportunity[] = [
     dateConfidence: "confirmed"
   }),
   entry("lse-hayek-programme-in-economics-and-liberal-political-econo-2", {
+    eventTime: "6.30pm to 8pm",
+    venue: "Room PAN.G01, Pankhurst House, LSE",
     addedOn: "2026-11-08",
     timeNeeded: "1–2 hours",
     name: "Is Bitcoin the way to a better money? Is gold?",
@@ -1550,6 +1552,8 @@ export const opportunities: Opportunity[] = [
     dateConfidence: "confirmed"
   }),
   entry("lse-centre-for-macroeconomics-money-the-inside-story", {
+    eventTime: "6pm to 7.15pm",
+    venue: "LSE campus; the room is sent to ticket holders",
     addedOn: "2026-11-15",
     timeNeeded: "1–2 hours",
     name: "Money: the inside story",
@@ -1589,6 +1593,8 @@ export const opportunities: Opportunity[] = [
     dateConfidence: "confirmed"
   }),
   entry("lse-department-of-international-development-coming-full-circ", {
+    eventTime: "6.30pm to 8pm",
+    venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-11-15",
     timeNeeded: "1–2 hours",
     name: "Coming full circle? Sir Arthur Lewis and the future of development theory",
@@ -1796,6 +1802,7 @@ export const opportunities: Opportunity[] = [
   // ---- Added 17 Nov 2026 from a manual source search; every fact checked on the official page that day. ----
 
   entry("ucl-masterclass-history-politics-economics", {
+    eventTime: "4pm to 5pm",
     addedOn: "2026-11-17",
     sourceLastChecked: "2026-11-30",
     timeNeeded: "an hour",
@@ -1917,6 +1924,8 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("lse-climate-nature-prosperity", {
+    eventTime: "6.30pm to 8pm",
+    venue: "Malaysia Auditorium, Centre Building, LSE, or online on LSE Live",
     addedOn: "2026-11-17",
     sourceLastChecked: "2026-11-30",
     timeNeeded: "1–2 hours",
@@ -1948,6 +1957,8 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("lse-martin-lewis-understand-causes", {
+    eventTime: "6.30pm to 8pm",
+    venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-11-17",
     sourceLastChecked: "2026-11-30",
     timeNeeded: "1–2 hours",
@@ -1980,6 +1991,8 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("lse-economics-of-desire-scarcity", {
+    eventTime: "6.30pm to 8pm",
+    venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-11-17",
     sourceLastChecked: "2026-11-30",
     timeNeeded: "1–2 hours",
@@ -2012,6 +2025,8 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("lse-cooperatives-twenty-first-century", {
+    eventTime: "6.30pm to 8pm",
+    venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-11-17",
     sourceLastChecked: "2026-11-30",
     timeNeeded: "1–2 hours",

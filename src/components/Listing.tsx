@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import type { Opportunity } from "../types/opportunity";
 import type { Section } from "../lib/display";
-import { closingSoon, costInline, dayParts, kindWord, listDate, needsTeacher, placeLabel, shortProvider, spokenDate, todayNote } from "../lib/display";
+import { closingSoon, costInline, dateWord, dayParts, kindWord, listDate, needsTeacher, officialAction, placeLabel, shortProvider, spokenDate, todayNote, whoTag } from "../lib/display";
+import { formatDate } from "../lib/opportunities";
 import { Icon } from "./Icon";
 import { OfficialLink } from "./OfficialLink";
 
@@ -33,6 +34,12 @@ export function Listing({
   const canApply = item.status === "open" && !needsTeacher(item);
   const closing = note ? null : closingSoon(item, today);
   // The date column is drawn for the eye; this is the same date in words for screen readers.
+  // A small word under the date says what it is: the list mixes event days, deadlines and opening days.
+  const what = !at || at.lastYear ? null : dateOverride ? (dateOverride.label === "Opens" ? "opens" : null) : dateWord(item, at.date);
+  // When the date shown is a deadline or an opening day, the row also says when the thing itself happens.
+  const happens = at && !at.lastYear && item.eventStart && item.eventStart !== at.date ? formatDate(item.eventStart) : null;
+  const shownIsEvent = at && !at.lastYear && item.eventStart === at.date;
+  const who = whoTag(item);
   const spoken = parts && at ? spokenDate(at.date, at.lastYear) : item.status === "open" ? "any time" : "date to be confirmed";
   return (
     <article className={`listing ${note ? "is-today" : ""} ${at?.lastYear ? "is-last-year" : ""} ${item.status === "closed" ? "is-closed" : ""}`}>
@@ -42,6 +49,7 @@ export function Listing({
             <span>{at?.lastYear ? "LAST YR" : parts.weekday}</span>
             <strong>{parts.day}</strong>
             <span>{parts.month}</span>
+            {what && <em>{what}</em>}
           </>
         ) : item.status === "open" ? (
           <>
@@ -64,7 +72,7 @@ export function Listing({
           {isNew && <span className="new-tag pen">new!</span>}
         </h3>
         <p className="listing-meta">
-          {!dateOverride && <span className="sr-only">{spoken[0].toUpperCase() + spoken.slice(1)}. </span>}
+          {!dateOverride && <span className="sr-only">{what ? `${what[0].toUpperCase() + what.slice(1)} ` : ""}{spoken}. </span>}
           <span className="kind-word">{kindWord(item)}</span> ·{" "}
           {dateOverride && (
             <span className="listing-kind">
@@ -80,13 +88,24 @@ export function Listing({
               {" "}· <span className="nowrap">{item.timeNeeded}</span>
             </>
           )}
+          {shownIsEvent && item.eventTime && (
+            <>
+              {" "}· <span className="nowrap">{item.eventTime}</span>
+            </>
+          )}
+          {happens && (
+            <>
+              {" "}· <span className="nowrap">happens {happens}</span>
+            </>
+          )}
+          {who && <span className="who-tag"> · {who}</span>}
           {needsTeacher(item) && <span className="teacher-line"> · your teacher signs{"\u00a0"}you{"\u00a0"}up</span>}
           {item.status === "closed" && <span> · closed</span>}
         </p>
         {closing && <p className="pen pen-line">{closing}</p>}
         {note && canApply && (
           <OfficialLink className="btn btn-ink btn-small" item={item}>
-            Sign up on the official site <Icon name="arrow" size={15} />
+            {officialAction(item)} <Icon name="arrow" size={15} />
           </OfficialLink>
         )}
       </div>

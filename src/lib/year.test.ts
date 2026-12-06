@@ -174,3 +174,26 @@ describe("headline and spoken dates", () => {
     expect(spokenDate("2027-03")).toBe("March 2027");
   });
 });
+
+describe("forgiving search", () => {
+  const item = fixture({ name: "King's essay prize on Bitcoin", provider: "Cambridge", description: "", topics: [] });
+  it("finds a word with the apostrophe left out", () => {
+    expect(matchesQuery(item, "kings")).toBe(true);
+  });
+  it("only accepts a typo when asked to be forgiving", () => {
+    for (const typo of ["esay", "cambrige", "bitcion", "esssay"]) {
+      expect(matchesQuery(item, typo)).toBe(false);
+      expect(matchesQuery(item, typo, true)).toBe(true);
+    }
+    expect(matchesQuery(item, "zzzz", true)).toBe(false);
+    expect(matchesQuery(item, "summer", true)).toBe(false);
+  });
+  it("falls back to near misses only when nothing matches exactly", () => {
+    const hits = filterOpportunities([item, fixture({ name: "Easy maths", description: "", topics: [] })], { ...emptyFilters, query: "esay" });
+    expect(hits.map((hit) => hit.name)).toContain("King's essay prize on Bitcoin");
+  });
+  it("treats K+ as its own word", () => {
+    expect(matchesQuery(fixture({ name: "K+ at King's", description: "", topics: [] }), "k+")).toBe(true);
+    expect(matchesQuery(item, "k+")).toBe(false);
+  });
+});

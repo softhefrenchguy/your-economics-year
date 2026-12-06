@@ -21,7 +21,7 @@ import type { Progress, ProgressMap } from "./lib/plan";
 import { todayISO } from "./lib/clock";
 import { reminderStore } from "./lib/reminders";
 import { freshListings, recordVisit, visitStore } from "./lib/fresh";
-import { listingIdFromUrl, listingUrl, setListingInUrl, siteUrl } from "./lib/links";
+import { listingIdFromUrl, listingUrl, listingWasPushed, pushPage, replacePage, siteUrl, viewFromUrl, type ViewId } from "./lib/links";
 import type { Term } from "./lib/terms";
 import { TermSheet } from "./components/TermSheet";
 import { ReadListen } from "./components/ReadListen";
@@ -35,7 +35,7 @@ import { TeacherPage } from "./components/TeacherPage";
 import { AlertsSignup } from "./components/AlertsSignup";
 import { alertsEnabled } from "./lib/alerts";
 
-type View = "browse" | "year" | "read" | "teachers";
+type View = ViewId;
 const views: { id: View; label: string; icon: IconName }[] = [
   { id: "browse", label: "Browse", icon: "home" },
   { id: "year", label: "Your year", icon: "calendar" },
@@ -52,7 +52,7 @@ const statuses: { id: BrowseTab; label: string; line: string }[] = [
 ];
 
 export default function App() {
-  const [view, setView] = useState<View>("browse");
+  const [view, setView] = useState<View>(() => viewFromUrl(window.location.search));
   const [status, setStatus] = useState<BrowseTab>("open");
   const [filters, setFilters] = useState<FilterState>(emptyFilters);
   const [newOnly, setNewOnly] = useState(false);
@@ -130,7 +130,7 @@ export default function App() {
   const kindLabel = kindOptions.find((k) => k.id === filters.kind)?.label;
   const activeFilters = [
     filters.freeOnly && "Free only",
-    filters.online && "Online only",
+    filters.online && "Can do online",
     filters.noTeacher && "No teacher needed",
     newOnly && "New",
     kindLabel,
@@ -157,13 +157,42 @@ export default function App() {
     const item = withEffectiveStatus(opportunities, today).find((entry) => entry.id === id);
     if (item) setSelected(item);
     else {
-      setListingInUrl(null);
+      replacePage(viewFromUrl(window.location.search), null);
       setToast("That listing isn't on the site any more. Here's everything that's on now.");
     }
   }, [today]);
+  // Back and Forward: show whatever page and listing the address now names.
   useEffect(() => {
-    setListingInUrl(selected?.id ?? null);
+    const follow = () => {
+      const id = listingIdFromUrl(window.location.search);
+      setView(viewFromUrl(window.location.search));
+      setSelected(id ? (withEffectiveStatus(opportunities, today).find((entry) => entry.id === id) ?? null) : null);
+    };
+    window.addEventListener("popstate", follow);
+    return () => window.removeEventListener("popstate", follow);
+  }, [today]);
+  // The browser tab is named after the open listing, so a bookmark or a history entry says what it is.
+  useEffect(() => {
+    if (!selected) return;
+    const title = document.title;
+    document.title = `${selected.name} · Your Economics Year`;
+    return () => {
+      document.title = title;
+    };
   }, [selected]);
+  function openListing(item: Opportunity) {
+    setSelected(item);
+    pushPage(view, item.id);
+  }
+  // Opened from inside the site: Back closes it (the popstate handler clears it). Arrived on a
+  // shared link: there is nothing of ours to go back to, so just tidy the address.
+  function closeListing() {
+    if (listingWasPushed()) window.history.back();
+    else {
+      setSelected(null);
+      replacePage(view, null);
+    }
+  }
   // The termly list: rendered for print only, then the browser's print window (Save as PDF).
   useEffect(() => {
     if (!printTerm) return;
@@ -239,9 +268,10 @@ export default function App() {
   }
   function go(next: View) {
     setView(next);
+    pushPage(next, null);
     window.scrollTo({ top: 0 });
   }
-  const listProps = { today, saved, onOpen: setSelected, onSave: toggleSaved };
+  const listProps = { today, saved, onOpen: openListing, onSave: toggleSaved };
   function updateProgress(id: string, entry: Progress) {
     const next = { ...progress, [id]: entry };
     setProgress(next);
@@ -297,7 +327,7 @@ export default function App() {
               <p className="lead-sub">
                 {filtersOn ? (
                   <>
-                    Showing {results.length} of {tabTotal} with your filters.{" "}
+                    Showing {results.length} of {tabTotal}.{" "}
                     <button className="text-button" onClick={clearFilters}>
                       Show all
                     </button>
@@ -377,7 +407,7 @@ export default function App() {
                     </button>
                     <button aria-pressed={filters.online} onClick={() => setFilters({ ...filters, online: !filters.online })}>
                       <Icon name={filters.online ? "check" : "globe"} size={14} />
-                      Online only
+                      Can do online
                     </button>
                     <button aria-pressed={filters.noTeacher} onClick={() => setFilters({ ...filters, noTeacher: !filters.noTeacher })}>
                       <Icon name={filters.noTeacher ? "check" : "mail"} size={14} />
@@ -400,7 +430,7 @@ export default function App() {
                 </div>
               </div>
               <p className="sr-only" role="status">
-                {results.length} {activeStatus.label.toLowerCase()} listings{filtersOn ? " with your filters" : ""}.
+                {results.length} {results.length === 1 ? "listing" : "listings"} in {activeStatus.label}.
               </p>
               {results.length ? (
                 <ListingSections
@@ -447,7 +477,7 @@ export default function App() {
             onReadProgress={updateRead}
             news={news}
             onAcknowledge={acknowledgeNews}
-            onOpen={setSelected}
+            onOpen={openListing}
             onSave={toggleSaved}
             onRemove={toggleSaved}
             onBrowse={() => go("browse")}
@@ -487,7 +517,7 @@ export default function App() {
           link={listingUrl(selected.id)}
           saved={saved.includes(selected.id)}
           onSave={toggleSaved}
-          onClose={() => setSelected(null)}
+          onClose={closeListing}
         />
       )}
       {printTerm && <TermSheet items={live} term={printTerm} today={today} siteUrl={siteUrl()} />}

@@ -81,6 +81,10 @@ export interface Opportunity {
 
   eventStart?: string | null;
   eventEnd?: string | null;
+  // For a talk or a one-day event: the time of day and the building, as the official page gives
+  // them ("6.30pm to 8pm", "Old Theatre, Old Building, LSE"). Left out rather than guessed.
+  eventTime?: string;
+  venue?: string;
 
   status: OpportunityStatus;
   recurring: boolean;

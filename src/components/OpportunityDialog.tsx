@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import type { Opportunity } from "../types/opportunity";
 import { formatDate } from "../lib/opportunities";
-import { costLabel, kindWord, needsTeacher, statusName, teacherMessage, whenLabel } from "../lib/display";
+import { costLabel, isRollingOpen, isTalk, kindWord, needsTeacher, officialAction, statusName, teacherMessage, whenLabel } from "../lib/display";
 import { Icon } from "./Icon";
 import { OfficialLink } from "./OfficialLink";
 
+const defaultEligibility = "Check the official page for the exact eligibility criteria";
+
 function confidenceLabel(item: Opportunity): string {
+  if (isRollingOpen(item)) return "No fixed date";
   if (item.status === "open" || item.status === "closed") return "Confirmed";
   if (item.dateConfidence === "confirmed") return "Confirmed";
   if (item.dateConfidence === "previous-cycle") return "Last year's dates · not confirmed";
@@ -50,20 +53,29 @@ export function OpportunityDialog({
     const element = dialog.current!;
     const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
+    const root = document.documentElement;
+    const previousRoot = root.style.overflow;
     element.showModal();
+    // Both, so the page behind can't scroll whichever of the two the browser scrolls.
     document.body.style.overflow = "hidden";
+    root.style.overflow = "hidden";
     return () => {
       element.close();
       document.body.style.overflow = previousOverflow;
+      root.style.overflow = previousRoot;
       trigger?.focus({ preventScroll: true });
     };
   }, []);
+  const talk = isTalk(item);
+  const oneDay = !item.eventEnd || item.eventEnd === item.eventStart;
   const dates = [
-    ["Applications open", item.applicationsOpen],
-    ["Application deadline", item.applicationDeadline],
-    ["Starts", item.eventStart],
+    [talk ? "Booking opens" : "Applications open", item.applicationsOpen],
+    [talk ? "Apply or book by" : "Application deadline", item.applicationDeadline],
+    [oneDay ? "Happens" : "Starts", item.eventStart],
     ["Ends", item.eventEnd !== item.eventStart ? item.eventEnd : null],
   ].filter((date): date is [string, string] => !!date[1]);
+  // The summary is our own one-line answer; the details add to it unless they are the stock line.
+  const details = item.eligibilityDetails && !item.eligibilityDetails.startsWith(defaultEligibility) ? item.eligibilityDetails : null;
   const cycle = item.previousCycle;
   const cycleDates = cycle
     ? ([
@@ -98,9 +110,13 @@ export function OpportunityDialog({
         <p className="detail-provider">{item.provider}</p>
 
         <div className="detail-actions">
-          {canApply && (
+          {canApply ? (
             <OfficialLink className="btn btn-primary" item={item}>
-              Apply on the official site <Icon name="arrow" size={16} />
+              {officialAction(item)} <Icon name="arrow" size={16} />
+            </OfficialLink>
+          ) : (
+            <OfficialLink className="btn btn-ghost" item={item}>
+              See the official page <Icon name="arrow" size={16} />
             </OfficialLink>
           )}
           <button className={`btn btn-icon ${saved ? "is-on" : ""}`} aria-pressed={saved} onClick={() => onSave(item.id)}>
@@ -119,7 +135,9 @@ export function OpportunityDialog({
         <p>{item.whyRelevant}</p>
 
         <h3>Can I take part?</h3>
-        <p>{item.eligibilityDetails || item.eligibilitySummary}</p>
+        <p>{item.eligibilitySummary}</p>
+        {details && details !== item.eligibilitySummary && <p>{details}</p>}
+        {!details && <p className="note-line">The official page has the full rules; check them before you apply.</p>}
         {item.wideningParticipation && (
           <p className="note-line">This is an access programme for students from groups under-represented at university.</p>
         )}
@@ -153,6 +171,7 @@ export function OpportunityDialog({
           {item.location} · {item.deliveryMode === "hybrid" ? "in person or online" : item.deliveryMode.replace("-", " ")} ·{" "}
           {item.costType === "free" ? "free to take part" : item.costType === "unknown" ? "cost not listed on the official page" : costLabel(item)}
         </p>
+        {item.venue && <p>Where exactly: {item.venue}</p>}
         {item.financialSupport && <p>{item.financialSupport}</p>}
         {item.timeNeeded && (
           <p className="time-line">
@@ -168,7 +187,10 @@ export function OpportunityDialog({
             {dates.map(([label, date]) => (
               <div key={label}>
                 <dt>{label}</dt>
-                <dd>{formatDate(date, true)}</dd>
+                <dd>
+                  {formatDate(date, true)}
+                  {label === "Happens" && item.eventTime && <span className="date-time">, {item.eventTime}</span>}
+                </dd>
               </div>
             ))}
           </dl>
@@ -199,14 +221,10 @@ export function OpportunityDialog({
           <span>
             Official page:{" "}
             <OfficialLink item={item}>{new URL(item.officialUrl).hostname.replace("www.", "")}</OfficialLink>
-            , last checked {formatDate(item.sourceLastChecked, true)}. Always apply there; this site just helps you find it.
+            , last checked {formatDate(item.sourceLastChecked, true)}. That page has the final word; this site just helps you find it.
           </span>
         </p>
-        <p className="topics">
-          {item.topics.map((topic) => (
-            <span key={topic}>{topic}</span>
-          ))}
-        </p>
+        <p className="topics">Topics: {item.topics.join(", ")}</p>
       </div>
     </dialog>
   );

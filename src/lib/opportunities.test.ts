@@ -77,12 +77,11 @@ describe("opportunity filtering", () => {
     expect(result.length).toBeGreaterThan(0);
     expect(result.some((item) => item.requiresTeacher || item.requiresSchoolNomination)).toBe(false);
   });
-  it("does not treat hybrid programmes as fully online", () => {
-    expect(
-      filterOpportunities(opportunities, { ...emptyFilters, online: true }).some(
-        (item) => item.deliveryMode === "hybrid",
-      ),
-    ).toBe(false);
+  it("counts a streamed talk as doable online, but not a programme that is partly in person", () => {
+    const online = filterOpportunities(opportunities, { ...emptyFilters, online: true });
+    expect(online.some((item) => item.deliveryMode === "hybrid" && item.type === "Taster / event")).toBe(true);
+    expect(online.some((item) => item.deliveryMode === "hybrid" && item.type !== "Taster / event")).toBe(false);
+    expect(online.some((item) => item.deliveryMode === "in-person")).toBe(false);
   });
 });
 

@@ -17,6 +17,29 @@ export function isRollingOpen(item: Opportunity): boolean {
   return item.status === "open" && !item.applicationDeadline && !item.eventStart && !item.applicationsOpen;
 }
 
+// What the big date on a list row is: the day it closes, the day it happens, or the day it opens.
+export function dateWord(item: Opportunity, date: string): "closes" | "happens" | "opens" {
+  if (item.applicationDeadline === date) return "closes";
+  if (item.eventStart === date) return "happens";
+  return "opens";
+}
+
+// Who a listing is restricted to, in two or three words for the list row; null when it is open
+// to any Year 12. The full rules stay in the listing's details.
+export function whoTag(item: Opportunity): string | null {
+  const who = `${item.eligibilitySummary} ${item.eligibilityDetails}`;
+  if (/at (a |an )?(UK )?state(-funded)? school|attended state schools|state schools (and|or) colleges/i.test(who)) return "state schools only";
+  if (item.wideningParticipation || /low socioeconomic/i.test(who)) return "access criteria apply";
+  return null;
+}
+
+// A public talk with nothing to apply for is "seen", not "applied to".
+export const isTalk = (item: Opportunity) => item.type === "Taster / event";
+export function officialAction(item: Opportunity): string {
+  if (isTalk(item) && !item.applicationDeadline) return "Details on the official site";
+  return "Apply on the official site";
+}
+
 export function costLabel(item: Opportunity): string {
   if (item.costType === "free") return "Free";
   if (item.costType === "unknown") return "Cost not listed";
@@ -50,7 +73,7 @@ const shortNames: [RegExp, string][] = [
   [/City St George/, "City St George's"],
   [/Christ's College/, "Christ's College, Cambridge"],
   [/King's Entrepreneurship/, "King's College, Cambridge"],
-  [/STEM Learning|Nuffield/, "Nuffield"],
+  [/STEM Learning|Nuffield/, "STEM Learning"],
   [/University of Bristol/, "University of Bristol"],
 ];
 export function shortProvider(item: Opportunity): string {

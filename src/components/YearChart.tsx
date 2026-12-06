@@ -15,7 +15,7 @@ export function YearChart({ items, academicYear, today }: { items: Opportunity[]
     };
   });
   const max = Math.max(4, ...months.map((m) => m.confirmed + m.lastYear.length));
-  const unit = 84 / max;
+  const unit = 74 / max;
   const slot = 30;
   const nowIndex = months.findIndex((m) => today.startsWith(m.date));
   const busiest = months.reduce((best, m, i) => (m.lastYear.length > months[best].lastYear.length ? i : best), 0);
@@ -31,6 +31,7 @@ export function YearChart({ items, academicYear, today }: { items: Opportunity[]
 
   return (
     <figure className="year-chart">
+      <p className="chart-title">Deadlines and event dates in each month</p>
       <div className="chart-frame">
         {nowIndex >= 0 && (
           <span className="pen chart-note" style={{ left: `${((nowIndex * slot + 4) / (slot * 12)) * 100}%` }} aria-hidden="true">
@@ -52,6 +53,11 @@ export function YearChart({ items, academicYear, today }: { items: Opportunity[]
               <g key={m.date}>
                 {solid > 0 && <rect x={x} y={96 - solid} width={slot - 8} height={solid} className={i === nowIndex ? "bar-now" : "bar"} />}
                 {dashed > 0 && <rect x={x + 0.75} y={96 - solid - dashed + 0.75} width={slot - 9.5} height={dashed - 1.5} className="bar-last-year" />}
+                {m.confirmed + m.lastYear.length > 0 && (
+                  <text x={x + (slot - 8) / 2} y={96 - solid - dashed - 3} textAnchor="middle" className="chart-count">
+                    {m.confirmed + m.lastYear.length}
+                  </text>
+                )}
                 <text x={x + (slot - 8) / 2} y="112" textAnchor="middle" className={i === nowIndex ? "chart-month is-now" : "chart-month"}>
                   {m.label.charAt(0)}
                 </text>

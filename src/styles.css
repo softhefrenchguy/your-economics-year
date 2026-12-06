@@ -127,7 +127,9 @@ mark { color: inherit; background: none; }
 .bar { fill: var(--bar); }
 .bar-now { fill: var(--ink); }
 .bar-last-year { fill: none; stroke: var(--dash); stroke-width: 1.5; stroke-dasharray: 3 2; }
-.chart-month { font: 600 10px var(--sans); fill: var(--muted); }
+.chart-month { font: 600 11px var(--sans); fill: var(--muted); }
+.chart-count { font: 600 9px var(--sans); fill: var(--muted); }
+.chart-title { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
 .chart-month.is-now { fill: var(--ink); font-weight: 800; }
 .chart-note { position: absolute; top: 0; font-size: 20px; line-height: 1; white-space: nowrap; transform: rotate(-3deg); }
 .chart-note--right { top: 24px; transform: rotate(3deg); text-align: right; }
@@ -247,6 +249,9 @@ mark { color: inherit; background: none; }
 .listing-date { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 2px; text-transform: uppercase; }
 .listing-date span { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; color: var(--muted); line-height: 1.2; }
 .listing-date strong { font-family: var(--serif); font-weight: 700; font-size: 36px; line-height: 1; letter-spacing: -0.02em; }
+.listing-date em { margin-top: 3px; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--ink); line-height: 1.2; }
+.who-tag { color: var(--ink); font-weight: 600; }
+.date-time { font-family: var(--sans, inherit); font-weight: 600; font-size: 15px; }
 .listing.is-last-year .listing-date { padding: 4px 0; border-radius: 4px; outline: 1.5px dashed var(--dash); outline-offset: -1.5px; }
 .listing.is-last-year .listing-date strong { color: var(--muted); }
 .listing-body h3 { font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 1.22; letter-spacing: -0.005em; }
@@ -365,8 +370,7 @@ mark { color: inherit; background: none; }
 .dates dd { margin: 2px 0 0; font-family: var(--serif); font-weight: 700; font-size: 18px; }
 .last-cycle { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 6px; outline: 1.5px dashed var(--dash); outline-offset: -1.5px; }
 .last-cycle .dates div { border-top: 1px dashed var(--dash); }
-.topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.topics span { padding: 2px 8px; border-radius: 4px; background: var(--wash); color: var(--muted); font-size: 13px; }
+.topics { margin-top: 4px; color: var(--muted); font-size: 13px; }
 
 /* ---------- Deadline email sign-up ---------- */
 .alerts { display: flex; flex-direction: column; gap: 10px; max-width: 1180px; margin: 56px auto 0; padding: 0 var(--gutter); }

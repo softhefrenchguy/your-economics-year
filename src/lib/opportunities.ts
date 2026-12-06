@@ -32,6 +32,7 @@ export interface Filters {
   freeOnly: boolean;
   online: boolean;
   // Only things a student can sign up to without a teacher.
+  // (online: things that can be done from home, see canDoOnline.)
   noTeacher: boolean;
   kind: Kind | null;
   // Free text from the search box.
@@ -86,17 +87,42 @@ const fold = (text: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
-export function matchesQuery(item: Opportunity, query: string): boolean {
-  const words = fold(query).split(/[^a-z0-9£$]+/).filter(Boolean);
+// One slip apart: a letter missing, added, wrong, or two neighbours swapped ("esay", "bitcion").
+export function oneSlipApart(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i += 1;
+  const rest = (x: number, y: number) => a.slice(i + x) === b.slice(i + y);
+  if (a.length === b.length) return rest(1, 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && rest(2, 2));
+  return a.length > b.length ? rest(1, 0) : rest(0, 1);
+}
+// `forgiving` lets a word of four letters or more match one slip away from the start of a word
+// in the listing. It is only switched on when the exact search finds nothing at all.
+export function matchesQuery(item: Opportunity, query: string, forgiving = false): boolean {
+  // Apostrophes are dropped on both sides, so "kings" finds "King's". "+" is kept for "K+".
+  const clean = (text: string) => fold(text).replace(/['’]/g, "");
+  const words = clean(query).split(/[^a-z0-9£$+]+/).filter(Boolean);
   if (!words.length) return true;
-  const haystack = fold(
+  const haystack = clean(
     [item.name, item.provider, item.location, item.type, kindOptions.find((k) => k.id === kindOf(item))!.label, ...item.topics, item.description].join(" "),
   );
+  const tokens = forgiving ? haystack.split(/[^a-z0-9£$+]+/).filter(Boolean) : [];
+  const near = (word: string) =>
+    word.length >= 4 &&
+    tokens.some((token) => [word.length - 1, word.length, word.length + 1].some((n) => n >= 3 && n <= token.length && oneSlipApart(word, token.slice(0, n))));
   // Short words must start a word, so "ai" finds "AI" but not "said".
   const found = (word: string) =>
-    word.length > 3 ? haystack.includes(word) : ` ${haystack}`.match(new RegExp(`[^a-z0-9]${word.replace(/[$]/g, "\\$")}`)) !== null;
+    word.length > 3
+      ? haystack.includes(word) || near(word)
+      : ` ${haystack}`.match(new RegExp(`[^a-z0-9]${word.replace(/[$+]/g, "\\$&")}(?![+])`)) !== null;
   return words.every(found);
 }
+
+// "Can do online": fully online things, plus talks that are also streamed. A programme that is
+// partly in person (a final, a residential) doesn't count, because it can't be done from home.
+export const canDoOnline = (item: Opportunity) =>
+  item.deliveryMode === "online" || (item.deliveryMode === "hybrid" && item.type === "Taster / event");
 
 // Different filter groups intersect; selections within the category group are alternatives.
 export function filterOpportunities(
@@ -104,14 +130,16 @@ export function filterOpportunities(
   filters: Filters,
   status?: OpportunityStatus,
 ): Opportunity[] {
+  // A typo shouldn't end in an empty page: when no listing matches the words exactly, near misses count.
+  const forgiving = filters.query.trim() !== "" && !items.some((item) => matchesQuery(item, filters.query));
   return items.filter(
     (item) =>
       (!status || item.status === status) &&
       (!filters.freeOnly || item.costType === "free") &&
-      (!filters.online || item.deliveryMode === "online") &&
+      (!filters.online || canDoOnline(item)) &&
       (!filters.noTeacher || !(item.requiresTeacher || item.requiresSchoolNomination)) &&
       (!filters.kind || kindOf(item) === filters.kind) &&
-      matchesQuery(item, filters.query) &&
+      matchesQuery(item, filters.query, forgiving) &&
       (!filters.location || item.location === filters.location) &&
       (!filters.categories.length ||
         filters.categories.some((category) => categorise(item).includes(category))),

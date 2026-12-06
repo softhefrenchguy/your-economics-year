@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Opportunity } from "../types/opportunity";
 import { formatDate } from "../lib/opportunities";
 import { costLabel, isRollingOpen, isTalk, kindWord, needsTeacher, officialAction, statusName, teacherMessage, whenLabel } from "../lib/display";
+import { wrongDateLink } from "../lib/contact";
 import { Icon } from "./Icon";
 import { OfficialLink } from "./OfficialLink";
 
@@ -221,7 +222,8 @@ export function OpportunityDialog({
           <span>
             Official page:{" "}
             <OfficialLink item={item}>{new URL(item.officialUrl).hostname.replace("www.", "")}</OfficialLink>
-            , last checked {formatDate(item.sourceLastChecked, true)}. That page has the final word; this site just helps you find it.
+            , last checked {formatDate(item.sourceLastChecked, true)}. That page has the final word; this site just helps you find it.{" "}
+            <a href={wrongDateLink(item)}>Something wrong here? Tell us.</a>
           </span>
         </p>
         <p className="topics">Topics: {item.topics.join(", ")}</p>

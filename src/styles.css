@@ -387,6 +387,10 @@ mark { color: inherit; background: none; }
 /* ---------- Footer, toast, phone tab bar ---------- */
 .footer { display: flex; flex-direction: column; gap: 8px; max-width: 1180px; margin: 64px auto 0; padding: 22px var(--gutter) 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
 .footer p { max-width: 82ch; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 6px; }
+.footer-links button, .footer-links a { padding: 6px 0; color: var(--ink); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.sheet a { text-decoration: underline; }
+.sheet-updated { color: var(--muted); font-size: 13px; }
 .toast-region { position: fixed; left: 50%; bottom: 24px; z-index: 40; transform: translateX(-50%); width: min(460px, calc(100% - 32px)); }
 .toast { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 6px; background: var(--ink); color: var(--paper); box-shadow: 0 12px 30px var(--shadow); animation: sheet-in 260ms var(--ease); }
 .toast p { flex: 1; font-size: 14px; font-weight: 600; }

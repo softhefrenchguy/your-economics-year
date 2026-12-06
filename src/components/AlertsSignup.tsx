@@ -7,6 +7,7 @@ import {
   countAlertSignup,
   type AlertsReturn,
 } from "../lib/alerts";
+import { PRIVACY_HASH } from "../lib/contact";
 
 // Sign-up for the weekly deadline email (src/lib/alerts.ts). Renders nothing until the list exists.
 // The form posts to Buttondown in this tab, and Buttondown sends the person straight back here with
@@ -50,7 +51,7 @@ export function AlertsSignup() {
       <p className="alerts-note">
         We keep your email address and nothing else. It is stored by Buttondown, the service that sends the email.
         You'll get one email asking you to confirm. We don't track what you open or click, we don't pass your
-        address on, and every email has an unsubscribe link.
+        address on, and every email has an unsubscribe link. <a href={PRIVACY_HASH}>Privacy in full</a>.
       </p>
     </section>
   );

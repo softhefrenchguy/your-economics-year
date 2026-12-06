@@ -34,6 +34,8 @@ import { YearPlan } from "./components/YearPlan";
 import { TeacherPage } from "./components/TeacherPage";
 import { AlertsSignup } from "./components/AlertsSignup";
 import { alertsEnabled } from "./lib/alerts";
+import { PrivacySheet } from "./components/PrivacySheet";
+import { contactLink, PRIVACY_HASH, privacyRequested, RUN_BY, wrongDateLink } from "./lib/contact";
 
 type View = ViewId;
 const views: { id: View; label: string; icon: IconName }[] = [
@@ -252,6 +254,23 @@ export default function App() {
     if (about) aboutDialog.current?.showModal();
     else aboutDialog.current?.close();
   }, [about]);
+  // The privacy note has its own address (#privacy), so it can be linked to from anywhere.
+  const [privacy, setPrivacy] = useState(() => privacyRequested(window.location.hash));
+  useEffect(() => {
+    const read = () => setPrivacy(privacyRequested(window.location.hash));
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
+  function openPrivacy() {
+    setAbout(false);
+    if (!privacyRequested(window.location.hash)) window.history.replaceState(window.history.state, "", PRIVACY_HASH);
+    setPrivacy(true);
+  }
+  function closePrivacy() {
+    if (privacyRequested(window.location.hash))
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    setPrivacy(false);
+  }
 
   function toggleSaved(id: string) {
     const removing = saved.includes(id);
@@ -497,7 +516,15 @@ export default function App() {
             What's open, not open yet and closed is worked out live from today's date ({formatDate(today, true)}). Each listing
             shows when it was last checked against its official page, which always has the final word.
           </p>
-          <p>Independent and student-built. Not affiliated with any organiser listed here.</p>
+          <p>
+            Independent and student-built, run by {RUN_BY}. Not affiliated with any organiser listed here.
+          </p>
+          <nav className="footer-links" aria-label="About this site">
+            <button onClick={() => setAbout(true)}>About</button>
+            <button onClick={openPrivacy}>Privacy</button>
+            <a href={contactLink()}>Contact</a>
+            <a href={wrongDateLink()}>Report a wrong date</a>
+          </nav>
         </footer>
       </main>
 
@@ -521,6 +548,7 @@ export default function App() {
         />
       )}
       {printTerm && <TermSheet items={live} term={printTerm} today={today} siteUrl={siteUrl()} />}
+      <PrivacySheet open={privacy} onClose={closePrivacy} />
 
       <dialog
         ref={aboutDialog}

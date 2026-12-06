@@ -125,7 +125,7 @@ export const opportunities: Opportunity[] = [
   entry("dauphine-preuni-economics-management", {
     addedOn: "2026-09-16",
     timeNeeded: "3 days",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     costAmount: 275,
     name: "Dauphine-PSL Pre-Uni Camp — Economics & Management",
     provider: "Dauphine-PSL London",
@@ -156,7 +156,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("yse-launch", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     timeNeeded: "several weeks, in a team",
     name: "LAUNCH",
@@ -184,7 +184,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("fcdo-next-generation-economics", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     timeNeeded: "a few evenings",
     name: "FCDO Next Generation Economics Competition",
@@ -225,7 +225,7 @@ export const opportunities: Opportunity[] = [
   entry("cambridge-economics-challenge", {
     addedOn: "2026-09-16",
     timeNeeded: "a 75-minute paper",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     eventEnd: "2027-06-22",
     eventStart: "2027-06-01",
     applicationDeadline: "2027-05-31",
@@ -269,7 +269,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("oxford-econsoc-essay", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     timeNeeded: "a few weeks of writing",
     name: "Oxford Economics Society Sixth Form Essay Competition",
@@ -330,7 +330,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("iea-monetary-policy-essay", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     timeNeeded: "a few weeks of writing",
     name: "Monetary Policy Essay Prize",
@@ -389,7 +389,7 @@ export const opportunities: Opportunity[] = [
     },
     eligibilitySummary: "Open to students attending a sixth form or equivalent institution in the UK.",
     description:
-      "Teams develop and defend an economic budget; strong teams progress to semi-finals and a final where they present proposals and answer judges' questions.",
+      "Teams develop and defend an economic budget; strong teams progress to semi-finals and a final where they present proposals and answer judges' questions. For 2027 the winning team gets £1,000 (£500 to the school and £500 shared by the team), and the next three teams get £250 each.",
     whyRelevant:
       "Applies economics directly to fiscal policy, trade-offs, research, analysis and argument.",
     teacherPitch:
@@ -397,12 +397,12 @@ export const opportunities: Opportunity[] = [
     officialUrl: "https://iea.org.uk/the-budget-challenge/",
     requiresSchoolNomination: true,
     requiresTeacher: true,
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     dateConfidence: "confirmed",
   }),
 
   entry("soas-y12-outreach-summer-school", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     timeNeeded: "5 days",
     name: "SOAS Year 12 Outreach Summer School — Thriving Futures",
@@ -436,7 +436,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("ucl-management-summer-school", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     timeNeeded: "a week",
     name: "UCL School of Management Non-Residential Summer School",
@@ -470,7 +470,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("christs-cambridge-summer-school", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     name: "Experience Christ's Summer School",
     provider: "Christ's College, University of Cambridge",
@@ -502,7 +502,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("royal-holloway-economics-work-experience", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     name: "Work Experience @RHULECON",
     provider: "Royal Holloway Department of Economics",
@@ -527,7 +527,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("royal-holloway-data-bootcamp", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     timeNeeded: "a week",
     name: "Economics Data Boot Camp",
@@ -554,7 +554,7 @@ export const opportunities: Opportunity[] = [
   entry("royal-holloway-economics-ai", {
     addedOn: "2026-09-16",
     timeNeeded: "a day",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     name: "Economics of AI Insight Day",
     provider: "Royal Holloway Department of Economics",
     type: "Taster / event",
@@ -753,7 +753,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("young-enterprise-company-programme", {
-    sourceLastChecked: "2026-11-17",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     timeNeeded: "12 weeks to a school year",
     name: "Company Programme",
@@ -790,7 +790,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("bristol-discover-economics-taster", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     timeNeeded: "1 hour, in school",
     name: "Discover Economics in-school taster session",
@@ -854,7 +854,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("young-economist-of-the-year", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     timeNeeded: "a few evenings",
     name: "Young Economist of the Year",
@@ -968,7 +968,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("kings-entrepreneurship-essay-competition", {
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     addedOn: "2026-09-16",
     timeNeeded: "a few weeks of writing",
     name: "King's Entrepreneurship Lab Essay Competition",
@@ -1003,7 +1003,7 @@ export const opportunities: Opportunity[] = [
   entry("sidgwick-prize-economics", {
     addedOn: "2026-09-16",
     timeNeeded: "a few weeks of writing",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     applicationDeadline: "2027-06-30",
     applicationsOpen: "2026-09-19",
     name: "The Sidgwick Prize — Economics",
@@ -1319,18 +1319,18 @@ export const opportunities: Opportunity[] = [
     costType: "free",
     applicationsOpen: "2026-11-09",
     applicationDeadline: "2026-11-30",
-    status: "coming-soon",
+    status: "closed",
     recurring: true,
     eligibilitySummary:
       "Year 12 at a non-selective state school in Greater London (or a target region), usually with no parent who went to university.",
     eligibilityDetails:
       "Applicants must be in Year 12, live or go to school in Greater London or a listed target region, attend a non-selective state school, have 8 GCSEs at 4–9 including English and Maths with at least five at 6–9, and usually have no parent or carer who completed university. Grade requirements can be waived for care-experienced, estranged, forced-migrant, Gypsy, Roma or Traveller, and homeless students. One application only.",
     description:
-      "A two-year King's College London programme running through Year 12 and 13. Economics sits in the Social Science & Public Policy pathway, which runs a non-residential summer school on the Strand campus plus events through the year. Applications for the 2026–28 cohort are open 9–30 November 2026.",
+      "A two-year King's College London programme running through Year 12 and 13. Economics sits in the Social Science & Public Policy pathway, which runs a non-residential summer school on the Strand campus plus events through the year. Applications for the 2026–28 cohort closed on 30 November 2026. King's says they open again in late 2027, and the official page has a form to be told when.",
     whyRelevant:
       "Finishing K+ can get you up to a two-grade reduced offer for most King's courses and a £1,000 bursary if you enrol, and the pathway covers economics, politics and social policy.",
     officialUrl: "https://www.kcl.ac.uk/study/social-mobility/projects/prospective-students/k-plus",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     wideningParticipation: true,
     dateConfidence: "confirmed",
     featured: true,
@@ -1361,7 +1361,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "A mentor and real work experience in banking, finance or economics, plus university application support, from Year 12 onwards and completely free.",
     officialUrl: "https://socialmobility.org.uk/apply",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     wideningParticipation: true,
     dateConfidence: "confirmed",
     featured: true,
@@ -1397,7 +1397,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "A Cambridge college essay prize judged by economists. It's a strong thing to write about in a personal statement, and the questions are a good way to read beyond the A-level syllabus.",
     officialUrl: "https://www.fitz.cam.ac.uk/fitzwilliam-college-essay-competitions-2027",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     dateConfidence: "confirmed",
   }),
 
@@ -1432,7 +1432,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "One of the best-known essay prizes for sixth-formers. Economics admissions tutors recognise it, and the questions push you to argue rather than describe.",
     officialUrl: "https://www.johnlockeinstitute.com/essay-competition",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     dateConfidence: "previous-cycle",
   }),
 
@@ -1469,7 +1469,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "A free week studying economics at a top university, which some partner universities recognise with contextual or guaranteed alternative offers.",
     officialUrl: "https://summerschools.suttontrust.com/",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     wideningParticipation: true,
     dateConfidence: "confirmed",
   }),
@@ -1545,7 +1545,7 @@ export const opportunities: Opportunity[] = [
     description: "A free public lecture at LSE where Professor Lawrence H. White (George Mason University), author of Better Money: Gold, Fiat, or Bitcoin?, compares gold, fiat currency and Bitcoin as monetary standards, examining how each performs under economic shocks and what might make the soundest money in a digital age. An economic journalist will join as a discussant.",
     whyRelevant: "If you're curious about how money actually works and whether alternatives like Bitcoin or gold could do a better job than central bank currencies, this talk offers a rigorous but accessible comparison from a leading monetary economist, plus a live discussion with a journalist — a great way to see university-level economic debate in action.",
     officialUrl: "https://www.lse.ac.uk/hayek/events/future-of-money-bitcoin-gold",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     requiresTeacher: false,
     requiresSchoolNomination: false,
     wideningParticipation: false,
@@ -1586,7 +1586,7 @@ export const opportunities: Opportunity[] = [
     description: "A public talk at LSE where Rupal Patel and Jack Leslie, both economic advisers at the Bank of England, discuss their book 'Money: The Inside Story'. They'll cover how money works, what causes inflation, and what happens inside the Bank of England during a banking crisis, chaired by LSE Professor Ricardo Reis.",
     whyRelevant: "This talk offers a chance to hear directly from Bank of England economists about how inflation and monetary policy work in practice, giving real-world insight into topics you'll encounter in A-level Economics, delivered by practitioners rather than just textbooks.",
     officialUrl: "https://www.lse.ac.uk/events/money-1",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     requiresTeacher: false,
     requiresSchoolNomination: false,
     wideningParticipation: false,
@@ -1626,7 +1626,7 @@ export const opportunities: Opportunity[] = [
     description: "A free public lecture and panel discussion at LSE marking the legacy of Nobel Laureate economist Sir Arthur Lewis. The evening opens with a short lecture from St Lucia's Foreign Minister, followed by a panel of LSE economists and development academics discussing Lewis's contributions and their relevance to development economics today.",
     whyRelevant: "This is a chance to hear leading academics discuss development economics — a key area of the subject — and see how historical economic theory connects to today's policy debates, whether you attend in person or watch online.",
     officialUrl: "https://www.lse.ac.uk/events/development-theory",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     requiresTeacher: false,
     requiresSchoolNomination: false,
     wideningParticipation: false,
@@ -1665,7 +1665,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "A tightly argued 1,500-word essay on a live economic question is exactly the kind of independent thinking you'll do at university, and the prompts are global, so you can use evidence from the UK or anywhere else.",
     officialUrl: "https://www.thehuea.org/competitions/hieec",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     dateConfidence: "confirmed",
   }),
 
@@ -1696,7 +1696,7 @@ export const opportunities: Opportunity[] = [
     teacherPitch:
       "Free for every UK school and almost no admin: register once and your students get on-demand webinars that build on A-level content, plus an optional research component and mentoring for keen students.",
     officialUrl: "https://ercouncil.org/the-ercs-econ-club/",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     requiresTeacher: true,
     dateConfidence: "confirmed",
   }),
@@ -1762,7 +1762,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "A taste of how economics is studied with data at one of London's top universities, at no cost to you.",
     officialUrl: "https://summerschools.suttontrust.com/course/imperial-college-london/economics-finance-and-data-science/",
-    sourceLastChecked: "2026-11-22",
+    sourceLastChecked: "2026-12-06",
     wideningParticipation: true,
     dateConfidence: "confirmed",
   }),
@@ -1796,7 +1796,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "The titles read like Cambridge supervision questions, so it's good practice at arguing both sides with theory and evidence, even if you don't place.",
     officialUrl: "https://marshallsoc.org/marshall-society-essay-competition-2026/",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     dateConfidence: "previous-cycle",
   }),
   // ---- Added 17 Nov 2026 from a manual source search; every fact checked on the official page that day. ----
@@ -1804,7 +1804,7 @@ export const opportunities: Opportunity[] = [
   entry("ucl-masterclass-history-politics-economics", {
     eventTime: "4pm to 5pm",
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     timeNeeded: "an hour",
     name: "UCL Masterclass: History, Politics and Economics",
     provider: "UCL",
@@ -1835,7 +1835,7 @@ export const opportunities: Opportunity[] = [
 
   entry("seo-london-empower", {
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     timeNeeded: "18 months, alongside school",
     name: "SEO Empower",
     provider: "SEO London",
@@ -1865,7 +1865,7 @@ export const opportunities: Opportunity[] = [
 
   entry("british-economics-olympiad", {
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     timeNeeded: "two online tests, maybe a final",
     name: "British Economics Olympiad",
     provider: "Rochester Independent College",
@@ -1895,7 +1895,7 @@ export const opportunities: Opportunity[] = [
 
   entry("warwick-future-economist-essay", {
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     timeNeeded: "a few weeks of writing",
     name: "Warwick Future Economist Essay Competition",
     provider: "University of Warwick",
@@ -1927,7 +1927,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "Malaysia Auditorium, Centre Building, LSE, or online on LSE Live",
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     timeNeeded: "1–2 hours",
     name: "Climate, nature and prosperity",
     provider: "LSE Department of Geography and Environment",
@@ -1960,7 +1960,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     timeNeeded: "1–2 hours",
     name: "Martin Lewis in conversation: to understand the causes of things, and then do something about them",
     provider: "LSE Department of Government",
@@ -1981,7 +1981,7 @@ export const opportunities: Opportunity[] = [
     recurring: false,
     eligibilitySummary: "Open to the public: in-person tickets by ballot, or watch online.",
     eligibilityDetails:
-      "To attend in person, request one ticket through the online ballot, which opens at 10am on Tuesday 5 January 2027 and stays open until at least 10am on Wednesday 6 January. The event is also streamed online.",
+      "To attend in person, request one ticket through the online ballot, which opens at 10am on Tuesday 5 January 2027 and stays open until at least 10am on Wednesday 6 January. The event is also streamed online, and registration to watch opens on Monday 21 December 2026.",
     description:
       "LSE alumnus Martin Lewis, the consumer champion and financial-education campaigner, talks with LSE President Larry Kramer about turning understanding into action: making complex financial advice accessible, campaigning for change, and the role of the social sciences in tackling the problems society faces.",
     whyRelevant:
@@ -1994,7 +1994,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     timeNeeded: "1–2 hours",
     name: "On the politics of desire and the economics of the other",
     provider: "LSE Department of Management",
@@ -2028,7 +2028,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-11-30",
+    sourceLastChecked: "2026-12-06",
     timeNeeded: "1–2 hours",
     name: "Cooperatives in the twenty-first century",
     provider: "LSE Department of Economics",
@@ -2055,6 +2055,263 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "Incentives, the theory of the firm and the distribution of income, argued with standard economic tools.",
     officialUrl: "https://www.lse.ac.uk/events/cooperatives",
+    dateConfidence: "confirmed",
+  }),
+  entry("lse-international-trade-order-discontents", {
+    eventTime: "6.30pm to 8pm",
+    venue: "Alumni Theatre, Chen Kin Ku Building, LSE, or online",
+    addedOn: "2026-12-06",
+    sourceLastChecked: "2026-12-06",
+    timeNeeded: "1–2 hours",
+    name: "The international trade order and its discontents",
+    provider: "LSE Department of Economic History",
+    type: "Taster / event",
+    subjects: ["Economics"],
+    topics: ["Economics", "International Economics", "Economic History"],
+    yearGroups: ["Year 12"],
+    location: "London (LSE campus) / Online",
+    deliveryMode: "hybrid",
+    ukWide: true,
+    minAge: null,
+    maxAge: null,
+    costType: "free",
+    eventStart: "2027-01-28",
+    eventEnd: "2027-01-28",
+    status: "open",
+    recurring: false,
+    eligibilitySummary: "Open to the public: no ticket needed in person, or register to watch online.",
+    eligibilityDetails:
+      "No ticket or registration is needed to attend in person. Entry is first come, first served, so arrive early. To watch online, register on the official page.",
+    description:
+      "This event asks whether the world is going back to economic nationalism. Tariffs, export controls and industrial policy are all on the rise, and the trade rules set up after the Second World War are under strain. It compares today with earlier eras of protectionism.",
+    whyRelevant:
+      "Free trade and protectionism come up in A-level economics, and this puts today's tariffs in historical context.",
+    officialUrl: "https://www.lse.ac.uk/economic-history/events/2026-27/the-international-trade-order-and-its-discontents",
+    dateConfidence: "confirmed",
+  }),
+  entry("lse-just-economics-banerjee", {
+    eventTime: "6.30pm to 8pm",
+    venue: "LSE campus; the room is sent to ticket holders",
+    addedOn: "2026-12-06",
+    sourceLastChecked: "2026-12-06",
+    timeNeeded: "1–2 hours",
+    name: "Just economics: a better deal for people and planet",
+    provider: "LSE Economics of Environment and Energy Programme and STICERD",
+    type: "Taster / event",
+    subjects: ["Economics"],
+    topics: ["Economics", "Development Economics", "Public Policy"],
+    yearGroups: ["Year 12"],
+    location: "London (LSE campus)",
+    deliveryMode: "in-person",
+    ukWide: false,
+    minAge: null,
+    maxAge: null,
+    costType: "free",
+    applicationsOpen: "2027-02-01",
+    eventStart: "2027-02-09",
+    eventEnd: "2027-02-09",
+    status: "open",
+    recurring: false,
+    eligibilitySummary: "Open to the public: in-person tickets by ballot.",
+    eligibilityDetails:
+      "Request one ticket through the online ballot, which opens at 10am on Monday 1 February 2027 and stays open until at least 10am on Tuesday 2 February. You hear within three working days whether you got one. This event is in person only.",
+    description:
+      "Nobel Prize winner Abhijit Banerjee talks about his new book. The world's poorest people are hit hardest by a hotter climate that richer countries mostly caused, while emissions from poorer countries are set to rise. He argues that rich countries should pay poorer ones for the harm, and that poorer countries should cut their emissions in return.",
+    whyRelevant:
+      "A chance to hear a Nobel laureate on development economics, externalities and climate policy.",
+    officialUrl: "https://www.lse.ac.uk/events/just-economics",
+    dateConfidence: "confirmed",
+  }),
+  entry("lse-ai-death-of-behavioural-science", {
+    eventTime: "6.30pm to 8pm",
+    venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
+    addedOn: "2026-12-06",
+    sourceLastChecked: "2026-12-06",
+    timeNeeded: "1–2 hours",
+    name: "Is AI the death of behavioural science?",
+    provider: "LSE Department of Psychological and Behavioural Science",
+    type: "Taster / event",
+    subjects: ["Economics"],
+    topics: ["Economics", "AI", "Data"],
+    yearGroups: ["Year 12"],
+    location: "London (LSE campus) / Online",
+    deliveryMode: "hybrid",
+    ukWide: true,
+    minAge: null,
+    maxAge: null,
+    costType: "free",
+    applicationsOpen: "2027-01-13",
+    eventStart: "2027-02-15",
+    eventEnd: "2027-02-15",
+    status: "open",
+    recurring: false,
+    eligibilitySummary: "Open to the public: in-person tickets requested online, or watch online.",
+    eligibilityDetails:
+      "To attend in person, request one ticket through the online form, which opens at 12 noon on Wednesday 13 January 2027. Registration to watch online opens the same day.",
+    description:
+      "A debate on what AI means for behavioural science. AI can now stand in for research participants and tailor persuasion to each person. The panel asks when that helps research, when it turns into manipulation, and which skills behavioural scientists will need.",
+    whyRelevant:
+      "Worth going to if behavioural economics interests you: it shows where the field is heading.",
+    officialUrl: "https://www.lse.ac.uk/events/behavioural-science-ai",
+    dateConfidence: "confirmed",
+  }),
+  entry("lse-purpose-driven-business-impact-economy", {
+    eventTime: "6.30pm to 8pm",
+    venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
+    addedOn: "2026-12-06",
+    sourceLastChecked: "2026-12-06",
+    timeNeeded: "1–2 hours",
+    name: "Purpose-driven business and the impact economy",
+    provider: "LSE Marshall Institute",
+    type: "Taster / event",
+    subjects: ["Economics"],
+    topics: ["Economics", "Business"],
+    yearGroups: ["Year 12"],
+    location: "London (LSE campus) / Online",
+    deliveryMode: "hybrid",
+    ukWide: true,
+    minAge: null,
+    maxAge: null,
+    costType: "free",
+    applicationsOpen: "2027-02-08",
+    eventStart: "2027-03-03",
+    eventEnd: "2027-03-03",
+    status: "open",
+    recurring: false,
+    eligibilitySummary: "Open to the public: in-person tickets requested online, or watch online.",
+    eligibilityDetails:
+      "To attend in person, request one ticket through the online form, which opens at 12 noon on Monday 8 February 2027. Registration to watch online opens on Wednesday 13 January 2027.",
+    description:
+      "Paul Polman, who ran Unilever from 2008 to 2019, gives a lecture on what business is for. He looks at what companies that put a social purpose first have learned about creating value and allocating capital, and what that means for the rest of the economy.",
+    whyRelevant:
+      "Links to what firms aim for beyond profit, and to how they respond to social and environmental costs.",
+    officialUrl: "https://www.lse.ac.uk/events/business-1",
+    dateConfidence: "confirmed",
+  }),
+  entry("lse-stamp-lecture-helene-rey", {
+    eventTime: "6.30pm to 8pm",
+    venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
+    addedOn: "2026-12-06",
+    sourceLastChecked: "2026-12-06",
+    timeNeeded: "1–2 hours",
+    name: "The Stamp Lecture: Hélène Rey",
+    provider: "London School of Economics and Political Science",
+    type: "Taster / event",
+    subjects: ["Economics"],
+    topics: ["Economics", "International Economics", "Monetary Policy", "Finance"],
+    yearGroups: ["Year 12"],
+    location: "London (LSE campus) / Online",
+    deliveryMode: "hybrid",
+    ukWide: true,
+    minAge: null,
+    maxAge: null,
+    costType: "free",
+    applicationsOpen: "2027-02-08",
+    eventStart: "2027-03-09",
+    eventEnd: "2027-03-09",
+    status: "open",
+    recurring: false,
+    eligibilitySummary: "Open to the public: in-person tickets requested online, or watch online.",
+    eligibilityDetails:
+      "To attend in person, request one ticket through the online form, which opens at 12 noon on Monday 8 February 2027. Registration to watch online opens on Wednesday 13 January 2027.",
+    description:
+      "This year's Stamp Lecture is given by Hélène Rey, Professor of Economics at London Business School. Her research covers trade and financial imbalances, financial crises and the international monetary system. The title of the lecture hasn't been announced yet.",
+    whyRelevant:
+      "A leading international macroeconomist, whose work is on exchange rates, capital flows and financial crises.",
+    officialUrl: "https://www.lse.ac.uk/events/stamp-lecture-1",
+    dateConfidence: "confirmed",
+  }),
+  entry("lse-wellbeing-public-policy-layard", {
+    eventTime: "6.30pm to 8pm",
+    venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
+    addedOn: "2026-12-06",
+    sourceLastChecked: "2026-12-06",
+    timeNeeded: "1–2 hours",
+    name: "Is wellbeing the central issue for public policy and social science?",
+    provider: "London School of Economics and Political Science",
+    type: "Taster / event",
+    subjects: ["Economics"],
+    topics: ["Economics", "Public Policy", "Labour Economics"],
+    yearGroups: ["Year 12"],
+    location: "London (LSE campus) / Online",
+    deliveryMode: "hybrid",
+    ukWide: true,
+    minAge: null,
+    maxAge: null,
+    costType: "free",
+    applicationsOpen: "2027-02-08",
+    eventStart: "2027-03-15",
+    eventEnd: "2027-03-15",
+    status: "open",
+    recurring: false,
+    eligibilitySummary: "Open to the public: in-person tickets requested online, or watch online.",
+    eligibilityDetails:
+      "To attend in person, request one ticket through the online form, which opens at 12 noon on Monday 8 February 2027. Registration to watch online opens on Wednesday 13 January 2027.",
+    description:
+      "Richard Layard has argued for 25 years that people's wellbeing should be the goal of government policy. Here the question is whether it should also be the main thing social scientists study. Evan Davis, the BBC presenter and former BBC economics editor, takes part.",
+    whyRelevant:
+      "Goes straight to a common essay question: is GDP a good measure of living standards?",
+    officialUrl: "https://www.lse.ac.uk/events/well-being-public-policy",
+    dateConfidence: "confirmed",
+  }),
+  entry("lse-horse-power-pre-industrial-england", {
+    eventTime: "6.30pm to 8pm",
+    venue: "Old Theatre, Old Building, LSE, or online",
+    addedOn: "2026-12-06",
+    sourceLastChecked: "2026-12-06",
+    timeNeeded: "1–2 hours",
+    name: "Horse power: the economic development of pre-industrial England",
+    provider: "LSE Department of Economic History",
+    type: "Taster / event",
+    subjects: ["Economics"],
+    topics: ["Economics", "Economic History"],
+    yearGroups: ["Year 12"],
+    location: "London (LSE campus) / Online",
+    deliveryMode: "hybrid",
+    ukWide: true,
+    minAge: null,
+    maxAge: null,
+    costType: "free",
+    eventStart: "2027-05-13",
+    eventEnd: "2027-05-13",
+    status: "open",
+    recurring: false,
+    eligibilitySummary: "Open to the public: no ticket needed in person, or register to watch online.",
+    eligibilityDetails:
+      "No ticket or registration is needed to attend in person. Entry is first come, first served, so arrive early. To watch online, register on the official page.",
+    description:
+      "Jordan Claridge talks about his book on horses in medieval England. Horses powered farming and trade before industrialisation, and it was peasants, not lords, who bred the working horses the economy ran on.",
+    whyRelevant:
+      "Economic history with a clear argument about what drives growth. Good if you're thinking about an economic history degree.",
+    officialUrl: "https://www.lse.ac.uk/events/horse-power-the-economic-development-of-pre-industrial-england",
+    dateConfidence: "confirmed",
+  }),
+  entry("oxford-uniq", {
+    addedOn: "2026-12-06",
+    sourceLastChecked: "2026-12-06",
+    name: "UNIQ (Economics and Management, or PPE)",
+    provider: "University of Oxford",
+    type: "University programme",
+    subjects: ["Economics"],
+    topics: ["Economics", "Business", "Public Policy"],
+    yearGroups: ["Year 12"],
+    location: "Oxford (residential), open to state-school students across the UK",
+    deliveryMode: "in-person",
+    ukWide: true,
+    costType: "free",
+    applicationsOpen: "2026-12-15",
+    applicationDeadline: "2027-01-19",
+    status: "coming-soon",
+    recurring: true,
+    eligibilitySummary: "Year 12 students at UK state schools with strong grades.",
+    eligibilityDetails:
+      "For UK state-school students with high academic potential in Year 12 in England and Wales (Year 13 in Northern Ireland, S5 in Scotland). Applications close at 1pm on Tuesday 19 January 2027. The official page has the full selection criteria.",
+    description:
+      "Oxford's free residential programme for state-school students. You pick a course, and Economics and Management and Philosophy, Politics and Economics are both on the list. Applications open on 15 December 2026.",
+    whyRelevant:
+      "A free residential at Oxford in the subject you'd apply for.",
+    officialUrl: "https://www.uniq.ox.ac.uk/",
+    wideningParticipation: true,
     dateConfidence: "confirmed",
   }),
 ];

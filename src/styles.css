@@ -399,7 +399,7 @@ mark { color: inherit; background: none; }
 
 /* ---------- Links that look like the old buttons ---------- */
 .wordmark, .topnav a, .tabbar a, .about-link, a.btn { text-decoration: none; color: inherit; }
-a.btn-ink { color: var(--paper); }
+a.btn-ink, a.btn-primary { color: var(--paper); }
 
 /* ---------- Home ---------- */
 .home { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }

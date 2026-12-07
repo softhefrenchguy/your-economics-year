@@ -81,9 +81,15 @@ mark { color: inherit; background: none; }
 .skip-link:focus { top: 12px; }
 .pen { font-family: var(--hand); font-weight: 600; color: var(--pen); }
 
-/* Highlighters: a band across the lower part of the line, like a real pen stroke. */
-.hl { background: linear-gradient(transparent 54%, var(--hl) 54% 92%, transparent 92%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.hl-free { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 56%, var(--hl-pink) 56% 92%, transparent 92%); }
+/* Highlighters: the marker goes right behind the words, top to bottom, so it never looks
+   half on the text and half under it. In dark mode the marker stays bright and the words on
+   it go dark, like highlighter on a page. */
+.hl { padding: 0 0.12em; margin: 0 -0.06em; border-radius: 0.12em; background: var(--hl); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hl-free { padding: 0 0.32em; border-radius: 3px; font-weight: 700; color: var(--ink); background: var(--hl-pink); }
+@media screen {
+  :root[data-theme="dark"] .hl { background: #ffe45c; color: #16202f; }
+  :root[data-theme="dark"] .hl-free { background: #ff9bd2; color: #16202f; }
+}
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -249,6 +255,7 @@ mark { color: inherit; background: none; }
 .listing-date { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 2px; text-transform: uppercase; }
 .listing-date span { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; color: var(--muted); line-height: 1.2; }
 .listing-date strong { font-family: var(--serif); font-weight: 700; font-size: 36px; line-height: 1; letter-spacing: -0.02em; }
+.listing-date strong.is-word { font-size: 25px; letter-spacing: 0; padding: 4px 0 3px; }
 .listing-date em { margin-top: 3px; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--ink); line-height: 1.2; }
 .who-tag { color: var(--ink); font-weight: 600; }
 .date-time { font-family: var(--sans, inherit); font-weight: 600; font-size: 15px; }
@@ -356,6 +363,10 @@ mark { color: inherit; background: none; }
 .chip { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--rule-strong); white-space: nowrap; }
 .chip-accent { background: var(--ink); color: var(--paper); box-shadow: none; }
 .detail-provider { color: var(--muted) !important; font-weight: 600; }
+.detail-when { display: flex; align-items: center; gap: 8px; width: fit-content; padding: 8px 12px; border-radius: 6px; background: var(--wash); color: var(--ink) !important; font-weight: 700; }
+.facts { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--body); }
+.facts strong { display: inline-block; min-width: 4.2em; color: var(--ink); }
+.start-also { margin: 26px 0 2px; font-size: 13px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
 .detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 6px; }
 .detail-lead { font-size: 17px; color: var(--ink) !important; }
 .note-line { font-size: 14px; color: var(--muted) !important; }

@@ -306,7 +306,7 @@ export default function App() {
             {views.map((v) => (
               <PageLink key={v.id} to={v.id} onGo={go} current={view === v.id}>
                 {v.label}
-                {v.id === "year" && saved.length > 0 && <span className="count">{saved.length}</span>}
+                {v.id === "year" && saved.length > 0 && view !== "start" && <span className="count">{saved.length}</span>}
               </PageLink>
             ))}
             <PageLink to="about" onGo={go} current={view === "about"}>
@@ -536,7 +536,7 @@ export default function App() {
           <PageLink key={v.id} to={v.id} onGo={go} current={view === v.id}>
             <Icon name={v.icon} size={21} />
             <span>{v.id === "browse" ? "Browse" : v.label}</span>
-            {v.id === "year" && saved.length > 0 && <span className="dot">{saved.length}</span>}
+            {v.id === "year" && saved.length > 0 && view !== "start" && <span className="dot">{saved.length}</span>}
           </PageLink>
         ))}
       </nav>

@@ -30,6 +30,8 @@ export function Listing({
 }) {
   const at = dateOverride ?? listDate(item);
   const parts = at ? dayParts(at.date) : null;
+  // "January 2027" with no day: the month goes where the day number would be.
+  const monthOnly = at?.date.length === 7;
   const note = dateOverride ? null : todayNote(item, today);
   const canApply = item.status === "open" && !needsTeacher(item);
   const closing = note ? null : closingSoon(item, today);
@@ -46,9 +48,9 @@ export function Listing({
       <div className="listing-date" aria-hidden="true">
         {parts ? (
           <>
-            <span>{at?.lastYear ? "LAST YR" : parts.weekday}</span>
-            <strong>{parts.day}</strong>
-            <span>{parts.month}</span>
+            <span>{at?.lastYear ? "LAST YR" : monthOnly ? "IN" : parts.weekday}</span>
+            <strong className={monthOnly ? "is-word" : undefined}>{monthOnly ? parts.month : parts.day}</strong>
+            <span>{monthOnly ? at!.date.slice(0, 4) : parts.month}</span>
             {what && <em>{what}</em>}
           </>
         ) : item.status === "open" ? (

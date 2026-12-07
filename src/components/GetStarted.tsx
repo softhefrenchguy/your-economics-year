@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Opportunity } from "../types/opportunity";
 import { resources } from "../data/resources";
 import type { ViewId } from "../lib/links";
-import { interests, suggestListings, suggestReads, type InterestId, type School, type StartChoices } from "../lib/start";
+import { interests, interestScore, suggestListings, suggestReads, type InterestId, type School, type StartChoices } from "../lib/start";
 import { Icon } from "./Icon";
 import { Listing } from "./Listing";
 import { PageLink } from "./PageLink";
@@ -44,6 +44,9 @@ export function GetStarted({
   // Fixed when the step opens, so the list doesn't reshuffle as things are saved.
   const listings = useMemo(() => suggestListings(items, choices, today), [items, choices.interests, choices.school, today]);
   const reads = useMemo(() => suggestReads(resources), []);
+  // What matches the interests picked, then whatever else is open, kept apart so nothing looks like a wrong match.
+  const matched = listings.filter((item) => interestScore(item, choices.interests) > 0);
+  const others = listings.filter((item) => !matched.includes(item));
   const savedHere = listings.filter((item) => saved.includes(item.id)).length;
   const wantedHere = reads.filter((item) => wanted.includes(item.id)).length;
 
@@ -99,17 +102,31 @@ export function GetStarted({
         <section>
           <h1>Save two things you'd do</h1>
           <p className="start-sub">
-            These are open now{choices.interests.length > 0 ? " and match what you picked" : ""}. Tap the bookmark on two of them. You can
-            open any of them to read more first.
+            {matched.length > 0
+              ? "These are open now and match what you picked."
+              : choices.interests.length > 0
+                ? "Nothing open right now matches what you picked, so here's what's coming up first."
+                : "These are open now."}{" "}
+            Tap the bookmark on two of them. You can open any of them to read more first.
           </p>
           <p className="start-count" role="status">
             {savedHere} of 2 saved
           </p>
           <div className="home-list">
-            {listings.map((item) => (
+            {(matched.length > 0 ? matched : others).map((item) => (
               <Listing key={item.id} item={item} today={today} saved={saved.includes(item.id)} onOpen={onOpen} onSave={onSave} />
             ))}
           </div>
+          {matched.length > 0 && others.length > 0 && (
+            <>
+              <p className="start-also">Also open now</p>
+              <div className="home-list">
+                {others.map((item) => (
+                  <Listing key={item.id} item={item} today={today} saved={saved.includes(item.id)} onOpen={onOpen} onSave={onSave} />
+                ))}
+              </div>
+            </>
+          )}
         </section>
       )}
 

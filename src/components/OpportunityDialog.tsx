@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Opportunity } from "../types/opportunity";
 import { formatDate } from "../lib/opportunities";
-import { costLabel, isRollingOpen, isTalk, kindWord, needsTeacher, officialAction, statusName, teacherMessage, whenLabel } from "../lib/display";
+import { costLabel, dateWord, isRollingOpen, isTalk, kindWord, listDate, needsTeacher, officialAction, spokenDate, statusName, teacherMessage, whenLabel } from "../lib/display";
 import { wrongDateLink } from "../lib/contact";
 import { Icon } from "./Icon";
 import { OfficialLink } from "./OfficialLink";
@@ -87,6 +87,16 @@ export function OpportunityDialog({
       ].filter((date): date is [string, string] => !!date[1]) as [string, string][])
     : [];
   const canApply = item.status === "open" && !needsTeacher(item);
+  // The one date that matters, said in words right under the title.
+  const at = item.status === "closed" ? null : listDate(item);
+  const word = at && !at.lastYear ? dateWord(item, at.date) : null;
+  const keyDate =
+    at && word
+      ? `${word === "closes" ? "Apply by" : word === "opens" ? "Opens" : "Happens"} ${spokenDate(at.date)}${at.date.length === 10 ? ` ${at.date.slice(0, 4)}` : ""}${
+          word === "happens" && item.eventTime ? `, ${item.eventTime}` : ""
+        }`
+      : null;
+  const confidence = confidenceLabel(item);
   return (
     <dialog
       ref={dialog}
@@ -109,6 +119,11 @@ export function OpportunityDialog({
         </p>
         <h2 id="detail-title">{item.name}</h2>
         <p className="detail-provider">{item.provider}</p>
+        {keyDate && (
+          <p className="detail-when">
+            <Icon name="calendar" size={17} /> {keyDate}
+          </p>
+        )}
 
         <div className="detail-actions">
           {canApply ? (
@@ -168,20 +183,30 @@ export function OpportunityDialog({
         )}
 
         <h3>Where and how much</h3>
-        <p>
-          {item.location} · {item.deliveryMode === "hybrid" ? "in person or online" : item.deliveryMode.replace("-", " ")} ·{" "}
-          {item.costType === "free" ? "free to take part" : item.costType === "unknown" ? "cost not listed on the official page" : costLabel(item)}
-        </p>
-        {item.venue && <p>Where exactly: {item.venue}</p>}
+        <ul className="facts">
+          <li>
+            <strong>Where</strong> {item.location} ({item.deliveryMode === "hybrid" ? "in person or online" : item.deliveryMode.replace("-", " ")})
+          </li>
+          {item.venue && (
+            <li>
+              <strong>Room</strong> {item.venue}
+            </li>
+          )}
+          <li>
+            <strong>Cost</strong>{" "}
+            {item.costType === "free" ? "Free" : item.costType === "unknown" ? "Not listed on the official page" : costLabel(item)}
+          </li>
+          {item.timeNeeded && (
+            <li>
+              <strong>Time</strong> {item.timeNeeded}
+            </li>
+          )}
+        </ul>
         {item.financialSupport && <p>{item.financialSupport}</p>}
-        {item.timeNeeded && (
-          <p className="time-line">
-            <Icon name="clock" size={15} /> Time it takes: {item.timeNeeded}
-          </p>
-        )}
 
         <h3>
-          When <span className={`confidence confidence-${item.dateConfidence}`}>{confidenceLabel(item)}</span>
+          When{" "}
+          {confidence !== "Confirmed" && <span className={`confidence confidence-${item.dateConfidence}`}>{confidence}</span>}
         </h3>
         {dates.length > 0 ? (
           <dl className="dates">

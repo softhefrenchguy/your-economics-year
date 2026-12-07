@@ -5,7 +5,7 @@ import type { Resource } from "../data/resources";
 import { inTab, listDate, whoTag } from "./display";
 
 export const interests = [
-  { id: "money", label: "Money and banking", topics: ["Monetary Policy", "Banking", "Finance", "Markets", "Risk"] },
+  { id: "money", label: "Money and banking", topics: ["Monetary Policy", "Banking", "Finance", "Risk"] },
   { id: "policy", label: "Government and policy", topics: ["Public Policy", "Fiscal Policy", "Labour Economics"] },
   { id: "business", label: "Business and start-ups", topics: ["Business", "Entrepreneurship", "Professional Services"] },
   { id: "world", label: "The world economy", topics: ["International Economics", "Development Economics", "Economic History"] },

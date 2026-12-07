@@ -63,7 +63,7 @@ function Card({ item, track }: { item: Resource; track: Track }) {
           ) : (
             <span className="resource-library">Ask your school or local library</span>
           )}
-          {!done && (
+          {(!done || wanted) && (
             <button className={`resource-done ${wanted ? "is-want" : ""}`} aria-pressed={wanted} onClick={() => track.onWant(item.id)}>
               <Icon name="bookmark" size={14} /> {wanted ? "On my list" : "Add to my list"}
               <span className="sr-only">: {item.title}</span>
@@ -137,7 +137,7 @@ export function ReadListen(track: Track) {
   const shown = kinds.filter((k) => !kind || k.id === kind);
   const count = (id: ResourceKind | null) => resources.filter((item) => !id || item.kind === id).length;
   const doneCount = resources.filter((item) => track.progress[item.id]?.done).length;
-  const list = resources.filter((item) => track.wanted.includes(item.id) && !track.progress[item.id]?.done);
+  const list = resources.filter((item) => track.wanted.includes(item.id));
 
   return (
     <div className="page">

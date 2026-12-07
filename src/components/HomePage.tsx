@@ -1,7 +1,6 @@
 import type { Opportunity } from "../types/opportunity";
 import { inTab, listDate } from "../lib/display";
 import type { ViewId } from "../lib/links";
-import { RUN_BY } from "../lib/contact";
 import { Icon } from "./Icon";
 import { Listing } from "./Listing";
 import { PageLink } from "./PageLink";
@@ -111,22 +110,7 @@ export function HomePage({
         </ol>
       </section>
 
-      <section className="home-section home-split">
-        <div className="home-card">
-          <h2>Who's behind it</h2>
-          <p>
-            {RUN_BY}, a student, built this site and runs it. No university or organiser is involved, and nobody
-            pays to be listed.
-          </p>
-          <p className="card-links">
-            <PageLink to="about" onGo={onGo}>
-              About the site
-            </PageLink>
-            <PageLink to="contact" onGo={onGo}>
-              Get in touch
-            </PageLink>
-          </p>
-        </div>
+      <section className="home-section">
         <div className="home-card">
           <h2>Are you a teacher?</h2>
           <p>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FDFCF9" />
+    <meta name="theme-color" content="#FAF7F0" />
     <meta name="color-scheme" content="light dark" />
     <script>
       // Light or dark before the page draws, so it never flashes the wrong one. Same rule as
@@ -15,7 +15,7 @@
         } catch (e) {}
         if (theme !== "dark") theme = "light";
         document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#13171E" : "#FDFCF9";
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#13171E" : "#FAF7F0";
       })();
     </script>
     <meta

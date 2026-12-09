@@ -72,7 +72,7 @@ export function HomePage({
       </section>
 
       {soon.length > 0 && (
-        <section className="home-section" aria-labelledby="soon-title">
+        <section className="home-section home-soon" aria-labelledby="soon-title">
           <header className="home-head">
             <h2 id="soon-title">Coming up first</h2>
             <PageLink to="browse" onGo={onGo} className="more-link">
@@ -110,7 +110,7 @@ export function HomePage({
         </ol>
       </section>
 
-      <section className="home-section">
+      <section className="home-section home-teacher">
         <div className="home-card">
           <h2>Are you a teacher?</h2>
           <p>

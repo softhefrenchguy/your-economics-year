@@ -6,7 +6,7 @@ import { formatDate } from "../lib/opportunities";
 import { Icon } from "./Icon";
 import { OfficialLink } from "./OfficialLink";
 
-// One dated listing: big serif date on the left, then the title and one meta line that starts
+// One dated listing: big bold date on the left, then the title and one meta line that starts
 // with what kind of thing it is; save on the right. The friend's red pen does the urgency: a
 // "closes in 5 days" note under a deadline in the next fortnight, and on the day itself the
 // pale-yellow band, a circle round the date and "last day!" in the margin.

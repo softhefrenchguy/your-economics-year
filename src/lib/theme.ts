@@ -5,7 +5,7 @@ export type Theme = "light" | "dark";
 
 const key = "your-economics-year:theme:v1";
 // The browser bar colour on phones: the paper of each theme.
-const barColour: Record<Theme, string> = { light: "#FDFCF9", dark: "#13171E" };
+const barColour: Record<Theme, string> = { light: "#FAF7F0", dark: "#13171E" };
 
 export function savedTheme(): Theme | null {
   try {

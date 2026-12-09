@@ -1,8 +1,12 @@
 ---
 name: Your Economics Year
-description: Year 12 Economics opportunities as an annotated newspaper of the year.
+description: Year 12 Economics opportunities as an annotated plan of the year: white cards on warm paper, marked up in red pen and highlighter.
 colors:
-  paper: "#fdfcf9"
+  paper: "#faf7f0"
+  surface: "#ffffff"
+  card-line: "#ece6d6"
+  band: "#fff7e0"
+  teacher-soft: "#eaf0fb"
   ink: "#16202f"
   ink-hover: "#2a3649"
   muted: "#5b6372"
@@ -19,27 +23,27 @@ colors:
   dash: "#8a8f99"
 typography:
   headline:
-    fontFamily: "Spectral, Georgia, serif"
+    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
     fontSize: "clamp(30px, 3.2vw, 42px)"
     fontWeight: 700
     lineHeight: 1.08
     letterSpacing: "-0.012em"
   page-title:
-    fontFamily: "Spectral, Georgia, serif"
+    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
     fontSize: "clamp(34px, 5vw, 52px)"
     fontWeight: 800
     lineHeight: 1.04
   section:
-    fontFamily: "Spectral, Georgia, serif"
+    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
     fontSize: "22px"
     fontWeight: 800
   title:
-    fontFamily: "Spectral, Georgia, serif"
+    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
     fontSize: "19px"
     fontWeight: 700
     lineHeight: 1.22
   date:
-    fontFamily: "Spectral, Georgia, serif"
+    fontFamily: "Bricolage Grotesque Variable, Segoe UI, system-ui, sans-serif"
     fontSize: "36px"
     fontWeight: 700
     lineHeight: 1
@@ -107,15 +111,15 @@ components:
 
 **Creative North Star: "The Annotated Paper"**
 
-The site reads like a good newspaper of your year that a clever friend has marked up for you. The structure is calm and official: a double-ruled masthead, serif headlines, hairline rules, and a chronological list where every listing leads with a big serif date. The character comes from the annotations on top: red pen notes in the margin ("you are here", "today!", "closes in 5 days"), a red circle round today's date, highlighter on one phrase per headline and on "free", and the occasional economics diagram joke drawn in the gutter.
+The site reads like a good newspaper of your year that a clever friend has marked up for you. The structure is calm and friendly: a clean masthead, bold grotesque headlines, and a chronological list of white cards on warm paper where every listing leads with a big bold date. The character comes from the annotations on top: red pen notes in the margin ("you are here", "today!", "closes in 5 days"), a red circle round today's date, highlighter on one phrase per headline and on "free", and the occasional economics diagram joke drawn in the gutter.
 
 It's honest by design. The headline is written from the data, and always from the whole tab, so a filter or a search never makes it untrue. The year chart counts only real dates, with confirmed dates as solid ink bars and last year's dates as dashed outlines. "Last year" is labelled everywhere it applies, and screen readers hear "not confirmed".
 
 The paper has one urgent voice: the friend's red pen. Anything that needs attention (a deadline in the next fortnight, new dates, two things on the same day) is written by hand on the row it concerns. There are no alert boxes, no coloured stripes and no system-red text.
 
 **Key Characteristics:**
-- Warm white paper, near-black ink, hairline rules, a double rule under the masthead.
-- Serif (Spectral) for the masthead, headlines, titles and big dates; Public Sans for everything read.
+- Warm paper, white cards, near-black ink, and a few full-width tinted bands; no double rules.
+- Bricolage Grotesque for the masthead, headlines, titles and big dates; Public Sans for everything read.
 - Handwriting (Caveat) in pen red, for margin notes, countdowns and diagram jokes.
 - Chronological sections: This week, Later in <month>, each later month, Any time. Your year opens with "Next two weeks".
 - The data-driven year chart is the hero image; there are no photos.
@@ -153,11 +157,11 @@ Every colour above is a token, redefined under `:root[data-theme="dark"]` (scree
 
 ## Typography
 
-**Display and titles:** Spectral (self-hosted, 500/700/800)
+**Display and titles:** Bricolage Grotesque Variable (self-hosted, with its optical-size axis; 700–800, tight letter-spacing: -0.03em on page headlines, -0.015em to -0.02em on section and card titles)
 **Body:** Public Sans Variable (self-hosted)
 **Annotations:** Caveat 600 (self-hosted)
 
-**Character:** An official broadsheet serif for anything you'd read as news, a plain modern sans for the details, and real-looking handwriting for the friend's notes.
+**Character:** A bold, friendly grotesque for headlines and dates (it replaced Spectral on 9 Dec 2026, because the serif made the site look like a newspaper to read rather than things to join), a plain modern sans for the details, and real-looking handwriting for the friend's notes. The line above a headline is handwriting too, never a red uppercase kicker.
 
 ### Hierarchy
 - **Headline** (700, clamp(30px, 3.2vw, 42px), 1.08): the data-driven lead on Browse.
@@ -181,7 +185,7 @@ Below 760px the masthead loses its nav, a four-item bottom tab bar (Browse, Your
 
 ## Elevation & Depth
 
-Flat paper. Depth comes from rules: hairlines between listings, a 2px ink rule above teacher items and date boxes, and a double rule under the masthead and at the top of every sheet. Only sheets and the toast cast a shadow, because they float.
+Warm paper with white cards on it. Listings, books and podcasts, teacher items, stats and empty states are white cards (14–18px corners, a 1px `card-line` border, no shadow). A few whole areas sit on a full-width tint so the page is not all paper: "Coming up first" on the home page and the Opportunities intro column on the pale-yellow `band`, the teacher card on `teacher-soft`, the email box on `wash` running into the footer. No double rules anywhere; the masthead has one hairline. Only sheets and the toast cast a shadow, because they float.
 
 ### Shadow Vocabulary
 - **Sheet** (`box-shadow: 0 24px 60px rgb(22 32 47 / 0.28)`): details and About sheets.
@@ -194,7 +198,7 @@ Mostly square: 6px on buttons and sheets, 4px on chips and date boxes, 8px on th
 ## Components
 
 ### Buttons
-- **Ink:** ink fill, paper text, 6px corners, 42px tall; used for the one action that matters ("Sign up on the official site", "Apply", "Add dates to my calendar").
+- **Ink:** ink fill, paper text, pill-shaped (fully round ends), 42px tall; used for the one action that matters ("Sign up on the official site", "Apply", "Add dates to my calendar").
 - **Plain:** transparent with a 1.5px rule-strong inset outline that darkens to ink on hover.
 - **Text:** underlined 13px bold muted text ("Mark as done", "Got it", "Show all", "Clear").
 - **Save:** a round 36px bookmark button on every listing; it fills with ink when saved.
@@ -209,11 +213,11 @@ Mostly square: 6px on buttons and sheets, 4px on chips and date boxes, 8px on th
 - **Detail sheet chips:** 24px, 1.5px outline: status (ink-filled when open), kind, when, cost.
 
 ### Navigation
-- **Masthead:** serif wordmark, text nav with a 2px ink underline on the current page, the edition line ("Year 12 · 2026/27") in small caps above 1040px, a round 40px light/dark switch (moon in light, sun in dark) at the end, and a double rule beneath.
+- **Masthead:** bold grotesque wordmark, text nav with a 2px ink underline on the current page, the edition line ("Year 12 · 2026/27") in small caps above 1040px, a round 40px light/dark switch (moon in light, sun in dark) at the end, and one hairline beneath.
 - **Phone:** the bottom tab bar; the current item is ink, the rest muted, with a red count badge on Your year.
 
 ### Listing (signature)
-Date column, serif title (a button that opens details), one meta line (kind word in ink · organiser · place · free/cost · time it takes · "your teacher signs you up" in blue), and a save button. A deadline in the next two weeks gets a pen note under the meta line ("closes in 5 days", "closes tomorrow!"). Today's listing gets the pale-yellow band, a red pen circle round its date, a handwritten "today!" or "last day!", and its sign-up button inline. Last-year listings get a dashed date box; closed ones fade to 55%.
+A white card: date column, bold title (a button that opens details), one meta line (kind word in ink · organiser · place · free/cost · time it takes · "your teacher signs you up" in blue), and a save button. A deadline in the next two weeks gets a pen note under the meta line ("closes in 5 days", "closes tomorrow!"). Today's listing gets a highlighter stripe down its left edge, a red pen circle round its date (stopping above the "happens"/"closes" word), a handwritten "today!" or "last day!", and its sign-up button inline. Last-year listings get a dashed date box; closed ones fade to 55%.
 
 ### Your year rows
 The same listing grid, with the next step written out in ink ("Apply by 30 Nov · then takes place 21 Jan") and a remove button. The list opens with "Next two weeks"; those rows carry pen notes ("tomorrow!", "in 14 days"). New or moved dates are a pen "new dates!" on the row, with one plain line at the top ("New dates for one thing you saved, marked in red pen below. Got it"). Two things on the same day get "same day as another one you saved".

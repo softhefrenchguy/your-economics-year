@@ -1,95 +1,65 @@
 import { alertsEnabled } from "../lib/alerts";
-import { CONTACT_EMAIL, contactLink, RUN_BY, SOCIALS, wrongDateLink } from "../lib/contact";
+import { CONTACT_EMAIL, contactLink, SOCIALS, wrongDateLink } from "../lib/contact";
 import type { ViewId } from "../lib/links";
 import { Icon } from "./Icon";
 import { PageLink } from "./PageLink";
 
 type Go = (view: ViewId) => void;
 
-// About: what the site is, how the dates are kept honest, and how each part works.
+// About: what the site is, that it's independent, why you can trust the dates and how to use it. Kept short
+// on purpose (friends' feedback, 7 Dec 2026: "About is too long"); the details live on the pages.
 export function AboutPage({ onGo, onInstall }: { onGo: Go; onInstall: (() => void) | null }) {
   return (
     <article className="doc">
-      <p className="eyebrow">About</p>
-      <h1>What this is</h1>
+      <h1>About</h1>
       <p className="doc-lead">
-        This is a list of things Year 12 students can do outside lessons if they're thinking about economics at
-        university. It covers competitions, lectures, tasters, summer schools and work experience, sorted by date.
+        It's every economics thing we could find for Year 12, from free talks to summer schools, in date order. It's
+        for anyone thinking about economics at uni.
       </p>
 
-      <h2>Who runs it</h2>
+      <h2>Is it independent?</h2>
       <p>
-        {RUN_BY}, a student, built this site and runs it. No university, school or organiser is involved, and nobody
-        pays to be listed. The site only shows things a student in London can do. That means events in London,
-        online ones, and ones open to the whole UK.
+        Yes. No university or organiser is involved, and nobody pays to be on here. For now we only list things you
+        can do from London, online or anywhere in the UK.
       </p>
 
-      <h2>Where the information comes from</h2>
+      <h2>Can you trust the dates?</h2>
       <p>
-        Every listing links to its organiser's official page and shows when it was last checked. When next year's
-        dates aren't out yet, you'll see last year's date, clearly marked "Expected". Nothing is guessed. If you spot something wrong, <a href={wrongDateLink()}>tell us</a>.
+        We check every listing against its official page, and each one says when we last did. If this year's dates
+        aren't out yet, the card says “Expected” and shows last year's. Spot something wrong?{" "}
+        <a href={wrongDateLink()}>Tell us</a>.
       </p>
 
-      <h2>Open now and Opening later</h2>
+      <h2>How to use it</h2>
       <p>
-        <strong>Open now:</strong> apply, sign up or turn up now. <strong>Opening later:</strong> everything coming up, in
-        the order it opens. A card saying <strong>“Opens”</strong> has a confirmed date. A faded card marked{" "}
-        <strong>“Expected”</strong> ran last year and hasn't published this year's dates, so it shows last year's date,
-        marked “last yr”.
+        Find something in{" "}
+        <PageLink to="browse" onGo={onGo}>
+          Explore
+        </PageLink>{" "}
+        and tap the bookmark. It goes into My plan in the order you need to act, and you can put the dates in your
+        calendar from there. If your teacher has to sign you up, the listing gives you a message to send them. Your
+        saves stay on this device, so there's no account.
       </p>
-
-      <h2>My plan</h2>
-      <p>
-        Everything you save, in the order you need to act, with a button to put the dates in your own calendar. Tick
-        things off and jot down what you got from them, ready for your personal statement. When something you saved
-        gets this year's dates, it tells you. It's all kept in this browser on this device: no account, and saving
-        something never emails you.
-      </p>
-
       {alertsEnabled() && (
-        <>
-          <h2>Deadlines by email</h2>
-          <p>
-            If you sign up at the bottom of any page, you get one email a week with what's closing soon and what has
-            just opened. That is the only thing that is ever emailed, and only if you ask for it. We keep your email
-            address and nothing else, and you can unsubscribe from any email.
-          </p>
-        </>
+        <p>
+          Want deadlines by email? We're getting a weekly email ready, with what's closing soon. Sign up at the bottom of any page and you'll get it once it starts.
+          That's the only email we send.
+        </p>
       )}
 
-      <h2>Sending things to your teacher</h2>
-      <p>
-        Some opportunities need your school to sign you up. Those listings show a short message for your teacher, with
-        the official link, in a box you can change. Copy it, or tap “Email it” to open it in your own email app. Nothing
-        is sent for you.
-      </p>
-
-      <h2>Books and podcasts</h2>
-      <p>
-        Explore also has books, podcasts, free courses and websites for the weeks between events. Add them to your
-        reading list, tick off what you've done and add a line on it; it all goes in My plan.
-      </p>
-
-      <h2>Sharing a listing</h2>
-      <p>
-        Every listing has its own link. Use <strong>Share</strong> in a listing to send it to a friend or post it in a
-        class chat.
-      </p>
-
-      <h2>For teachers</h2>
+      <h2>Teachers</h2>
       <p>
         The{" "}
         <PageLink to="teachers" onGo={onGo}>
           teachers' page
         </PageLink>{" "}
-        lists what needs a school to sign students up, and prints a one-page list of what's on each term, to put up or
-        email out.
+        lists everything that needs a school to sign students up, with a one-page list you can print.
       </p>
 
       <h2>Put it on your phone</h2>
       <p>
-        It works like an app from your home screen. On an iPhone, tap Share, then <strong>Add to Home Screen</strong>.
-        On Android, open the browser menu and tap <strong>Install app</strong> or <strong>Add to home screen</strong>.
+        On an iPhone, tap Share, then <strong>Add to Home Screen</strong>. On Android, open the browser menu and tap{" "}
+        <strong>Install app</strong>.
       </p>
       {onInstall && (
         <button className="btn btn-ink install-btn" onClick={onInstall}>
@@ -106,7 +76,6 @@ export function AboutPage({ onGo, onInstall }: { onGo: Go; onInstall: (() => voi
 export function PrivacyPage() {
   return (
     <article className="doc">
-      <p className="eyebrow">Privacy</p>
       <h1>Privacy</h1>
       <p className="doc-lead">
         You can use the whole site without telling us who you are. There are no accounts and no cookies.{" "}
@@ -116,8 +85,8 @@ export function PrivacyPage() {
 
       <h2>Who runs this</h2>
       <p>
-        {RUN_BY}, a student, runs Your Economics Year. No school, university or organiser is involved. If you want
-        to ask something, or want something corrected or deleted, email{" "}
+        Your Economics Year is independent. No school, university or organiser is involved. If you want to ask
+        something, or want something corrected or deleted, email{" "}
         <a href={contactLink()}>{CONTACT_EMAIL}</a>.
       </p>
 
@@ -147,7 +116,7 @@ export function PrivacyPage() {
           <p>
             If you sign up, we keep your email address and nothing else: no name, school or year group. It is stored by
             Buttondown, the service that sends the email, and used for one thing, which is sending you one email a
-            week. We don't track which emails you open or what you click, and we never pass your address on or send
+            week once it starts. We don't track which emails you open or what you click, and we never pass your address on or send
             anything sponsored to it. Every email has an unsubscribe link. To have your address deleted completely,
             email us.
           </p>
@@ -162,6 +131,10 @@ export function PrivacyPage() {
         Every listing links to its organiser's own page. Once you're there, that organisation's privacy policy applies,
         not this one.
       </p>
+      <p>
+        If you tap “Google” or “Outlook” to add a date to your calendar, the listing's name, date and link go to Google
+        or Microsoft so they can add it. “Apple / iPhone” makes a file on your device and sends nothing.
+      </p>
 
       <h2>Your rights</h2>
       <p>
@@ -173,7 +146,7 @@ export function PrivacyPage() {
         </a>
         .
       </p>
-      <p className="doc-updated">Last updated 6 December 2026.</p>
+      <p className="doc-updated">Last updated 9 December 2026.</p>
     </article>
   );
 }
@@ -184,7 +157,7 @@ export function ContactPage({ onGo }: { onGo: Go }) {
       <p className="eyebrow">Contact</p>
       <h1>Get in touch</h1>
       <p className="doc-lead">
-        Email <a href={contactLink()}>{CONTACT_EMAIL}</a> and it reaches {RUN_BY}, who runs the site.
+        Email <a href={contactLink()}>{CONTACT_EMAIL}</a>. A real person reads every email.
       </p>
 
       <div className="contact-grid">

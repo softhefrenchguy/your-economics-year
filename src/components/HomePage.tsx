@@ -44,7 +44,7 @@ export function HomePage({
           What can you <mark className="hl">actually do</mark> for economics in Year 12?
         </h1>
         <p className="hero-sub">
-          Here's the list. Talks, competitions and programmes in London or online, sorted by date, each with a
+          Here's the list. Talks, competitions and programmes in London, online or open to the whole UK, sorted by date, each with a
           link to the official page. It's free and you don't need an account.
         </p>
         <div className="hero-actions">

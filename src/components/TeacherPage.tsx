@@ -124,7 +124,7 @@ export function TeacherPage({
         </div>
       )}
       <p className="teacher-caption">
-        This is an independent, student-built directory, not affiliated with any provider listed here. Each item
+        This is an independent directory, not affiliated with any provider listed here. Each item
         links to its own official page — that page, not this one, is the source of truth on current dates and
         eligibility.
       </p>

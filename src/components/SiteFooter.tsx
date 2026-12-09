@@ -1,5 +1,5 @@
 import { formatDate } from "../lib/opportunities";
-import { contactLink, RUN_BY, SOCIALS, wrongDateLink } from "../lib/contact";
+import { contactLink, SOCIALS, wrongDateLink } from "../lib/contact";
 import type { ViewId } from "../lib/links";
 import { PageLink } from "./PageLink";
 
@@ -11,7 +11,7 @@ export function SiteFooter({ today, onGo }: { today: string; onGo: (view: ViewId
       <div className="footer-top">
         <div className="footer-brand">
           <p className="footer-wordmark">Your Economics Year</p>
-          <p>Economics things to do in Year 12, sorted by date. Built and run by {RUN_BY}, a student.</p>
+          <p>Economics things to do in Year 12, sorted by date. Independent and free.</p>
         </div>
         <nav className="footer-col" aria-label="Explore">
           <h2>Explore</h2>
@@ -38,7 +38,7 @@ export function SiteFooter({ today, onGo }: { today: string; onGo: (view: ViewId
       </div>
       <div className="footer-bottom">
         <p>
-          What's open, not open yet and closed is worked out live from today's date ({formatDate(today, true)}). Each
+          What's open now and what's opening later is worked out live from today's date ({formatDate(today, true)}). Each
           listing shows when it was last checked against its official page, which always has the final word.
         </p>
         <p>Not affiliated with any organiser listed here.</p>

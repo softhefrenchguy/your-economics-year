@@ -1,7 +1,7 @@
 {
   "name": "Your Economics Year",
   "short_name": "Econ Year",
-  "description": "Competitions, talks, courses and work experience for Year 12 Economics students in London, in date order.",
+  "description": "Talks, competitions, courses and work experience for Year 12 Economics, in London, online or open to the whole UK, in date order.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

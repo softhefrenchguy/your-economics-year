@@ -12,7 +12,8 @@
     "check-sources": "node --experimental-strip-types scripts/check-sources.mjs",
     "draft-updates": "node --experimental-strip-types scripts/draft-updates.mjs",
     "discover-opportunities": "node --experimental-strip-types scripts/discover-opportunities.mjs",
-    "weekly": "node --experimental-strip-types scripts/weekly.mjs"
+    "weekly": "node --experimental-strip-types scripts/weekly.mjs",
+    "weekly-email": "node scripts/draft-weekly-email.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",

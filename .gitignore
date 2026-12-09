@@ -9,6 +9,8 @@ scripts/.draft-summary.json
 scripts/.discovery-summary.json
 pr-body.md
 discovery-pr-body.md
+# Weekly email drafts (made by npm run weekly-email; sent from Buttondown, not kept here)
+drafts/
 # Local AI/editor tooling, not part of the site
 .agents/
 .claude/

@@ -36,6 +36,16 @@ describe("weekly email", () => {
     expect(email.body).toContain("unsubscribe");
   });
 
+  it("the designed version has the same listings, links only to the site and pins link colours", () => {
+    const hrefs = [...email.html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    for (const href of hrefs) expect(href.startsWith("https://youreconomicsyear.com/") || href.startsWith("mailto:hello@")).toBe(true);
+    const ids = (text: string) => new Set([...text.matchAll(/listing=([a-z0-9-]+)/g)].map((m) => m[1]));
+    expect([...ids(email.html)].sort()).toEqual([...ids(email.body)].sort());
+    // Buttondown recolours links, so every link's text sits in a span with its own colour.
+    for (const m of email.html.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)) expect(m[1]).toMatch(/<span style="[^"]*color:/);
+    expect(email.html).not.toContain("<script");
+  });
+
   it("says so when nothing is on", () => {
     const quiet = weeklyEmail([] as Opportunity[], today);
     expect(quiet.subject).toBe("Next two weeks in Year 12 economics");

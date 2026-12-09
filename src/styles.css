@@ -313,6 +313,22 @@ mark { color: inherit; background: none; }
 .empty-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
 .plan-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+/* Add to calendar: a fold-out list of named dates, each with Google / Outlook / Apple buttons. */
+.cal-add { margin-top: 18px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--card-line); border-radius: 14px; }
+.cal-add summary { display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; list-style: none; }
+.cal-add summary::-webkit-details-marker { display: none; }
+.cal-add summary::after { content: "+"; margin-left: auto; font-size: 20px; line-height: 1; color: var(--muted); }
+.cal-add[open] summary::after { content: "–"; }
+.cal-add .plan-hint { margin-top: 10px; }
+.cal-add .text-button { margin-top: 12px; text-align: left; }
+.cal-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.cal-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.cal-row:first-child { border-top: 0; }
+.cal-row p { font-size: 14.5px; }
+.cal-item { display: block; color: var(--muted); font-size: 13.5px; }
+.cal-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.cal-buttons .btn-small { margin-top: 0; }
+.sheet .cal-add { margin-top: 0; }
 .plan-hint { margin-top: 8px; color: var(--muted); font-size: 13.5px; max-width: 62ch; }
 .plan-news { margin-top: 22px; font-size: 15px; }
 .install-btn { align-self: flex-start; }
@@ -379,13 +395,23 @@ mark { color: inherit; background: none; }
 .detail-when { display: flex; align-items: center; gap: 8px; width: fit-content; padding: 8px 14px; border-radius: 12px; background: var(--band); color: var(--ink) !important; font-weight: 700; }
 .facts { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--body); }
 .facts strong { display: inline-block; min-width: 4.2em; color: var(--ink); }
-.start-also { margin: 26px 0 2px; font-size: 13px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+/* In the tutorial, the two groups of listings each get a proper heading: what matches, then something different. */
+.start h2.start-group { margin: 26px 0 12px; font-size: 20px; letter-spacing: -0.015em; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 6px; }
 .detail-lead { font-size: 17px; color: var(--ink) !important; }
 .note-line { font-size: 14px; color: var(--muted) !important; }
 .teacher-box { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--teacher-soft); }
 .teacher-box p { color: var(--teacher) !important; font-weight: 600; }
 .teacher-box .btn-ghost { background: var(--paper); }
+.teacher-msg { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.teacher-msg label { font-size: 13px; font-weight: 700; color: var(--ink); }
+.teacher-msg textarea {
+  display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--card-line); border-radius: 12px; resize: vertical;
+  font: inherit; font-size: 15px; line-height: 1.45; color: var(--ink); background: var(--surface);
+}
+.teacher-msg textarea:focus { outline: none; border-color: var(--ink); }
+.teacher-msg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.teacher-msg-status { font-size: 13.5px; font-weight: 700; color: var(--teacher); }
 .confidence { padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--rule-strong); color: var(--muted); }
 .confidence-confirmed { background: var(--ink); color: var(--paper); box-shadow: none; }
 .dates { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; }

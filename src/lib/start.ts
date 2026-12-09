@@ -20,6 +20,14 @@ export interface StartChoices {
 }
 export const noChoices: StartChoices = { interests: [], school: null, finished: false };
 
+// The heading over the listings that match: "Matches money and banking", "Matches money and banking
+// and data and AI", or for three or more, "Matches what you picked".
+export function matchHeading(chosen: InterestId[]): string {
+  const names = interests.filter((interest) => chosen.includes(interest.id)).map((interest) => interest.label.charAt(0).toLowerCase() + interest.label.slice(1));
+  if (names.length === 0 || names.length > 2) return "Matches what you picked";
+  return `Matches ${names.join(" and ")}`;
+}
+
 // How many of the chosen interests a listing touches.
 export function interestScore(item: Opportunity, chosen: InterestId[]): number {
   return interests.filter((interest) => chosen.includes(interest.id) && interest.topics.some((topic) => item.topics.includes(topic)))

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Opportunity } from "../types/opportunity";
 import { resources } from "../data/resources";
 import type { ViewId } from "../lib/links";
-import { interests, interestScore, suggestListings, suggestReads, type InterestId, type School, type StartChoices } from "../lib/start";
+import { interests, interestScore, matchHeading, suggestListings, suggestReads, type InterestId, type School, type StartChoices } from "../lib/start";
 import { Icon } from "./Icon";
 import { Listing } from "./Listing";
 import { PageLink } from "./PageLink";
@@ -16,7 +16,8 @@ const kindWord = { book: "Book", podcast: "Podcast", course: "Free course", webs
 const steps = ["About you", "Save two things", "Something to read", "You're set"];
 
 // Four short steps that leave a new student with a plan: what they're into, two listings saved,
-// one thing to read. Every step can be skipped, and every answer stays on this device.
+// one thing to read. Next moves on whether or not anything was picked, "Skip the tour" jumps to the
+// end, and every answer stays on this device.
 export function GetStarted({
   items,
   today,
@@ -102,16 +103,15 @@ export function GetStarted({
         <section>
           <h1>Save two things you'd do</h1>
           <p className="start-sub">
-            {matched.length > 0
-              ? "These are open now and match what you picked."
-              : choices.interests.length > 0
-                ? "Nothing open right now matches what you picked, so here's what's coming up first."
-                : "These are open now."}{" "}
+            {matched.length === 0 && choices.interests.length > 0
+              ? "Nothing open right now matches what you picked, so here's what's coming up first. "
+              : "Everything here is open now. "}
             Tap the bookmark on two of them. You can open any of them to read more first.
           </p>
           <p className="start-count" role="status">
             {savedHere} of 2 saved
           </p>
+          {matched.length > 0 && <h2 className="start-group">{matchHeading(choices.interests)}</h2>}
           <div className="home-list">
             {(matched.length > 0 ? matched : others).map((item) => (
               <Listing key={item.id} item={item} today={today} saved={saved.includes(item.id)} onOpen={onOpen} onSave={onSave} />
@@ -119,7 +119,7 @@ export function GetStarted({
           </div>
           {matched.length > 0 && others.length > 0 && (
             <>
-              <p className="start-also">Also open now</p>
+              <h2 className="start-group">Something different you might like</h2>
               <div className="home-list">
                 {others.map((item) => (
                   <Listing key={item.id} item={item} today={today} saved={saved.includes(item.id)} onOpen={onOpen} onSave={onSave} />
@@ -203,8 +203,8 @@ export function GetStarted({
           <button className="btn btn-ink" onClick={() => move(step + 1)}>
             Next <Icon name="arrow" size={15} />
           </button>
-          <button className="text-button start-skip" onClick={() => move(step + 1)}>
-            Skip this step
+          <button className="text-button start-skip" onClick={() => move(steps.length - 1)}>
+            Skip the tour
           </button>
         </div>
       )}

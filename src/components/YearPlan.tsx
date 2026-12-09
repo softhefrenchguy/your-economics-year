@@ -12,7 +12,8 @@ import {
   type Progress,
   type ProgressMap,
 } from "../lib/plan";
-import { buildCalendar } from "../lib/calendar";
+import { calendarDates } from "../lib/calendar";
+import { CalendarAdd, downloadIcs } from "./CalendarAdd";
 import type { DateNews } from "../lib/news";
 import { savedSummary, suggestions } from "../lib/suggest";
 import type { Resource } from "../data/resources";
@@ -133,7 +134,7 @@ export function YearPlan({
   onToast: (message: string) => void;
 }) {
   const plan = buildPlan(items, today, progress);
-  const calendar = buildCalendar([...plan.upcoming.map((entry) => entry.item)], today, new Date().toISOString());
+  const dates = calendarDates([...plan.upcoming.map((entry) => entry.item)], today);
   const [copied, setCopied] = useState(false);
   const tips = suggestions(items, all, today);
   const readNudge = items.length >= 2 && readDone.length === 0;
@@ -142,16 +143,9 @@ export function YearPlan({
   // Keeps the note, in case it was ticked by mistake.
   const undo = (id: string) => onProgress(id, { done: false, note: progress[id]?.note ?? "", doneOn: "" });
 
-  function downloadCalendar() {
-    const url = URL.createObjectURL(new Blob([calendar.ics], { type: "text/calendar;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "your-economics-year.ics";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    onToast(`Downloaded ${calendar.count} ${calendar.count === 1 ? "date" : "dates"}. Open the file to add them to your calendar.`);
+  function downloadAll() {
+    downloadIcs(dates, "your-economics-year");
+    onToast(`Saved a file with all ${dates.length} dates. Open it to add them to your calendar.`);
   }
 
   async function copyRecord() {
@@ -218,19 +212,28 @@ export function YearPlan({
       </p>
 
       <div className="plan-actions">
-        {calendar.count > 0 && (
-          <button className="btn btn-ink" onClick={downloadCalendar}>
-            <Icon name="calendar" size={16} /> Add {calendar.count} {calendar.count === 1 ? "date" : "dates"} to my calendar
-          </button>
-        )}
         {(plan.done.length > 0 || readDone.length > 0) && (
           <button className="btn btn-plain" onClick={copyRecord}>
             <Icon name={copied ? "check" : "book"} size={16} /> {copied ? "Copied" : "Copy my notes"}
           </button>
         )}
       </div>
-      {calendar.count > 0 && (
-        <p className="plan-hint">Works with Google, Apple and Outlook calendars, with a reminder 3 days before each deadline.</p>
+      {dates.length > 0 && (
+        <details className="cal-add">
+          <summary>
+            <Icon name="calendar" size={16} /> Put my dates in my calendar ({dates.length === 1 ? "1 date" : `${dates.length} dates`})
+          </summary>
+          <p className="plan-hint">
+            Some things have more than one date, like a deadline and the day itself, so each one is listed. Tap your calendar
+            to add it.
+          </p>
+          <CalendarAdd entries={dates} showItem />
+          {dates.length > 1 && (
+            <button className="text-button" onClick={downloadAll}>
+              Or add all {dates.length} at once with one file (Apple Calendar, Outlook on a computer)
+            </button>
+          )}
+        </details>
       )}
 
       {news.length > 0 && (

@@ -60,8 +60,9 @@ export function AboutPage({ onGo, onInstall }: { onGo: Go; onInstall: (() => voi
 
       <h2>Sending things to your teacher</h2>
       <p>
-        Some opportunities need your school to sign you up. “Copy message for my teacher” copies a short message with
-        the official link for you to paste into an email or chat yourself. Nothing is sent for you.
+        Some opportunities need your school to sign you up. Those listings show a short message for your teacher, with
+        the official link, in a box you can change. Copy it, or tap “Email it” to open it in your own email app. Nothing
+        is sent for you.
       </p>
 
       <h2>Read &amp; listen</h2>

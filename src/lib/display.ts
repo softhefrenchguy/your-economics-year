@@ -4,9 +4,10 @@ import type { Opportunity, OpportunityStatus } from "../types/opportunity";
 import { actionDate, formatDate } from "./opportunities";
 
 export function teacherMessage(item: Opportunity): string {
-  const ask = item.requiresSchoolNomination
-    ? "Schools need to nominate students to take part."
-    : "A teacher needs to register our school to take part.";
+  // Same order as the note in the listing, so the message and the note never disagree.
+  const ask = item.requiresTeacher
+    ? "A teacher needs to register our school to take part."
+    : "Schools need to nominate students to take part.";
   return `Hi, I found ${item.name} (${item.provider}) for Year 12 students interested in Economics. ${ask} Would it be possible for our school to take part? Here's the official information: ${item.officialUrl}`;
 }
 

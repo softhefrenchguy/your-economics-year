@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { Opportunity } from "../types/opportunity";
 import { formatDate } from "../lib/opportunities";
-import { costLabel, dateWord, isRollingOpen, isTalk, kindWord, listDate, needsTeacher, officialAction, spokenDate, statusName, teacherMessage, whenLabel } from "../lib/display";
+import { costLabel, dateWord, isRollingOpen, isTalk, kindWord, listDate, needsTeacher, officialAction, spokenDate, statusName, whenLabel } from "../lib/display";
 import { wrongDateLink } from "../lib/contact";
 import { Icon } from "./Icon";
 import { OfficialLink } from "./OfficialLink";
+import { TeacherMessage } from "./TeacherMessage";
+import { CalendarAdd } from "./CalendarAdd";
+import { calendarDates } from "../lib/calendar";
 
 const defaultEligibility = "Check the official page for the exact eligibility criteria";
 
@@ -19,18 +22,19 @@ function confidenceLabel(item: Opportunity): string {
 export function OpportunityDialog({
   item,
   link,
+  today,
   saved,
   onSave,
   onClose,
 }: {
   item: Opportunity;
   link: string;
+  today: string;
   saved: boolean;
   onSave: (id: string) => void;
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState("");
   // The phone's own share sheet (WhatsApp, Messages…) where there is one; otherwise copy the link.
   async function share() {
@@ -87,6 +91,7 @@ export function OpportunityDialog({
       ].filter((date): date is [string, string] => !!date[1]) as [string, string][])
     : [];
   const canApply = item.status === "open" && !needsTeacher(item);
+  const calendar = calendarDates([item], today);
   // The one date that matters, said in words right under the title.
   const at = item.status === "closed" ? null : listDate(item);
   const word = at && !at.lastYear ? dateWord(item, at.date) : null;
@@ -146,6 +151,14 @@ export function OpportunityDialog({
         </div>
 
         {shared && shared !== "Link copied" && <p className="note-line">{shared}</p>}
+        {calendar.length > 0 && (
+          <details className="cal-add">
+            <summary>
+              <Icon name="calendar" size={16} /> Add {calendar.length === 1 ? "the date" : `the ${calendar.length} dates`} to my calendar
+            </summary>
+            <CalendarAdd entries={calendar} />
+          </details>
+        )}
         <p className="detail-lead">{item.description}</p>
         <h3>What you get out of it</h3>
         <p>{item.whyRelevant}</p>
@@ -164,21 +177,7 @@ export function OpportunityDialog({
                 ? "You can't enter this yourself. Your Economics teacher has to register your school."
                 : "You can't apply on your own. Your school has to nominate you."}
             </p>
-            <button
-              className="btn btn-ghost"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(teacherMessage(item));
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2500);
-                } catch {
-                  setCopied(false);
-                }
-              }}
-            >
-              <Icon name={copied ? "check" : "mail"} size={16} />
-              {copied ? "Copied. Paste it to your teacher" : "Copy message for my teacher"}
-            </button>
+            <TeacherMessage key={item.id} item={item} />
           </div>
         )}
 

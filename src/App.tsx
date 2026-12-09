@@ -545,6 +545,7 @@ export default function App() {
         <OpportunityDialog
           item={selected}
           link={listingUrl(selected.id)}
+          today={today}
           saved={saved.includes(selected.id)}
           onSave={toggleSaved}
           onClose={closeListing}

@@ -3,7 +3,7 @@ import { opportunities } from "../data/opportunities";
 import { resources } from "../data/resources";
 import { availableInLondon, withEffectiveStatus } from "./opportunities";
 import { inTab, whoTag } from "./display";
-import { interestScore, noChoices, suggestListings, suggestReads } from "./start";
+import { interestScore, matchHeading, noChoices, suggestListings, suggestReads } from "./start";
 
 const today = "2026-12-06";
 const live = withEffectiveStatus(opportunities.filter(availableInLondon), today);
@@ -33,5 +33,15 @@ describe("get started", () => {
     expect(picks.length).toBeGreaterThanOrEqual(3);
     expect(picks.every((item) => item.level === "start")).toBe(true);
     expect(new Set(picks.map((item) => item.kind)).size).toBeGreaterThan(1);
+  });
+});
+
+describe("matchHeading", () => {
+  it("names one or two interests in plain words", () => {
+    expect(matchHeading(["money"])).toBe("Matches money and banking");
+    expect(matchHeading(["money", "data"])).toBe("Matches money and banking and data and AI");
+  });
+  it("falls back to a short heading for three or more", () => {
+    expect(matchHeading(["money", "data", "policy"])).toBe("Matches what you picked");
   });
 });

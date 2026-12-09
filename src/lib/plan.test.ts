@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { opportunities } from "../data/opportunities";
 import type { Opportunity } from "../types/opportunity";
 import { buildPlan, confirmedSteps, recordText } from "./plan";
-import { buildCalendar } from "./calendar";
+import { buildCalendar, calendarDates, googleLink, outlookLink } from "./calendar";
 
 const today = "2026-11-15";
 const item = (overrides: Partial<Opportunity>): Opportunity => ({
@@ -72,5 +72,20 @@ describe("Add to calendar", () => {
     const { ics } = buildCalendar([long], today, "2026-11-15T19:00:00.000Z");
     expect(ics).toContain("A\\, very\\; long");
     for (const line of ics.split("\r\n")) expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
+  });
+});
+
+describe("One-tap calendar links", () => {
+  it("lists each date by name and builds Google and Outlook links for the whole day", () => {
+    const dates = calendarDates([essay, summer], today);
+    expect(dates.map((entry) => entry.title)).toContain("Deadline: Essay prize");
+    const deadline = dates.find((entry) => entry.title === "Deadline: Essay prize")!;
+    const google = new URL(googleLink(deadline));
+    expect(google.hostname).toBe("calendar.google.com");
+    expect(google.searchParams.get("dates")).toBe("20270129/20270130");
+    expect(google.searchParams.get("text")).toBe("Deadline: Essay prize");
+    const outlook = new URL(outlookLink(deadline));
+    expect(outlook.searchParams.get("startdt")).toBe("2027-01-29");
+    expect(outlook.searchParams.get("allday")).toBe("true");
   });
 });

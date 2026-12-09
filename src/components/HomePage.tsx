@@ -52,7 +52,7 @@ export function HomePage({
             Get started <Icon name="arrow" size={16} />
           </PageLink>
           <PageLink to="browse" onGo={onGo} className="btn btn-plain btn-big">
-            Browse opportunities
+            Explore everything
           </PageLink>
         </div>
         <dl className="stats">
@@ -100,7 +100,7 @@ export function HomePage({
           <li>
             <span className="step-n">2</span>
             <h3>Save it</h3>
-            <p>Tap the bookmark and it goes into Your year. You can add the dates to your calendar from there.</p>
+            <p>Tap the bookmark and it goes into My plan. You can add the dates to your calendar from there.</p>
           </li>
           <li>
             <span className="step-n">3</span>

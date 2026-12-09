@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { resources, type Resource, type ResourceKind } from "../data/resources";
 import type { Progress, ProgressMap } from "../lib/plan";
-import { numberWord } from "../lib/display";
 import { Icon, type IconName } from "./Icon";
 
-const kinds: { id: ResourceKind; label: string; many: string }[] = [
+// Books, podcasts, courses and sites. Shown in Explore (the tabs past "Things to do") and in the
+// "weeks when nothing's on" row; ticked-off ones and the reading list show in My plan.
+export const resourceKinds: { id: ResourceKind; label: string; many: string }[] = [
   { id: "book", label: "Books", many: "books" },
   { id: "podcast", label: "Podcasts", many: "podcasts" },
   { id: "course", label: "Free courses", many: "courses" },
@@ -28,7 +29,7 @@ function usePreview(): number {
   return narrow ? 2 : 4;
 }
 
-type Track = {
+export type Track = {
   progress: ProgressMap;
   today: string;
   onProgress: (id: string, entry: Progress) => void;
@@ -37,7 +38,7 @@ type Track = {
   onWant: (id: string) => void;
 };
 
-function Card({ item, track }: { item: Resource; track: Track }) {
+export function ResourceCard({ item, track }: { item: Resource; track: Track }) {
   const entry = track.progress[item.id];
   const done = entry?.done ?? false;
   const wanted = track.wanted.includes(item.id);
@@ -94,7 +95,7 @@ function Card({ item, track }: { item: Resource; track: Track }) {
   );
 }
 
-function KindSection({ kind, full, track }: { kind: (typeof kinds)[number]; full: boolean; track: Track }) {
+export function KindSection({ kind, full, track }: { kind: (typeof resourceKinds)[number]; full: boolean; track: Track }) {
   const [open, setOpen] = useState(false);
   const head = useRef<HTMLElement>(null);
   const preview = usePreview();
@@ -119,7 +120,7 @@ function KindSection({ kind, full, track }: { kind: (typeof kinds)[number]; full
       </header>
       <div className="resource-grid" id={`read-${kind.id}-list`}>
         {shown.map((item) => (
-          <Card key={item.id} item={item} track={track} />
+          <ResourceCard key={item.id} item={item} track={track} />
         ))}
       </div>
       {collapsible && (
@@ -129,54 +130,5 @@ function KindSection({ kind, full, track }: { kind: (typeof kinds)[number]; full
         </button>
       )}
     </section>
-  );
-}
-
-export function ReadListen(track: Track) {
-  const [kind, setKind] = useState<ResourceKind | null>(null);
-  const shown = kinds.filter((k) => !kind || k.id === kind);
-  const count = (id: ResourceKind | null) => resources.filter((item) => !id || item.kind === id).length;
-  const doneCount = resources.filter((item) => track.progress[item.id]?.done).length;
-  const list = resources.filter((item) => track.wanted.includes(item.id));
-
-  return (
-    <div className="page">
-      <h1 className="page-title">Read &amp; listen</h1>
-      <p className="page-intro">
-        For the weeks between events. Books, podcasts and free courses that get you thinking like an economist. Everything
-        with a link is free; books are worth asking your library for. Tick off what you've done and it goes in Your year,
-        with your notes.
-      </p>
-      <p className="pen read-tip">
-        {doneCount > 0
-          ? `${numberWord(doneCount)} done so far. Keep a line on each: what would you push back on?`
-          : "tip: it's not which book you read, it's what you made of it. Note one argument you'd push back on."}
-      </p>
-      <div className="kind-chips" role="group" aria-label="Kind of thing">
-        {[{ id: null, label: "Everything" }, ...kinds].map((k) => (
-          <button key={k.id ?? "all"} aria-pressed={kind === k.id} onClick={() => setKind(k.id)}>
-            {k.label} <span>{count(k.id)}</span>
-          </button>
-        ))}
-      </div>
-      <div className="page-list">
-        {list.length > 0 && (
-          <section className="list-section" aria-labelledby="read-mine">
-            <header className="section-head">
-              <h2 id="read-mine">Your list</h2>
-              <span>{list.length}</span>
-            </header>
-            <div className="resource-grid">
-              {list.map((item) => (
-                <Card key={item.id} item={item} track={track} />
-              ))}
-            </div>
-          </section>
-        )}
-        {shown.map((k) => (
-          <KindSection key={k.id} kind={k} full={kind !== null} track={track} />
-        ))}
-      </div>
-    </div>
   );
 }

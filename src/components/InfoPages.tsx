@@ -27,19 +27,18 @@ export function AboutPage({ onGo, onInstall }: { onGo: Go; onInstall: (() => voi
       <h2>Where the information comes from</h2>
       <p>
         Every listing links to its organiser's official page and shows when it was last checked. When next year's
-        dates aren't out yet, you'll see last year's month, clearly marked "last year". Nothing is guessed, and the
-        chart counts only real dates. If you spot something wrong, <a href={wrongDateLink()}>tell us</a>.
+        dates aren't out yet, you'll see last year's date, clearly marked "Expected". Nothing is guessed. If you spot something wrong, <a href={wrongDateLink()}>tell us</a>.
       </p>
 
-      <h2>Open now and Not open yet</h2>
+      <h2>Open now and Opening later</h2>
       <p>
-        <strong>Open now:</strong> apply, sign up or turn up now. <strong>Not open yet:</strong> everything coming up, in
-        the order it opens. A card saying <strong>“Opens”</strong> has a confirmed date. A card saying{" "}
-        <strong>“not announced yet”</strong> ran last year and hasn't published this year's dates, so it shows last
-        year's date, marked “last yr”.
+        <strong>Open now:</strong> apply, sign up or turn up now. <strong>Opening later:</strong> everything coming up, in
+        the order it opens. A card saying <strong>“Opens”</strong> has a confirmed date. A faded card marked{" "}
+        <strong>“Expected”</strong> ran last year and hasn't published this year's dates, so it shows last year's date,
+        marked “last yr”.
       </p>
 
-      <h2>Your year</h2>
+      <h2>My plan</h2>
       <p>
         Everything you save, in the order you need to act, with a button to put the dates in your own calendar. Tick
         things off and jot down what you got from them, ready for your personal statement. When something you saved
@@ -65,10 +64,10 @@ export function AboutPage({ onGo, onInstall }: { onGo: Go; onInstall: (() => voi
         is sent for you.
       </p>
 
-      <h2>Read &amp; listen</h2>
+      <h2>Books and podcasts</h2>
       <p>
-        Books, podcasts, free courses and websites for the weeks between events. Tick off what you've done and add a
-        line on it; it goes in Your year with everything else.
+        Explore also has books, podcasts, free courses and websites for the weeks between events. Add them to your
+        reading list, tick off what you've done and add a line on it; it all goes in My plan.
       </p>
 
       <h2>Sharing a listing</h2>

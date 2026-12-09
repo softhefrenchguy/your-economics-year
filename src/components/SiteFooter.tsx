@@ -15,9 +15,8 @@ export function SiteFooter({ today, onGo }: { today: string; onGo: (view: ViewId
         </div>
         <nav className="footer-col" aria-label="Explore">
           <h2>Explore</h2>
-          <PageLink to="browse" onGo={onGo}>Opportunities</PageLink>
-          <PageLink to="year" onGo={onGo}>Your year</PageLink>
-          <PageLink to="read" onGo={onGo}>Read &amp; listen</PageLink>
+          <PageLink to="browse" onGo={onGo}>Explore</PageLink>
+          <PageLink to="year" onGo={onGo}>My plan</PageLink>
           <PageLink to="teachers" onGo={onGo}>For teachers</PageLink>
         </nav>
         <nav className="footer-col" aria-label="About this site">

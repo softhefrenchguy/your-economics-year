@@ -39,6 +39,8 @@ export interface Filters {
   query: string;
   location: string;
   categories: Category[];
+  // Where: empty means everywhere we list.
+  places: Place[];
 }
 export const emptyFilters: Filters = {
   freeOnly: false,
@@ -48,7 +50,24 @@ export const emptyFilters: Filters = {
   query: "",
   location: "",
   categories: [],
+  places: [],
 };
+
+// The Where filter. We only list what a London-based student can reach (availableInLondon), so
+// for now there are three places; regions get added one at a time as each is researched.
+export type Place = "london" | "online" | "uk";
+export const placeOptions: { id: Place; label: string }[] = [
+  { id: "london", label: "London" },
+  { id: "online", label: "Online" },
+  { id: "uk", label: "Open to the whole UK" },
+];
+export function placesOf(item: Opportunity): Place[] {
+  const places: Place[] = [];
+  if (/london/i.test(item.location)) places.push("london");
+  if (item.deliveryMode === "online" || (item.deliveryMode !== "in-person" && /online/i.test(item.location))) places.push("online");
+  if (/uk-wide|uk schools|across the uk/i.test(item.location)) places.push("uk");
+  return places;
+}
 export const categoryOptions: Category[] = [
   "Competition",
   "Work experience",
@@ -141,6 +160,7 @@ export function filterOpportunities(
       (!filters.kind || kindOf(item) === filters.kind) &&
       matchesQuery(item, filters.query, forgiving) &&
       (!filters.location || item.location === filters.location) &&
+      (!filters.places.length || placesOf(item).some((place) => filters.places.includes(place))) &&
       (!filters.categories.length ||
         filters.categories.some((category) => categorise(item).includes(category))),
   );

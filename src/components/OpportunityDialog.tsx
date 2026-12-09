@@ -142,7 +142,7 @@ export function OpportunityDialog({
           )}
           <button className={`btn btn-icon ${saved ? "is-on" : ""}`} aria-pressed={saved} onClick={() => onSave(item.id)}>
             <Icon name={saved ? "check" : "bookmark"} size={17} />
-            <span>{saved ? "In your year" : "Add to your year"}</span>
+            <span>{saved ? "In My plan" : "Add to My plan"}</span>
           </button>
           <button className="btn btn-icon" onClick={share}>
             <Icon name={shared === "Link copied" ? "check" : "share"} size={17} />

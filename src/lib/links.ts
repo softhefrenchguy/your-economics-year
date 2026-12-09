@@ -1,5 +1,5 @@
-// Addresses. Every page has its own: <site>/ is the home page, <site>/opportunities/ the list,
-// <site>/about/ and so on. A listing is <site>/opportunities/?listing=<id>. The site is static, so
+// Addresses. Every page has its own: <site>/ is the home page, <site>/explore/ the list,
+// <site>/about/ and so on. A listing is <site>/explore/?listing=<id>. The site is static, so
 // the build writes a copy of index.html into a folder for each page (vite.config.ts) and the app
 // reads the address on load to decide what to show.
 const PARAM = "listing";
@@ -15,9 +15,8 @@ export function listingIdFromUrl(search: string): string | null {
 export const pagePaths = {
   home: "",
   start: "start/",
-  browse: "opportunities/",
-  year: "your-year/",
-  read: "read/",
+  browse: "explore/",
+  year: "my-plan/",
   teachers: "teachers/",
   about: "about/",
   privacy: "privacy/",
@@ -32,20 +31,30 @@ export const pagePath = (view: ViewId, base: string = import.meta.env.BASE_URL) 
 export const listingUrl = (id: string) => `${siteUrl()}${pagePaths.browse}?${PARAM}=${encodeURIComponent(id)}`;
 
 // Which page an address names. Older links still work: <site>/?view=year, <site>/?listing=<id>
-// (from before pages had their own addresses, and in every reel and story) and <site>/#privacy.
+// (from before pages had their own addresses, and in every reel and story), <site>/#privacy, and
+// the pages from before Explore and My plan (9 Dec 2026): Opportunities and Read & listen became
+// Explore, Your year became My plan.
 const OLD_VIEW = "view";
+const oldFolders: Record<string, ViewId> = { opportunities: "browse", read: "browse", "your-year": "year" };
+const folderOf = (pathname: string, base: string) => {
+  const rest = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+  return rest.replace(/(^|\/)index\.html$/, "").replace(/^\/+|\/+$/g, "");
+};
+// The old Read & listen address, which opens Explore on the books.
+export const isOldReadPage = (location: { pathname: string; search: string }, base: string = import.meta.env.BASE_URL) =>
+  folderOf(location.pathname, base) === "read" || new URLSearchParams(location.search).get(OLD_VIEW) === "read";
 export function viewFromLocation(
   location: { pathname: string; search: string; hash: string },
   base: string = import.meta.env.BASE_URL,
 ): ViewId {
-  const rest = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : location.pathname;
-  const folder = rest.replace(/(^|\/)index\.html$/, "").replace(/^\/+|\/+$/g, "");
+  const folder = folderOf(location.pathname, base);
   const byPath = viewIds.find((id) => id !== "home" && pagePaths[id] === `${folder}/`);
   if (byPath) return byPath;
+  if (oldFolders[folder]) return oldFolders[folder];
   if (folder) return "home";
   const params = new URLSearchParams(location.search);
   const old = params.get(OLD_VIEW);
-  const byOld = viewIds.find((id) => id === old);
+  const byOld = old === "read" ? "browse" : viewIds.find((id) => id === old);
   if (byOld) return byOld;
   if (listingIdFromUrl(location.search)) return "browse";
   if (location.hash === "#privacy") return "privacy";
@@ -86,9 +95,8 @@ export const listingWasPushed = () => Boolean((window.history.state as { listing
 export const pageTitles: Record<ViewId, string> = {
   home: "Your Economics Year · Year 12 Economics opportunities",
   start: "Get started · Your Economics Year",
-  browse: "Opportunities · Your Economics Year",
-  year: "Your year · Your Economics Year",
-  read: "Read & listen · Your Economics Year",
+  browse: "Explore · Your Economics Year",
+  year: "My plan · Your Economics Year",
   teachers: "For teachers · Your Economics Year",
   about: "About · Your Economics Year",
   privacy: "Privacy · Your Economics Year",

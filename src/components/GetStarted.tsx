@@ -168,7 +168,7 @@ export function GetStarted({
           <h1>You're set</h1>
           <p className="start-sub">
             {saved.length > 0 || wanted.length > 0
-              ? "Here's what you've got so far. What you saved is in Your year, and your reading list is in Read & listen."
+              ? "Here's what you've got so far. It's all in My plan: what you saved, in date order, and your reading list."
               : "You haven't saved anything yet, and that's fine. Have a look around and bookmark things as you go."}
           </p>
           <dl className="stats start-stats">
@@ -183,10 +183,10 @@ export function GetStarted({
           </dl>
           <div className="hero-actions">
             <PageLink to="year" onGo={onGo} className="btn btn-ink btn-big">
-              See Your year <Icon name="arrow" size={16} />
+              See My plan <Icon name="arrow" size={16} />
             </PageLink>
             <PageLink to="browse" onGo={onGo} className="btn btn-plain btn-big">
-              Browse everything
+              Explore everything
             </PageLink>
           </div>
           <p className="start-note">Want a nudge before things close? The weekly deadline email is at the bottom of this page.</p>

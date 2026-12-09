@@ -92,6 +92,21 @@ export function listDate(item: Opportunity): { date: string; lastYear: boolean }
   return last ? { date: last, lastYear: true } : null;
 }
 
+// For an "Expected" card (only last year's date is known): what happened last year, in words.
+// "Last year it closed on 31 August. We'll update this when they announce 2027's dates."
+export function expectedLine(item: Opportunity): string | null {
+  const at = listDate(item);
+  if (!at?.lastYear) return null;
+  const cycle = item.previousCycle;
+  const verb = at.date === cycle?.applicationDeadline ? "closed" : at.date === cycle?.eventStart ? "ran" : "opened";
+  const day = at.date.length === 10;
+  const when = new Intl.DateTimeFormat("en-GB", { day: day ? "numeric" : undefined, month: "long", timeZone: "UTC" }).format(
+    new Date(`${day ? at.date : `${at.date}-01`}T12:00:00Z`),
+  );
+  const next = Number(at.date.slice(0, 4)) + 1;
+  return `Last year it ${verb} ${day ? "on" : "in"} ${when}. We'll update this when they announce ${next}'s dates.`;
+}
+
 export function dayParts(date: string): { weekday: string; day: string; month: string } {
   const value = new Date(`${date.length === 7 ? `${date}-01` : date.slice(0, 10)}T12:00:00Z`);
   const part = (options: Intl.DateTimeFormatOptions) =>

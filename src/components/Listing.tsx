@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Opportunity } from "../types/opportunity";
 import type { Section } from "../lib/display";
-import { closingSoon, costInline, dateWord, dayParts, kindWord, listDate, needsTeacher, officialAction, placeLabel, shortProvider, spokenDate, todayNote, whoTag } from "../lib/display";
+import { closingSoon, costInline, dateWord, dayParts, expectedLine, kindWord, listDate, needsTeacher, officialAction, placeLabel, shortProvider, spokenDate, todayNote, whoTag } from "../lib/display";
 import { formatDate } from "../lib/opportunities";
 import { Icon } from "./Icon";
 import { OfficialLink } from "./OfficialLink";
@@ -43,8 +43,10 @@ export function Listing({
   const shownIsEvent = at && !at.lastYear && item.eventStart === at.date;
   const who = whoTag(item);
   const spoken = parts && at ? spokenDate(at.date, at.lastYear) : item.status === "open" ? "any time" : "date to be confirmed";
+  // Only last year's date is known: the card is faded and says what to expect.
+  const expected = dateOverride ? null : expectedLine(item);
   return (
-    <article className={`listing ${note ? "is-today" : ""} ${at?.lastYear ? "is-last-year" : ""} ${item.status === "closed" ? "is-closed" : ""}`}>
+    <article className={`listing ${note ? "is-today" : ""} ${at?.lastYear ? "is-last-year" : ""} ${expected ? "is-expected" : ""} ${item.status === "closed" ? "is-closed" : ""}`}>
       <div className="listing-date" aria-hidden="true">
         {parts ? (
           <>
@@ -105,6 +107,11 @@ export function Listing({
           {item.status === "closed" && <span> · closed</span>}
         </p>
         {closing && <p className="pen pen-line">{closing}</p>}
+        {expected && (
+          <p className="expected-line">
+            <strong>Expected</strong> {expected}
+          </p>
+        )}
         {note && canApply && (
           <OfficialLink className="btn btn-ink btn-small" item={item}>
             {officialAction(item)} <Icon name="arrow" size={15} />
@@ -114,7 +121,7 @@ export function Listing({
       <button
         className={`save ${saved ? "is-on" : ""}`}
         aria-pressed={saved}
-        aria-label={saved ? `Remove ${item.name} from your year` : `Save ${item.name} to your year`}
+        aria-label={saved ? `Remove ${item.name} from My plan` : `Save ${item.name} to My plan`}
         onClick={() => onSave(item.id)}
       >
         <Icon name={saved ? "check" : "bookmark"} size={18} />

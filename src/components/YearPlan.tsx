@@ -16,8 +16,11 @@ import { calendarDates } from "../lib/calendar";
 import { CalendarAdd, downloadIcs } from "./CalendarAdd";
 import type { DateNews } from "../lib/news";
 import { savedSummary, suggestions } from "../lib/suggest";
-import type { Resource } from "../data/resources";
+import { resources, type Resource } from "../data/resources";
+import { forYouPicks, readSampler } from "../lib/explore";
+import { suggestListings, type StartChoices } from "../lib/start";
 import { Icon } from "./Icon";
+import { Listing } from "./Listing";
 
 const resourceKind: Record<Resource["kind"], string> = { book: "Book", podcast: "Podcast", course: "Free course", website: "Website" };
 
@@ -86,7 +89,7 @@ function Row({
         )}
         {children}
       </div>
-      <button className="save" aria-label={`Remove ${item.name} from your year`} title="Remove from your year" onClick={() => onRemove(item.id)}>
+      <button className="save" aria-label={`Remove ${item.name} from My plan`} title="Remove from My plan" onClick={() => onRemove(item.id)}>
         <Icon name="close" size={16} />
       </button>
     </article>
@@ -111,8 +114,10 @@ export function YearPlan({
   onSave,
   onRemove,
   onBrowse,
-  onRead,
   onToast,
+  wanted,
+  onWant,
+  choices,
 }: {
   items: Opportunity[];
   // Everything on the site, for suggestions.
@@ -120,7 +125,7 @@ export function YearPlan({
   today: string;
   progress: ProgressMap;
   onProgress: (id: string, entry: Progress) => void;
-  // Books, podcasts and courses ticked off in Read & listen.
+  // Books, podcasts and courses ticked off in Explore.
   readDone: Resource[];
   readProgress: ProgressMap;
   onReadProgress: (id: string, entry: Progress) => void;
@@ -130,14 +135,16 @@ export function YearPlan({
   onSave: (id: string) => void;
   onRemove: (id: string) => void;
   onBrowse: () => void;
-  onRead: () => void;
   onToast: (message: string) => void;
+  // The reading list (books and podcasts the student wants to get to) and the Get started answers.
+  wanted: string[];
+  onWant: (id: string) => void;
+  choices: StartChoices;
 }) {
   const plan = buildPlan(items, today, progress);
   const dates = calendarDates([...plan.upcoming.map((entry) => entry.item)], today);
   const [copied, setCopied] = useState(false);
   const tips = suggestions(items, all, today);
-  const readNudge = items.length >= 2 && readDone.length === 0;
 
   const markDone = (id: string) => onProgress(id, { done: true, note: progress[id]?.note ?? "", doneOn: today });
   // Keeps the note, in case it was ticked by mistake.
@@ -158,21 +165,86 @@ export function YearPlan({
     }
   }
 
+  // The reading list, on the side: what the student wants to get to, with a tick for done.
+  const toRead = resources.filter((item) => wanted.includes(item.id) && !readProgress[item.id]?.done);
+  const readingCard = (
+    <section className="plan-card" aria-labelledby="plan-reading">
+      <h2 id="plan-reading">Reading list</h2>
+      {toRead.length ? (
+        <p>Books and podcasts you want to get to. Tick them off as you go.</p>
+      ) : (
+        <p>Nothing on it yet. For the weeks when nothing's on, here are two easy ways in.</p>
+      )}
+      <ul className="plan-reads">
+        {(toRead.length ? toRead : readSampler(resources).slice(0, 2)).map((item) => {
+          const on = wanted.includes(item.id);
+          return (
+            <li key={item.id}>
+              <span className="plan-read-kind" aria-hidden="true">
+                <Icon name={item.kind === "podcast" ? "headphones" : item.kind === "book" ? "book" : "globe"} size={17} />
+              </span>
+              <div>
+                {item.url ? (
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">
+                    {item.title}
+                  </a>
+                ) : (
+                  <strong>{item.title}</strong>
+                )}
+                <p>
+                  {resourceKind[item.kind]} · {item.by}
+                </p>
+              </div>
+              {on ? (
+                <button
+                  className="btn btn-plain btn-small"
+                  onClick={() => onReadProgress(item.id, { done: true, note: readProgress[item.id]?.note ?? "", doneOn: today })}
+                >
+                  <Icon name="check" size={14} /> Done
+                  <span className="sr-only">: {item.title}</span>
+                </button>
+              ) : (
+                <button className="btn btn-plain btn-small" onClick={() => onWant(item.id)}>
+                  <Icon name="bookmark" size={14} /> Add
+                  <span className="sr-only">: {item.title}</span>
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <button className="text-button" onClick={onBrowse}>
+        Find more in Explore →
+      </button>
+    </section>
+  );
+
+  // Never empty: before anything is saved it shows picks from the Get started answers.
   if (!items.length && !readDone.length) {
+    const picks = forYouPicks(all, choices, 3);
+    const starters = picks.length ? picks : suggestListings(all, choices, today, 3);
     return (
-      <div className="page">
-        <h1 className="page-title">Your year</h1>
-        <div className="empty">
-          <h2>Nothing saved yet.</h2>
-          <p>
-            Tap the bookmark next to anything that looks interesting. It'll appear here in the order you need to act, with
-            a button to put the dates in your calendar.
-          </p>
-          <div className="empty-actions">
-            <button className="btn btn-ink" onClick={onBrowse}>
-              See what's open <Icon name="arrow" size={15} />
-            </button>
+      <div className="page myplan">
+        <h1 className="page-title">My plan</h1>
+        <p className="page-intro">Everything you save goes here, in the order you need to act. It stays on this device.</p>
+        <div className="plan-grid">
+          <div className="plan-main">
+            <section className="plan-start" aria-labelledby="plan-start">
+              <h2 id="plan-start">Nothing saved yet. Start with these.</h2>
+              <p>
+                {picks.length
+                  ? "Picked from what you told us in Get started. Tap the bookmark to add one."
+                  : "These are open now. Tap the bookmark to add one, or tell us what you're into and we'll pick for you."}
+              </p>
+              {starters.map((item) => (
+                <Listing key={item.id} item={item} today={today} saved={false} onOpen={onOpen} onSave={onSave} />
+              ))}
+              <button className="btn btn-ink" onClick={onBrowse}>
+                See everything in Explore <Icon name="arrow" size={15} />
+              </button>
+            </section>
           </div>
+          <aside className="plan-side">{readingCard}</aside>
         </div>
       </div>
     );
@@ -204,12 +276,14 @@ export function YearPlan({
   }
 
   return (
-    <div className="page">
-      <h1 className="page-title">Your year</h1>
+    <div className="page myplan">
+      <h1 className="page-title">My plan</h1>
       <p className="page-intro">
-        Everything you've saved, in the order you need to act. It's kept in this browser on this device: no account, and
-        nothing is sent anywhere.
+        Everything you've saved, in the order you need to act. It stays on this device: no account, and nothing is sent
+        anywhere.
       </p>
+      <div className="plan-grid">
+      <div className="plan-main">
 
       <div className="plan-actions">
         {(plan.done.length > 0 || readDone.length > 0) && (
@@ -330,47 +404,6 @@ export function YearPlan({
           </section>
         )}
 
-        {(tips.length > 0 || readNudge) && (
-          <section className="list-section" aria-labelledby="plan-suggest">
-            <header className="section-head">
-              <h2 id="plan-suggest">To round out your year</h2>
-            </header>
-            {tips.length > 0 && <p className="plan-hint suggest-intro">{savedSummary(items)} A mix tells a better story than more of the same.</p>}
-            {tips.map(({ kind, missing, why, item, next }) => (
-              <article className="suggestion" key={kind}>
-                <p className="suggestion-why">
-                  <strong>{missing}</strong> {why}
-                </p>
-                <div className="suggestion-pick">
-                  <div>
-                    <button className="suggestion-name" onClick={() => onOpen(item)}>
-                      {item.name}
-                    </button>
-                    <p className="listing-meta">
-                      <span className="listing-kind">{next ? stepPhrase(next)[0].toUpperCase() + stepPhrase(next).slice(1) : "Open now"}</span> ·{" "}
-                      <Meta item={item} />
-                    </p>
-                  </div>
-                  <button className="btn btn-plain btn-small" onClick={() => onSave(item.id)}>
-                    <Icon name="bookmark" size={14} /> Save
-                  </button>
-                </div>
-              </article>
-            ))}
-            {readNudge && (
-              <article className="suggestion">
-                <p className="suggestion-why">
-                  <strong>Nothing from Read &amp; listen yet.</strong> A podcast on the bus counts, and it gives you something to
-                  talk about at interview.
-                </p>
-                <button className="text-button" onClick={onRead}>
-                  Find one in Read &amp; listen
-                </button>
-              </article>
-            )}
-          </section>
-        )}
-
         {plan.finished.length > 0 && (
           <section className="list-section" aria-labelledby="plan-finished">
             <header className="section-head">
@@ -453,7 +486,7 @@ export function YearPlan({
         {readDone.length > 0 && (
           <section className="list-section" aria-labelledby="plan-read">
             <header className="section-head">
-              <h2 id="plan-read">Read &amp; listened</h2>
+              <h2 id="plan-read">Read and listened</h2>
               <span>{readDone.length} so far</span>
             </header>
             {readDone.map((resource) => {
@@ -500,6 +533,41 @@ export function YearPlan({
             })}
           </section>
         )}
+      </div>
+      </div>
+      <aside className="plan-side">
+        {readingCard}
+        {tips.length > 0 && (
+          <section className="list-section" aria-labelledby="plan-suggest">
+            <header className="section-head">
+              <h2 id="plan-suggest">Ideas to round out your plan</h2>
+            </header>
+            {tips.length > 0 && <p className="plan-hint suggest-intro">{savedSummary(items)} A mix tells a better story than more of the same.</p>}
+            {tips.map(({ kind, missing, why, item, next }) => (
+              <article className="suggestion" key={kind}>
+                <p className="suggestion-why">
+                  <strong>{missing}</strong> {why}
+                </p>
+                <div className="suggestion-pick">
+                  <div>
+                    <button className="suggestion-name" onClick={() => onOpen(item)}>
+                      {item.name}
+                    </button>
+                    <p className="listing-meta">
+                      <span className="listing-kind">{next ? stepPhrase(next)[0].toUpperCase() + stepPhrase(next).slice(1) : "Open now"}</span> ·{" "}
+                      <Meta item={item} />
+                    </p>
+                  </div>
+                  <button className="btn btn-plain btn-small" onClick={() => onSave(item.id)}>
+                    <Icon name="bookmark" size={14} /> Save
+                  </button>
+                </div>
+              </article>
+            ))}
+          </section>
+        )}
+
+      </aside>
       </div>
     </div>
   );

@@ -121,7 +121,7 @@ The paper has one urgent voice: the friend's red pen. Anything that needs attent
 - Warm paper, white cards, near-black ink, and a few full-width tinted bands; no double rules.
 - Bricolage Grotesque for the masthead, headlines, titles and big dates; Public Sans for everything read.
 - Handwriting (Caveat) in pen red, for margin notes, countdowns and diagram jokes.
-- Chronological sections: This week, Later in <month>, each later month, Any time. Your year opens with "Next two weeks".
+- Chronological sections: This week, Later in <month>, each later month, Any time. My plan opens with "Next two weeks".
 - The data-driven year chart is the hero image; there are no photos.
 - Dark mode follows the device: charcoal paper, cream ink, toned-down highlighters.
 
@@ -143,7 +143,7 @@ Paper and ink, plus the stationery a student actually uses: a red pen and two hi
 - **Today** (`today`): the pale-yellow band behind today's listing.
 - **Wash** (`wash`): the search field, hover fills, the teacher box, topic tags.
 - **Muted** (`muted`): metadata, weekdays and months in the date column, chart labels.
-- **Body** (`body`): reading text inside sheets and Read & listen descriptions.
+- **Body** (`body`): reading text inside sheets and the book and podcast descriptions.
 - **Rule** and **Rule Strong** (`rule`, `rule-strong`): hairlines between listings; outlines on plain buttons and toggles.
 - **Bar** and **Dash** (`bar`, `dash`): the chart's other-month bars, and every dashed "last year" outline.
 
@@ -165,7 +165,7 @@ Every colour above is a token, redefined under `:root[data-theme="dark"]` (scree
 
 ### Hierarchy
 - **Headline** (700, clamp(30px, 3.2vw, 42px), 1.08): the data-driven lead on Browse.
-- **Page title** (800, clamp(34px, 5vw, 52px), 1.04): Your year, Read & listen, For teachers.
+- **Page title** (800, clamp(34px, 5vw, 52px), 1.04): Explore, My plan, For teachers.
 - **Section** (800, 22px): "This week", "Next two weeks", month names.
 - **Title** (700, 19px, 1.22): listing titles (18px on phones).
 - **Date** (700, 36px, 1): the big day number in the date column (32px on phones).
@@ -181,7 +181,7 @@ Every colour above is a token, redefined under `:root[data-theme="dark"]` (scree
 
 On desktop, Browse is a two-column paper: a sticky lead column (headline, standfirst, year chart) of 300–380px, and a reading column up to 720px holding search, the status tabs (Open now / Not open yet) with the filter switches, the kind filters, and the dated list. Below 900px the columns stack and the chart folds behind "See the year at a glance". Other pages are a single 860px column. Listings are a three-column grid: 60px date, flexible body, 36px save button. Rules separate listings; section headings sit 26px above their first rule.
 
-Below 760px the masthead loses its nav, a four-item bottom tab bar (Browse, Your year, Read & listen, Teachers) takes over, and Browse keeps only search and the two tabs in view: the switches and kinds fold behind one "Filters" button, which shows how many are on, a one-line summary and "Clear". Tap targets are at least 40px.
+Below 760px the masthead loses its nav and a four-item bottom tab bar (Home, Explore, My plan, Teachers) takes over. Explore keeps search and its tabs in view; the filter column becomes a sheet that slides up from one "Filters" button (which shows how many are on, next to a one-line summary and "Clear") and ends with "Show N results". The free strip and the reading row scroll sideways, one card and a bit at a time. Tap targets are at least 40px.
 
 ## Elevation & Depth
 
@@ -214,19 +214,22 @@ Mostly square: 6px on buttons and sheets, 4px on chips and date boxes, 8px on th
 
 ### Navigation
 - **Masthead:** bold grotesque wordmark, text nav with a 2px ink underline on the current page, the edition line ("Year 12 · 2026/27") in small caps above 1040px, a round 40px light/dark switch (moon in light, sun in dark) at the end, and one hairline beneath.
-- **Phone:** the bottom tab bar; the current item is ink, the rest muted, with a red count badge on Your year.
+- **Phone:** the bottom tab bar; the current item is ink, the rest muted, with a red count badge on My plan.
 
 ### Listing (signature)
 A white card: date column, bold title (a button that opens details), one meta line (kind word in ink · organiser · place · free/cost · time it takes · "your teacher signs you up" in blue), and a save button. A deadline in the next two weeks gets a pen note under the meta line ("closes in 5 days", "closes tomorrow!"). Today's listing gets a highlighter stripe down its left edge, a red pen circle round its date (stopping above the "happens"/"closes" word), a handwritten "today!" or "last day!", and its sign-up button inline. Last-year listings get a dashed date box; closed ones fade to 55%.
 
-### Your year rows
+### Explore (9 Dec 2026)
+One page for things to do and things to read. Tabs: Everything, Things to do, Books, Podcasts, Courses & websites. On the left a white filter card: Where (London, Online, Open to the whole UK, "More places soon"), When (Open now / Opening later), Cost, Kind, More; each option shows the count it would give. With nothing filtered the list opens with "Free and coming up soon" (three cards on the `--band` highlighter panel, "our pick, by date" in pen), then "For you" from the Get started interests (removable chips on `--teacher-soft`, or a Get started prompt), "For the weeks when nothing's on" (a book, a podcast and a site), "More to explore" by month with the diagram jokes, and an "Opening later" teaser. **Expected** cards (only last year's date known) have a dashed border, no fill, a faded title and the line "Expected · Last year it closed on 31 August. We'll update this when they announce 2027's dates."
+
+### My plan rows
 The same listing grid, with the next step written out in ink ("Apply by 30 Nov · then takes place 21 Jan") and a remove button. The list opens with "Next two weeks"; those rows carry pen notes ("tomorrow!", "in 14 days"). New or moved dates are a pen "new dates!" on the row, with one plain line at the top ("New dates for one thing you saved, marked in red pen below. Got it"). Two things on the same day get "same day as another one you saved".
 
-### Year chart (signature)
+### Year chart (not shown since 9 Dec 2026)
 Twelve months of real counts: solid bars for confirmed dates (the current month in ink, the others stone), dashed outlines for last year's dates. A handwritten "you are here" sits over the current month and "busiest last year" (or "summer schools usually land here") over last year's peak. A key explains solid versus dashed.
 
-### Read & listen
-Books, podcasts, free courses and websites grouped by type, two to four per type before "Show all". Each has a done switch; once done, a handwriting-style note field (Caveat on wash) asks for one thing that stuck.
+### Books and podcasts
+In Explore's reading tabs and the "weeks when nothing's on" row, books, podcasts, free courses and websites grouped by type. My plan has a "Reading list" card on the right (want-to-read items with a Done button, or two easy picks when empty) above "Ideas to round out your plan". Each has a done switch; once done, a handwriting-style note field (Caveat on wash) asks for one thing that stuck.
 
 ### Diagram jokes
 At most two per list, only on Open now with no filters: a small hand-drawn economics diagram with a one-line pen joke (supply and demand, opportunity cost).

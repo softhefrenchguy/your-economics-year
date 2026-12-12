@@ -93,8 +93,8 @@ export function PrivacyPage() {
       <h2>Counting visits</h2>
       <p>
         Two services count how the site is used: GoatCounter and Cloudflare Web Analytics. They tell us things like how
-        many people visited, from which country, which site sent them, and how many times each official link was
-        opened. Neither uses cookies and neither builds a profile of you. We see totals, not people.
+        many people visited, from which country, which site sent them, how many times each official link was
+        opened and how many times each question on the home page was answered (not what anyone picked). Neither uses cookies and neither builds a profile of you. We see totals, not people.
       </p>
 
       <h2>Hosting</h2>

@@ -293,7 +293,7 @@ export function Explore({
                   </div>
                   <div className="ex-strip-row">
                     {strip.map((item) => (
-                      <Listing key={item.id} item={item} today={today} saved={saved.includes(item.id)} onOpen={onOpen} onSave={onSave} />
+                      <Listing key={item.id} item={item} today={today} saved={saved.includes(item.id)} picture onOpen={onOpen} onSave={onSave} />
                     ))}
                   </div>
                 </section>

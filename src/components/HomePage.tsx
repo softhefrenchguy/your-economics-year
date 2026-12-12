@@ -1,20 +1,11 @@
 import type { Opportunity } from "../types/opportunity";
-import { inTab, listDate } from "../lib/display";
+import { inTab } from "../lib/display";
+import { nextCards } from "../lib/homeNext";
 import type { ViewId } from "../lib/links";
+import { HomeQuiz } from "./HomeQuiz";
 import { Icon } from "./Icon";
-import { Listing } from "./Listing";
+import { NextCard } from "./NextCard";
 import { PageLink } from "./PageLink";
-
-// The three open listings a student has to act on first: a real date, not last year's, from today on.
-export function closingSoonest(items: Opportunity[], today: string, count = 3): Opportunity[] {
-  return items
-    .filter((item) => inTab(item, "open"))
-    .map((item) => ({ item, at: listDate(item) }))
-    .filter(({ at }) => at && !at.lastYear && at.date >= today)
-    .sort((a, b) => a.at!.date.localeCompare(b.at!.date) || a.item.name.localeCompare(b.item.name))
-    .slice(0, count)
-    .map(({ item }) => item);
-}
 
 // The front door. Every number on it is counted from the listings, so it can't go out of date.
 export function HomePage({
@@ -34,7 +25,7 @@ export function HomePage({
 }) {
   const open = items.filter((item) => inTab(item, "open")).length;
   const free = items.filter((item) => item.costType === "free").length;
-  const soon = closingSoonest(items, today);
+  const soon = nextCards(items, today);
 
   return (
     <div className="home">
@@ -79,13 +70,15 @@ export function HomePage({
               See all {open} open now <Icon name="arrow" size={14} />
             </PageLink>
           </header>
-          <div className="home-list">
-            {soon.map((item) => (
-              <Listing key={item.id} item={item} today={today} saved={saved.includes(item.id)} onOpen={onOpen} onSave={onSave} />
+          <div className="next-cards">
+            {soon.map((card) => (
+              <NextCard key={card.item.id} card={card} saved={saved.includes(card.item.id)} onOpen={onOpen} onSave={onSave} />
             ))}
           </div>
         </section>
       )}
+
+      <HomeQuiz onGo={onGo} />
 
       <section className="home-section" id="how" aria-labelledby="how-title">
         <header className="home-head">

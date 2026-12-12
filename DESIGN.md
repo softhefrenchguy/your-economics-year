@@ -185,7 +185,9 @@ Below 760px the masthead loses its nav and a four-item bottom tab bar (Home, Exp
 
 ## Elevation & Depth
 
-Warm paper with white cards on it. Listings, books and podcasts, teacher items, stats and empty states are white cards (14–18px corners, a 1px `card-line` border, no shadow). A few whole areas sit on a full-width tint so the page is not all paper: "Coming up first" on the home page and the Opportunities intro column on the pale-yellow `band`, the teacher card on `teacher-soft`, the email box on `wash` running into the footer. No double rules anywhere; the masthead has one hairline. Only sheets and the toast cast a shadow, because they float.
+Warm paper with white cards on it. Listings, books and podcasts, teacher items, stats and empty states are white cards (14–18px corners, a 1px `card-line` border, no shadow). A few whole areas sit on a full-width tint so the page is not all paper: "Coming up first" on the home page and the Explore strips on the pale-yellow `band`, the teacher card on `teacher-soft`, the email box on `wash` running into the footer. No double rules anywhere; the masthead has one hairline. Only sheets and the toast cast a shadow, because they float.
+
+Drawings from our reels (`src/assets`) are small accents, always on a pale tint: one on each listing card on the home page and in an empty My plan (`NextCard.tsx`), across the top of an opened listing, on the "Free and coming up soon" cards in Explore, on the topics in Get started, and one in the question card (`HomeQuiz.tsx`). `src/lib/pictures.ts` decides which drawing a listing gets, so it looks the same everywhere. The long lists in Explore keep the date column and no drawings; Teachers, About, Privacy and Contact stay plain. Never use the reels' full-colour backgrounds on the site: the owner tried it and found it "much less serious".
 
 ### Shadow Vocabulary
 - **Sheet** (`box-shadow: 0 24px 60px rgb(22 32 47 / 0.28)`): details and About sheets.

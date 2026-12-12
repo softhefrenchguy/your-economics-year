@@ -3,8 +3,10 @@ import type { Opportunity } from "../types/opportunity";
 import { formatDate } from "../lib/opportunities";
 import { costLabel, dateWord, isRollingOpen, isTalk, kindWord, listDate, needsTeacher, officialAction, spokenDate, statusName, whenLabel } from "../lib/display";
 import { wrongDateLink } from "../lib/contact";
+import { pictureFor } from "../lib/pictures";
 import { Icon } from "./Icon";
 import { OfficialLink } from "./OfficialLink";
+import { Picture } from "./Picture";
 import { TeacherMessage } from "./TeacherMessage";
 import { CalendarAdd } from "./CalendarAdd";
 import { calendarDates } from "../lib/calendar";
@@ -61,6 +63,7 @@ export function OpportunityDialog({
     const root = document.documentElement;
     const previousRoot = root.style.overflow;
     element.showModal();
+    element.querySelector<HTMLButtonElement>(".sheet-close")?.focus();
     // Both, so the page behind can't scroll whichever of the two the browser scrolls.
     document.body.style.overflow = "hidden";
     root.style.overflow = "hidden";
@@ -116,6 +119,7 @@ export function OpportunityDialog({
         <button className="sheet-close" aria-label="Close details" onClick={onClose}>
           <Icon name="close" />
         </button>
+        <Picture id={pictureFor(item)} className="detail-pic" />
         <p className="detail-chips">
           <span className={`chip ${item.status === "open" ? "chip-accent" : ""}`}>{statusName[item.status]}</span>
           <span className="chip">{kindWord(item)}</span>

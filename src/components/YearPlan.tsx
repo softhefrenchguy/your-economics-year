@@ -20,7 +20,8 @@ import { resources, type Resource } from "../data/resources";
 import { forYouPicks, readSampler } from "../lib/explore";
 import { suggestListings, type StartChoices } from "../lib/start";
 import { Icon } from "./Icon";
-import { Listing } from "./Listing";
+import { NextCard } from "./NextCard";
+import { cardFor } from "../lib/homeNext";
 
 const resourceKind: Record<Resource["kind"], string> = { book: "Book", podcast: "Podcast", course: "Free course", website: "Website" };
 
@@ -237,7 +238,7 @@ export function YearPlan({
                   : "These are open now. Tap the bookmark to add one, or tell us what you're into and we'll pick for you."}
               </p>
               {starters.map((item) => (
-                <Listing key={item.id} item={item} today={today} saved={false} onOpen={onOpen} onSave={onSave} />
+                <NextCard key={item.id} card={cardFor(item, today)} saved={false} onOpen={onOpen} onSave={onSave} />
               ))}
               <button className="btn btn-ink" onClick={onBrowse}>
                 See everything in Explore <Icon name="arrow" size={15} />

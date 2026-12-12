@@ -3,7 +3,9 @@ import type { Opportunity } from "../types/opportunity";
 import type { Section } from "../lib/display";
 import { closingSoon, costInline, dateWord, dayParts, expectedLine, kindWord, listDate, needsTeacher, officialAction, placeLabel, shortProvider, spokenDate, todayNote, whoTag } from "../lib/display";
 import { formatDate } from "../lib/opportunities";
+import { pictureFor } from "../lib/pictures";
 import { Icon } from "./Icon";
+import { Picture } from "./Picture";
 import { OfficialLink } from "./OfficialLink";
 
 // One dated listing: big bold date on the left, then the title and one meta line that starts
@@ -15,6 +17,7 @@ export function Listing({
   today,
   saved,
   isNew = false,
+  picture = false,
   dateOverride,
   onOpen,
   onSave,
@@ -23,6 +26,8 @@ export function Listing({
   today: string;
   saved: boolean;
   isNew?: boolean;
+  // The short row at the top of Explore shows a drawing too; the long lists are scanned by date.
+  picture?: boolean;
   // The timeline passes the specific date and label it is listing this item under.
   dateOverride?: { date: string; label: string; lastYear: boolean };
   onOpen: (item: Opportunity) => void;
@@ -47,6 +52,7 @@ export function Listing({
   const expected = dateOverride ? null : expectedLine(item);
   return (
     <article className={`listing ${note ? "is-today" : ""} ${at?.lastYear ? "is-last-year" : ""} ${expected ? "is-expected" : ""} ${item.status === "closed" ? "is-closed" : ""}`}>
+      {picture && <Picture id={pictureFor(item)} />}
       <div className="listing-date" aria-hidden="true">
         {parts ? (
           <>

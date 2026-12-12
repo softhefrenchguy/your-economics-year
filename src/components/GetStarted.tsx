@@ -6,12 +6,15 @@ import { interests, interestScore, matchHeading, suggestListings, suggestReads, 
 import { Icon } from "./Icon";
 import { Listing } from "./Listing";
 import { PageLink } from "./PageLink";
+import { Picture } from "./Picture";
+import type { PictureId } from "../lib/pictures";
 
 const schools: { id: School; label: string }[] = [
   { id: "state", label: "State school or college" },
   { id: "private", label: "Private school" },
   { id: "unsaid", label: "I'd rather not say" },
 ];
+const interestPicture: Record<InterestId, PictureId> = { money: "coin", policy: "budget", business: "shop", world: "globe", data: "robot" };
 const kindWord = { book: "Book", podcast: "Podcast", course: "Free course", website: "Website" } as const;
 const steps = ["About you", "Save two things", "Something to read", "You're set"];
 
@@ -77,11 +80,16 @@ export function GetStarted({
         <section>
           <h1>What are you into?</h1>
           <p className="start-sub">Pick as many as you like. We'll use it to choose what to show you first.</p>
-          <div className="start-chips" role="group" aria-label="What you're into">
+          <div className="start-topics" role="group" aria-label="What you're into">
             {interests.map((interest) => (
               <button key={interest.id} aria-pressed={choices.interests.includes(interest.id)} onClick={() => toggleInterest(interest.id)}>
-                {choices.interests.includes(interest.id) && <Icon name="check" size={15} />}
-                {interest.label}
+                <Picture id={interestPicture[interest.id]} />
+                <span className="start-topic-name">{interest.label}</span>
+                {choices.interests.includes(interest.id) && (
+                  <span className="start-tick">
+                    <Icon name="check" size={14} />
+                  </span>
+                )}
               </button>
             ))}
           </div>

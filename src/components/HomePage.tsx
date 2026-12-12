@@ -44,8 +44,8 @@ export function HomePage({
           What can you <mark className="hl">actually do</mark> for economics in Year 12?
         </h1>
         <p className="hero-sub">
-          Here's the list. Talks, competitions and programmes in London, online or open to the whole UK, sorted by date, each with a
-          link to the official page. It's free and you don't need an account.
+          Talks, competitions and programmes in London, online or open to the whole UK, sorted by date. It's free and you
+          don't need an account.
         </p>
         <div className="hero-actions">
           <PageLink to="start" onGo={onGo} className="btn btn-ink btn-big">
@@ -95,17 +95,17 @@ export function HomePage({
           <li>
             <span className="step-n">1</span>
             <h3>Pick something</h3>
-            <p>Everything is sorted by date. You can see what it costs and who's allowed to apply before you click.</p>
+            <p>See the date, the cost and who can apply before you click.</p>
           </li>
           <li>
             <span className="step-n">2</span>
             <h3>Save it</h3>
-            <p>Tap the bookmark and it goes into My plan. You can add the dates to your calendar from there.</p>
+            <p>Tap the bookmark and it goes into My plan.</p>
           </li>
           <li>
             <span className="step-n">3</span>
             <h3>Apply on the official page</h3>
-            <p>We link you straight to whoever runs it. We also show when we last checked their page, because dates change.</p>
+            <p>We link you straight to whoever runs it.</p>
           </li>
         </ol>
       </section>
@@ -114,8 +114,7 @@ export function HomePage({
         <div className="home-card">
           <h2>Are you a teacher?</h2>
           <p>
-            A few competitions only take entries from schools. The teachers' page shows which ones, and gives you
-            a one-page list to print each term.
+            See which competitions need a school to enter, and print a one-page list for your students.
           </p>
           <p className="card-links">
             <PageLink to="teachers" onGo={onGo}>

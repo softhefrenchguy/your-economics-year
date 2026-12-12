@@ -367,7 +367,6 @@ mark { color: inherit; background: none; }
 .teacher-pitch { font-size: 15px; }
 .status-pill { flex: none; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--rule-strong); }
 .status-pill.status-open { color: var(--paper); background: var(--ink); box-shadow: none; }
-.teacher-caption { margin-top: 28px; color: var(--muted); font-size: 14px; max-width: 70ch; }
 
 .source, .source-note { display: flex; gap: 10px; color: var(--muted); font-size: 14px; }
 .source svg, .source-note svg { flex: none; margin-top: 3px; }
@@ -420,7 +419,6 @@ mark { color: inherit; background: none; }
 .dates dd { margin: 2px 0 0; font-family: var(--display); font-weight: 700; font-size: 18px; }
 .last-cycle { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; outline: 1.5px dashed var(--dash); outline-offset: -1.5px; }
 .last-cycle .dates div { border-top: 1px dashed var(--dash); }
-.topics { margin-top: 4px; color: var(--muted); font-size: 13px; }
 
 /* ---------- Deadline email sign-up ---------- */
 .alerts { display: flex; flex-direction: column; gap: 10px; max-width: 1180px; margin: 64px auto 0; padding: 44px var(--gutter) 40px; background: var(--wash); box-shadow: 0 0 0 100vmax var(--wash); clip-path: inset(0 -100vmax); }

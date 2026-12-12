@@ -49,9 +49,7 @@ export function AlertsSignup() {
         )}
       </form>
       <p className="alerts-note">
-        We keep your email address and nothing else. It is stored by Buttondown, the service that sends the email.
-        You'll get one email asking you to confirm. We don't track what you open or click, we don't pass your
-        address on, and every email has an unsubscribe link. <a href={pagePath("privacy")}>Privacy in full</a>.
+        We only keep your email address, and you can unsubscribe any time. <a href={pagePath("privacy")}>Privacy</a>
       </p>
     </section>
   );

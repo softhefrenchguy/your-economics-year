@@ -171,9 +171,9 @@ export function YearPlan({
     <section className="plan-card" aria-labelledby="plan-reading">
       <h2 id="plan-reading">Reading list</h2>
       {toRead.length ? (
-        <p>Books and podcasts you want to get to. Tick them off as you go.</p>
+        <p>Tick them off as you go.</p>
       ) : (
-        <p>Nothing on it yet. For the weeks when nothing's on, here are two easy ways in.</p>
+        <p>Nothing on it yet. Here are two easy ways in.</p>
       )}
       <ul className="plan-reads">
         {(toRead.length ? toRead : readSampler(resources).slice(0, 2)).map((item) => {
@@ -279,8 +279,7 @@ export function YearPlan({
     <div className="page myplan">
       <h1 className="page-title">My plan</h1>
       <p className="page-intro">
-        Everything you've saved, in the order you need to act. It stays on this device: no account, and nothing is sent
-        anywhere.
+        Everything you've saved, in the order you need to act. It stays on this device.
       </p>
       <div className="plan-grid">
       <div className="plan-main">
@@ -298,8 +297,7 @@ export function YearPlan({
             <Icon name="calendar" size={16} /> Put my dates in my calendar ({dates.length === 1 ? "1 date" : `${dates.length} dates`})
           </summary>
           <p className="plan-hint">
-            Some things have more than one date, like a deadline and the day itself, so each one is listed. Tap your calendar
-            to add it.
+            Tap your calendar to add a date.
           </p>
           <CalendarAdd entries={dates} showItem />
           {dates.length > 1 && (
@@ -444,8 +442,7 @@ export function YearPlan({
               <span>{plan.done.length} so far</span>
             </header>
             <p className="plan-hint">
-              Jot down what you learned, made or argued, while you still remember. A line or two is plenty. It's what
-              you'll want when you write your UCAS personal statement or prepare for an interview.
+              Jot down a line or two about what you learned. You'll want it for your personal statement.
             </p>
             {plan.done.map((item) => {
               const entry = progress[item.id];

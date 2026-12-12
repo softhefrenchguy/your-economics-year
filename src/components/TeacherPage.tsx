@@ -11,7 +11,7 @@ function whatsNeeded(item: Opportunity): string {
       return `Register your school by ${formatDate(item.applicationDeadline, true)}.`;
     if (item.status === "watchlist")
       return item.previousCycle
-        ? `Not open yet — last cycle's teacher registration opened around ${item.previousCycle.applicationsOpen ? formatDate(item.previousCycle.applicationsOpen) : "the start of the school year"}. Not confirmed for 2026–27.`
+        ? `Not open yet. Last year teacher registration opened around ${item.previousCycle.applicationsOpen ? formatDate(item.previousCycle.applicationsOpen) : "the start of the school year"}. This year's date isn't confirmed.`
         : "Not open for entries yet.";
     return "Register your school when applications open.";
   }
@@ -20,7 +20,7 @@ function whatsNeeded(item: Opportunity): string {
 
 function costLine(item: Opportunity): string {
   if (item.costType === "free") return "Free to take part.";
-  if (item.costType === "unknown") return item.financialSupport ?? "Cost isn't listed on the official page — confirm before committing.";
+  if (item.costType === "unknown") return item.financialSupport ?? "Cost isn't listed on the official page, so check before you commit.";
   // A fee that varies (by school type, say) has no single costAmount; its note says it in full.
   if (item.costAmount == null && item.financialSupport) return item.financialSupport;
   return `${costLabel(item)} to take part.`;
@@ -52,8 +52,7 @@ function TeacherItem({ item }: { item: Opportunity }) {
           <strong>Official source: </strong>
           <OfficialLink item={item}>{new URL(item.officialUrl).hostname.replace("www.", "")}</OfficialLink>
           <br />
-          Checked {formatDate(item.sourceLastChecked, true)} — verify current details there before committing your
-          department's time.
+          Checked {formatDate(item.sourceLastChecked, true)}
         </p>
       </div>
     </article>
@@ -75,16 +74,14 @@ export function TeacherPage({
     <section className="page teacher-page" aria-labelledby="teacher-title">
       <h1 className="page-title" id="teacher-title">For teachers: five minutes for something a student wants to do</h1>
       <p className="page-intro">
-        A student has likely pointed you here. This page collects every opportunity on this site that a student
-        can't act on alone — because it needs your department to nominate or register the school, or because it's a
-        booking only a staff member can make. Everything else on the site, a student can pursue independently.
+        Students can't enter these on their own. They need your department to sign up or book. Everything else on the
+        site, a student can do without you.
       </p>
       <div className="term-box">
         <div>
           <h2>A termly list to print or email</h2>
           <p>
-            Everything with a date in the term on one page: what it is, when, the cost and who signs up. Opens your print
-            window. Choose “Save as PDF” to get a file to email to students or pin up.
+            One page with every date in the term: what it is, the cost and who signs up. You can save it as a PDF.
           </p>
         </div>
         <div className="term-buttons">
@@ -97,10 +94,9 @@ export function TeacherPage({
       </div>
       {nominated.length > 0 && (
         <div className="teacher-group">
-          <h3 className="teacher-group-title">Entered competitively through your school</h3>
+          <h3 className="teacher-group-title">Your school enters students for these</h3>
           <p className="teacher-group-note">
-            These have a selection or registration process run by the provider, not by the student. Some have
-            application windows that are currently closed for new entrants — that's shown below.
+            The organiser runs the selection. Some aren't open yet.
           </p>
           <div className="teacher-item-grid">
             {nominated.map((item) => (
@@ -111,10 +107,9 @@ export function TeacherPage({
       )}
       {direct.length > 0 && (
         <div className="teacher-group">
-          <h3 className="teacher-group-title">You can arrange these directly, no selection process</h3>
+          <h3 className="teacher-group-title">You can book these directly</h3>
           <p className="teacher-group-note">
-            No competitive entry — just a booking or registration your department makes when it suits your
-            timetable.
+            There's no selection, so pick a time that suits your timetable.
           </p>
           <div className="teacher-item-grid">
             {direct.map((item) => (
@@ -123,11 +118,6 @@ export function TeacherPage({
           </div>
         </div>
       )}
-      <p className="teacher-caption">
-        This is an independent directory, not affiliated with any provider listed here. Each item
-        links to its own official page — that page, not this one, is the source of truth on current dates and
-        eligibility.
-      </p>
     </section>
   );
 }

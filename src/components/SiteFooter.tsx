@@ -1,11 +1,10 @@
-import { formatDate } from "../lib/opportunities";
 import { contactLink, SOCIALS, wrongDateLink } from "../lib/contact";
 import type { ViewId } from "../lib/links";
 import { PageLink } from "./PageLink";
 
 // The foot of every page: where everything is, who runs it, and the two things that are always true
-// (statuses come from today's date; the official page has the final word).
-export function SiteFooter({ today, onGo }: { today: string; onGo: (view: ViewId) => void }) {
+// (listings show when they were last checked; the official page has the final word).
+export function SiteFooter({ onGo }: { onGo: (view: ViewId) => void }) {
   return (
     <footer className="site-footer">
       <div className="footer-top">
@@ -38,8 +37,7 @@ export function SiteFooter({ today, onGo }: { today: string; onGo: (view: ViewId
       </div>
       <div className="footer-bottom">
         <p>
-          What's open now and what's opening later is worked out live from today's date ({formatDate(today, true)}). Each
-          listing shows when it was last checked against its official page, which always has the final word.
+          Every listing shows when we last checked it. Dates can change, so always go by the official page.
         </p>
         <p>Not affiliated with any organiser listed here.</p>
       </div>

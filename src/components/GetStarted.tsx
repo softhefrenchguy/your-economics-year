@@ -86,7 +86,7 @@ export function GetStarted({
             ))}
           </div>
           <h2>What kind of school are you at?</h2>
-          <p className="start-sub">Some programmes are only for state-school students, so this stops us showing you ones you can't do.</p>
+          <p className="start-sub">Some programmes are only for state schools, so we won't show you ones you can't do.</p>
           <div className="start-chips" role="group" aria-label="Your school">
             {schools.map((school) => (
               <button key={school.label} aria-pressed={choices.school === school.id} onClick={() => onChoices({ ...choices, school: school.id })}>
@@ -95,7 +95,7 @@ export function GetStarted({
               </button>
             ))}
           </div>
-          <p className="start-note">Your answers stay on this device. We never see them.</p>
+          <p className="start-note">Your answers stay on this device.</p>
         </section>
       )}
 
@@ -106,7 +106,7 @@ export function GetStarted({
             {matched.length === 0 && choices.interests.length > 0
               ? "Nothing open right now matches what you picked, so here's what's coming up first. "
               : "Everything here is open now. "}
-            Tap the bookmark on two of them. You can open any of them to read more first.
+            Tap the bookmark on two of them.
           </p>
           <p className="start-count" role="status">
             {savedHere} of 2 saved
@@ -134,8 +134,7 @@ export function GetStarted({
         <section>
           <h1>Pick something to read or listen to</h1>
           <p className="start-sub">
-            These are the easiest ways in. Add one to your list for the weeks when nothing's on. Books are worth asking
-            your school or local library for.
+            These are the easiest ways in. Add one to your list for the weeks when nothing's on.
           </p>
           <p className="start-count" role="status">
             {wantedHere} on your list
@@ -168,8 +167,8 @@ export function GetStarted({
           <h1>You're set</h1>
           <p className="start-sub">
             {saved.length > 0 || wanted.length > 0
-              ? "Here's what you've got so far. It's all in My plan: what you saved, in date order, and your reading list."
-              : "You haven't saved anything yet, and that's fine. Have a look around and bookmark things as you go."}
+              ? "It's all in My plan, in date order."
+              : "Nothing saved yet, and that's fine. Bookmark things as you go."}
           </p>
           <dl className="stats start-stats">
             <div>
@@ -189,7 +188,6 @@ export function GetStarted({
               Explore everything
             </PageLink>
           </div>
-          <p className="start-note">Want deadlines by email? Sign up at the bottom of this page for the weekly email.</p>
         </section>
       )}
 

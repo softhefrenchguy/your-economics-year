@@ -246,11 +246,10 @@ export function OpportunityDialog({
           <span>
             Official page:{" "}
             <OfficialLink item={item}>{new URL(item.officialUrl).hostname.replace("www.", "")}</OfficialLink>
-            , last checked {formatDate(item.sourceLastChecked, true)}. That page has the final word; this site just helps you find it.{" "}
-            <a href={wrongDateLink(item)}>Something wrong here? Tell us.</a>
+            , checked {formatDate(item.sourceLastChecked, true)}. Always go by that page.{" "}
+            <a href={wrongDateLink(item)}>Something wrong? Tell us.</a>
           </span>
         </p>
-        <p className="topics">Topics: {item.topics.join(", ")}</p>
       </div>
     </dialog>
   );

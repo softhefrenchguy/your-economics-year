@@ -149,8 +149,7 @@ export function Explore({
       <div className="ex-head">
         <h1 className="page-title">Explore</h1>
         <p className="page-intro">
-          Talks, competitions, courses, books and podcasts for Year 12 economics, in date order. Each one links to its
-          official page.
+          Talks, competitions, courses, books and podcasts for Year 12 economics, in date order.
         </p>
         {fresh.size > 0 && !filtersOn && doing && (
           <button className="fresh-note pen ex-fresh" onClick={showNew}>
@@ -247,7 +246,7 @@ export function Explore({
                 {placeOptions.map((place) =>
                   check(placeOn(place.id), place.label, countWith({ places: [place.id] }), () => togglePlace(place.id)),
                 )}
-                <p className="ex-note">More places soon. We're adding regions one at a time.</p>
+                <p className="ex-note">More places soon.</p>
               </fieldset>
               <fieldset>
                 <legend>When</legend>
@@ -337,8 +336,7 @@ export function Explore({
                   ) : (
                     <div className="ex-ask">
                       <p>
-                        <strong>Want the ones that fit you first?</strong> Tell us what you're into. It takes half a minute and
-                        stays on this device.
+                        <strong>Want the ones that fit you first?</strong> Tell us what you're into.
                       </p>
                       <PageLink to="start" onGo={onGo} className="btn btn-ink">
                         Get started <Icon name="arrow" size={15} />

@@ -36,16 +36,9 @@ export function AboutPage({ onGo, onInstall }: { onGo: Go; onInstall: (() => voi
         <PageLink to="browse" onGo={onGo}>
           Explore
         </PageLink>{" "}
-        and tap the bookmark. It goes into My plan in the order you need to act, and you can put the dates in your
-        calendar from there. If your teacher has to sign you up, the listing gives you a message to send them. Your
-        saves stay on this device, so there's no account.
+        and tap the bookmark. It goes into My plan, and you can put the dates in your calendar from there. If your
+        teacher has to sign you up, the listing gives you a message to send them.
       </p>
-      {alertsEnabled() && (
-        <p>
-          Want deadlines by email? We send one email a week with what's closing soon. Sign up at the bottom of any page.
-          That's the only email we send.
-        </p>
-      )}
 
       <h2>Teachers</h2>
       <p>
@@ -170,7 +163,7 @@ export function ContactPage({ onGo }: { onGo: Go }) {
         </section>
         <section className="home-card">
           <h2>Know something we've missed?</h2>
-          <p>If there's an economics talk, competition or programme for Year 12s that isn't here, send us the official link.</p>
+          <p>If it's economics and open to Year 12s, send us the official link.</p>
           <a className="btn btn-plain" href={`${contactLink()}?subject=${encodeURIComponent("Something to add")}`}>
             <Icon name="mail" size={16} /> Suggest a listing
           </a>
@@ -178,12 +171,11 @@ export function ContactPage({ onGo }: { onGo: Go }) {
         <section className="home-card">
           <h2>Teachers and organisers</h2>
           <p>
-            Use the same address if you want to use the site with a class, or to change how your event is listed.
-            The{" "}
+            Want to use the site with a class, or change how your event is listed? Email us. The{" "}
             <PageLink to="teachers" onGo={onGo}>
               teachers' page
             </PageLink>{" "}
-            has the termly list.
+            has a list you can print.
           </p>
         </section>
         <section className="home-card">

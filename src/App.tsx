@@ -331,7 +331,7 @@ export default function App() {
 
         <AlertsSignup />
 
-        <SiteFooter today={today} onGo={go} />
+        <SiteFooter onGo={go} />
       </main>
 
       <nav className="tabbar" aria-label="Main">

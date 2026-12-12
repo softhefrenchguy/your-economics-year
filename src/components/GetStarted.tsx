@@ -189,7 +189,7 @@ export function GetStarted({
               Explore everything
             </PageLink>
           </div>
-          <p className="start-note">Want deadlines by email? Sign up at the bottom of this page for the weekly email. It starts soon.</p>
+          <p className="start-note">Want deadlines by email? Sign up at the bottom of this page for the weekly email.</p>
         </section>
       )}
 

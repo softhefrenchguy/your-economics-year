@@ -42,7 +42,7 @@ export function AboutPage({ onGo, onInstall }: { onGo: Go; onInstall: (() => voi
       </p>
       {alertsEnabled() && (
         <p>
-          Want deadlines by email? We're getting a weekly email ready, with what's closing soon. Sign up at the bottom of any page and you'll get it once it starts.
+          Want deadlines by email? We send one email a week with what's closing soon. Sign up at the bottom of any page.
           That's the only email we send.
         </p>
       )}
@@ -116,7 +116,7 @@ export function PrivacyPage() {
           <p>
             If you sign up, we keep your email address and nothing else: no name, school or year group. It is stored by
             Buttondown, the service that sends the email, and used for one thing, which is sending you one email a
-            week once it starts. We don't track which emails you open or what you click, and we never pass your address on or send
+            week. We don't track which emails you open or what you click, and we never pass your address on or send
             anything sponsored to it. Every email has an unsubscribe link. To have your address deleted completely,
             email us.
           </p>
@@ -146,7 +146,7 @@ export function PrivacyPage() {
         </a>
         .
       </p>
-      <p className="doc-updated">Last updated 9 December 2026.</p>
+      <p className="doc-updated">Last updated 12 December 2026.</p>
     </article>
   );
 }

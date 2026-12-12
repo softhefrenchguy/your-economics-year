@@ -25,7 +25,7 @@ export function AlertsSignup() {
   return (
     <section className="alerts" aria-labelledby="alerts-title" ref={section}>
       <h2 id="alerts-title">Deadlines by email</h2>
-      <p>A free weekly email with what closes in the next two weeks and what has just opened. We're getting it ready now, and you'll get the first one once it starts.</p>
+      <p>A free weekly email with what closes in the next two weeks and what has just opened.</p>
       <form action={alertsAction()} method="post" onSubmit={countAlertSignup}>
         <label htmlFor="alerts-email">Your email address</label>
         <div className="alerts-row">
@@ -38,12 +38,12 @@ export function AlertsSignup() {
         {back === "sent" && (
           <p className="alerts-done" role="status">
             <strong>Nearly there: check your inbox.</strong> We've sent you one email. Click the link in it to confirm,
-            and you'll get the weekly email once it starts. Nothing there? Look in spam or junk.
+            and you'll get the next weekly email. Nothing there? Look in spam or junk.
           </p>
         )}
         {back === "confirmed" && (
           <p className="alerts-done" role="status">
-            <strong>You're in.</strong> Once the weekly email starts, you'll get one a week with what's closing soon and what has just opened.
+            <strong>You're in.</strong> You'll get one email a week with what's closing soon and what has just opened.
             Every email has an unsubscribe link.
           </p>
         )}

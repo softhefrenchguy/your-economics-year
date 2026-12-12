@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FAF7F0" />
     <meta name="color-scheme" content="light dark" />
+    <script id="strip-email">
+      // Buttondown adds ?email_address=... to the address when it sends someone back after signing up
+      // (see src/lib/alerts.ts). This takes it out and loads the page again, before either counter at
+      // the bottom of this file exists, so no email address is ever counted. Keep it first in <head>.
+      (function () {
+        var dirty = /(?:[?&#]|%3F|%26|%23)email(?:_address)?(?:=|%3D)[^&#]*/gi;
+        var here = location.search + location.hash;
+        if (here.replace(dirty, "") === here) return;
+        // Clean the address first, so it isn't passed on as the next page's referrer either. Then a
+        // fresh load, not reload(): a reload puts the old scroll position back and hides the message.
+        var clean = location.pathname + location.search.replace(dirty, "").replace(/^&/, "?");
+        history.replaceState(null, "", clean);
+        window.stop();
+        location.replace(clean);
+      })();
+    </script>
     <script>
       // Light or dark before the page draws, so it never flashes the wrong one. Same rule as
       // src/lib/theme.ts: light, unless dark was chosen with the switch.

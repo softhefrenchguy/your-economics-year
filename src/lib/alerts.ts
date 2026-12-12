@@ -21,6 +21,8 @@ export const countAlertSignup = () => countEvent("alerts/signup", "Deadline emai
 // After the form is sent, Buttondown sends the person back here: <site>/?alerts=sent once the address
 // is in (they still have to confirm by email), and <site>/?alerts=confirmed after they click the link
 // in that email. Both addresses are set in Buttondown under Settings > Subscribing > Redirects.
+// Buttondown adds "?email_address=<address>" to the end of both, which is personal and also breaks the
+// "sent" / "confirmed" value. The first script in index.html strips it before this code or the counters run.
 export type AlertsReturn = "sent" | "confirmed";
 const RETURN_PARAM = "alerts";
 

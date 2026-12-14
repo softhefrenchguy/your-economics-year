@@ -1652,7 +1652,7 @@ export const opportunities: Opportunity[] = [
     costAmount: 35,
     costCurrency: "USD",
     financialSupport:
-      "US$35 entry fee for schools outside the US, paid by card when you submit. If you can't pay by card or need a fee waiver, email competitions@thehuea.org instead of submitting the form.",
+      "US$35 entry fee for schools outside the US, paid by card when you submit. If you can't pay by card, email competitions@thehuea.org instead of submitting the form. Fee waiver requests closed on 4 December 2026.",
     applicationsOpen: "2026-10-26",
     applicationDeadline: "2027-01-05",
     status: "open",
@@ -1665,7 +1665,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "A tightly argued 1,500-word essay on a live economic question is exactly the kind of independent thinking you'll do at university, and the prompts are global, so you can use evidence from the UK or anywhere else.",
     officialUrl: "https://www.thehuea.org/competitions/hieec",
-    sourceLastChecked: "2026-12-06",
+    sourceLastChecked: "2026-12-14",
     dateConfidence: "confirmed",
   }),
 

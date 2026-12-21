@@ -2389,7 +2389,7 @@ export const opportunities: Opportunity[] = [
       "Applications are open now. BDO's own page doesn't show a closing date, but its advert on the jobs site Higherin says 14 January 2027 and that it may close earlier.",
     eligibilitySummary: "Year 12 and 13 students from state schools who meet BDO's social mobility criteria.",
     eligibilityDetails:
-      "You need to be predicted three A-levels at grade C or above, have grade 4 in GCSE Maths and English, and have the right to work in the UK. The criteria are mostly about what the main earner at home does for work. If you're not sure you qualify, BDO says to apply anyway. There's also a Manchester one on 13 and 14 April.",
+      "Apply soon. BDO's own page doesn't show a closing date, but its advert on the jobs site Higherin says 14 January 2027, and that it may close earlier. You need to be predicted three A-levels at grade C or above, have grade 4 in GCSE Maths and English, and have the right to work in the UK. The criteria are mostly about what the main earner at home does for work. If you're not sure you qualify, BDO says to apply anyway. There's also a Manchester one on 13 and 14 April.",
     description:
       "Two days at the accountancy firm BDO in London, on 31 March and 1 April. You try some of the work, hear from people who do the job, and find out about their apprenticeships and graduate jobs.",
     whyRelevant:

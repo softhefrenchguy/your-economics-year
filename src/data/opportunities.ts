@@ -56,7 +56,7 @@ function entry(id: string, fields: Partial<Opportunity>): Opportunity {
 
 export const opportunities: Opportunity[] = [
   entry("lse-pathways-banking-finance", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "18 months, alongside school",
     name: "Pathways to Banking and Finance",
@@ -125,7 +125,7 @@ export const opportunities: Opportunity[] = [
   entry("dauphine-preuni-economics-management", {
     addedOn: "2026-09-16",
     timeNeeded: "3 days",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     costAmount: 275,
     name: "Dauphine-PSL Pre-Uni Camp — Economics & Management",
     provider: "Dauphine-PSL London",
@@ -156,7 +156,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("yse-launch", {
-    sourceLastChecked: "2026-12-06",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "several weeks, in a team",
     name: "LAUNCH",
@@ -172,9 +172,9 @@ export const opportunities: Opportunity[] = [
     status: "open",
     recurring: true,
     expectedWindow: "Sign-ups for the 2027 competition are open now; no deadline is published yet.",
-    eligibilitySummary: "UK Year 12 students working in teams of 2–5.",
+    eligibilitySummary: "Year 12 students, entering as a team.",
     eligibilityDetails:
-      "Open to UK Year 12 students who form teams of two to five. No school nomination is required to register a team.",
+      "Open to Year 12 students, who register as a team through the sign-up form. The page doesn't currently say how big a team can be.",
     description:
       "Teams develop a social enterprise responding to a London borough challenge, create a professional business plan and brand, and can pitch to judges in a Dragon's Den-style final.",
     whyRelevant:
@@ -184,7 +184,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("fcdo-next-generation-economics", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "a few evenings",
     name: "FCDO Next Generation Economics Competition",
@@ -225,7 +225,7 @@ export const opportunities: Opportunity[] = [
   entry("cambridge-economics-challenge", {
     addedOn: "2026-09-16",
     timeNeeded: "a 75-minute paper",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     eventEnd: "2027-06-22",
     eventStart: "2027-06-01",
     applicationDeadline: "2027-05-31",
@@ -269,7 +269,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("oxford-econsoc-essay", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "a few weeks of writing",
     name: "Oxford Economics Society Sixth Form Essay Competition",
@@ -301,7 +301,7 @@ export const opportunities: Opportunity[] = [
   entry("lsesu-economics-essay", {
     addedOn: "2026-09-16",
     timeNeeded: "a few weeks of writing",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     name: "LSESU Economics Society Annual Essay Competition",
     provider: "LSESU Economics Society",
     type: "Essay competition",
@@ -397,12 +397,12 @@ export const opportunities: Opportunity[] = [
     officialUrl: "https://iea.org.uk/the-budget-challenge/",
     requiresSchoolNomination: true,
     requiresTeacher: true,
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     dateConfidence: "confirmed",
   }),
 
   entry("soas-y12-outreach-summer-school", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "5 days",
     name: "SOAS Year 12 Outreach Summer School — Thriving Futures",
@@ -436,7 +436,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("ucl-management-summer-school", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "a week",
     name: "UCL School of Management Non-Residential Summer School",
@@ -470,7 +470,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("christs-cambridge-summer-school", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     name: "Experience Christ's Summer School",
     provider: "Christ's College, University of Cambridge",
@@ -502,7 +502,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("royal-holloway-economics-work-experience", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     name: "Work Experience @RHULECON",
     provider: "Royal Holloway Department of Economics",
@@ -527,7 +527,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("royal-holloway-data-bootcamp", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "a week",
     name: "Economics Data Boot Camp",
@@ -554,7 +554,7 @@ export const opportunities: Opportunity[] = [
   entry("royal-holloway-economics-ai", {
     addedOn: "2026-09-16",
     timeNeeded: "a day",
-    sourceLastChecked: "2026-12-06",
+    sourceLastChecked: "2026-12-21",
     name: "Economics of AI Insight Day",
     provider: "Royal Holloway Department of Economics",
     type: "Taster / event",
@@ -578,7 +578,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("aon-discover-finance-city-edition", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "3 days",
     name: "Aon Work Insight Programme",
@@ -753,7 +753,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("young-enterprise-company-programme", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "12 weeks to a school year",
     name: "Company Programme",
@@ -790,7 +790,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("bristol-discover-economics-taster", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "1 hour, in school",
     name: "Discover Economics in-school taster session",
@@ -848,13 +848,13 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "Genuine independent research experience, and Economics A-level counts as a relevant subject: a strong, concrete example for a personal statement.",
     officialUrl: "https://www.stem.org.uk/stem-research-placements-for-students",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     wideningParticipation: true,
     dateConfidence: "confirmed",
   }),
 
   entry("young-economist-of-the-year", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "a few evenings",
     name: "Young Economist of the Year",
@@ -968,7 +968,7 @@ export const opportunities: Opportunity[] = [
   }),
 
   entry("kings-entrepreneurship-essay-competition", {
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     addedOn: "2026-09-16",
     timeNeeded: "a few weeks of writing",
     name: "King's Entrepreneurship Lab Essay Competition",
@@ -1003,7 +1003,7 @@ export const opportunities: Opportunity[] = [
   entry("sidgwick-prize-economics", {
     addedOn: "2026-09-16",
     timeNeeded: "a few weeks of writing",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     applicationDeadline: "2027-06-30",
     applicationsOpen: "2026-09-19",
     name: "The Sidgwick Prize — Economics",
@@ -1025,7 +1025,7 @@ export const opportunities: Opportunity[] = [
       applicationsOpen: "2025-10-01",
       applicationDeadline: "2026-06-30",
       notes:
-        "£12 standard entry fee (£20 for late entries, accepted until 15 July 2026), one fee per essay, up to 2,000 words in one of eight disciplines including Economics. Every entry receives written feedback from academic specialists, including University of Cambridge faculty. Discipline winners get £100 plus 75% off a summer course; the overall winner gets £100 and a fully-funded place on a residential course.",
+        "£12 standard entry fee (£20 for late entries, accepted until 15 July 2027), one fee per essay, up to 2,000 words in one of eight disciplines including Economics. Every entry receives written feedback from academic specialists, including University of Cambridge faculty. Discipline winners get £100 plus 75% off a summer course; the overall winner gets £100 and a fully-funded place on a residential course.",
     },
     eligibilitySummary: "Any student aged 13–18 on the submission date, from any country.",
     description:
@@ -1330,7 +1330,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "Finishing K+ can get you up to a two-grade reduced offer for most King's courses and a £1,000 bursary if you enrol, and the pathway covers economics, politics and social policy.",
     officialUrl: "https://www.kcl.ac.uk/study/social-mobility/projects/prospective-students/k-plus",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     wideningParticipation: true,
     dateConfidence: "confirmed",
     featured: true,
@@ -1361,7 +1361,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "A mentor and real work experience in banking, finance or economics, plus university application support, from Year 12 onwards and completely free.",
     officialUrl: "https://www.socialmobility.org.uk/student",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     wideningParticipation: true,
     dateConfidence: "confirmed",
     featured: true,
@@ -1397,7 +1397,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "A Cambridge college essay prize judged by economists. It's a strong thing to write about in a personal statement, and the questions are a good way to read beyond the A-level syllabus.",
     officialUrl: "https://www.fitz.cam.ac.uk/fitzwilliam-college-essay-competitions-2027",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     dateConfidence: "confirmed",
   }),
 
@@ -1432,7 +1432,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "One of the best-known essay prizes for sixth-formers. Economics admissions tutors recognise it, and the questions push you to argue rather than describe.",
     officialUrl: "https://www.johnlockeinstitute.com/essay-competition",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     dateConfidence: "previous-cycle",
   }),
 
@@ -1469,7 +1469,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "A free week studying economics at a top university, which some partner universities recognise with contextual or guaranteed alternative offers.",
     officialUrl: "https://summerschools.suttontrust.com/",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     wideningParticipation: true,
     dateConfidence: "confirmed",
   }),
@@ -1553,7 +1553,7 @@ export const opportunities: Opportunity[] = [
   }),
   entry("lse-centre-for-macroeconomics-money-the-inside-story", {
     eventTime: "6pm to 7.15pm",
-    venue: "LSE campus; the room is sent to ticket holders",
+    venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-11-15",
     timeNeeded: "1–2 hours",
     name: "Money: the inside story",
@@ -1570,9 +1570,9 @@ export const opportunities: Opportunity[] = [
     yearGroups: [
       "Year 12"
     ],
-    location: "London",
-    deliveryMode: "in-person",
-    ukWide: false,
+    location: "London (LSE campus) / Online",
+    deliveryMode: "hybrid",
+    ukWide: true,
     minAge: null,
     maxAge: null,
     costType: "free",
@@ -1581,13 +1581,13 @@ export const opportunities: Opportunity[] = [
     eventEnd: "2027-01-21",
     status: "open",
     recurring: false,
-    eligibilitySummary: "Open to the public; tickets requested online",
+    eligibilitySummary: "Open to the public: in-person tickets requested online, or watch online.",
     eligibilityDetails:
-      "Request one ticket through the online form, which opens at 12 noon on Monday 14 December 2026 and stays open until they've all gone. This event is in person only.",
+      "Tickets are open now. To attend in person, request one ticket through the online form, which stays open until they've all gone. You can also register to watch online.",
     description: "A public talk at LSE where Rupal Patel and Jack Leslie, both economic advisers at the Bank of England, discuss their book 'Money: The Inside Story'. They'll cover how money works, what causes inflation, and what happens inside the Bank of England during a banking crisis, chaired by LSE Professor Ricardo Reis.",
     whyRelevant: "This talk offers a chance to hear directly from Bank of England economists about how inflation and monetary policy work in practice, giving real-world insight into topics you'll encounter in A-level Economics, delivered by practitioners rather than just textbooks.",
     officialUrl: "https://www.lse.ac.uk/events/money-1",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     requiresTeacher: false,
     requiresSchoolNomination: false,
     wideningParticipation: false,
@@ -1625,11 +1625,11 @@ export const opportunities: Opportunity[] = [
     recurring: false,
     eligibilitySummary: "Open to the public: in-person tickets requested online, or watch online.",
     eligibilityDetails:
-      "To attend in person, request one ticket through the online form, which opens at 12 noon on Monday 14 December 2026 and stays open until they've all gone. Registration to watch online opens the same day.",
+      "Tickets are open now. To attend in person, request one ticket through the online form, which stays open until they've all gone. You can also register to watch online.",
     description: "A free public lecture and panel discussion at LSE marking the legacy of Nobel Laureate economist Sir Arthur Lewis. The evening opens with a short lecture from St Lucia's Foreign Minister, followed by a panel of LSE economists and development academics discussing Lewis's contributions and their relevance to development economics today.",
     whyRelevant: "This is a chance to hear leading academics discuss development economics — a key area of the subject — and see how historical economic theory connects to today's policy debates, whether you attend in person or watch online.",
     officialUrl: "https://www.lse.ac.uk/events/development-theory",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     requiresTeacher: false,
     requiresSchoolNomination: false,
     wideningParticipation: false,
@@ -1668,7 +1668,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "A tightly argued 1,500-word essay on a live economic question is exactly the kind of independent thinking you'll do at university, and the prompts are global, so you can use evidence from the UK or anywhere else.",
     officialUrl: "https://www.thehuea.org/competitions/hieec",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     dateConfidence: "confirmed",
   }),
 
@@ -1699,7 +1699,7 @@ export const opportunities: Opportunity[] = [
     teacherPitch:
       "Free for every UK school and almost no admin: register once and your students get on-demand webinars that build on A-level content, plus an optional research component and mentoring for keen students.",
     officialUrl: "https://ercouncil.org/the-ercs-econ-club/",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     requiresTeacher: true,
     dateConfidence: "confirmed",
   }),
@@ -1732,7 +1732,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "Ideas behave very differently from ordinary goods: anyone can use one without using it up. This lecture shows what that means for markets, using one of the biggest economic arguments around AI right now.",
     officialUrl: "https://www.gresham.ac.uk/whats-on/romantic-copyright",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     dateConfidence: "confirmed",
   }),
 
@@ -1767,7 +1767,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "A taste of how economics is studied with data at one of London's top universities, at no cost to you.",
     officialUrl: "https://summerschools.suttontrust.com/course/imperial-college-london/economics-finance-and-data-science/",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     wideningParticipation: true,
     dateConfidence: "confirmed",
   }),
@@ -1801,7 +1801,7 @@ export const opportunities: Opportunity[] = [
     whyRelevant:
       "The titles read like Cambridge supervision questions, so it's good practice at arguing both sides with theory and evidence, even if you don't place.",
     officialUrl: "https://marshallsoc.org/marshall-society-essay-competition-2026/",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     dateConfidence: "previous-cycle",
   }),
   // ---- Added 17 Nov 2026 from a manual source search; every fact checked on the official page that day. ----
@@ -1809,7 +1809,7 @@ export const opportunities: Opportunity[] = [
   entry("ucl-masterclass-history-politics-economics", {
     eventTime: "4pm to 5pm",
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "an hour",
     name: "UCL Masterclass: History, Politics and Economics",
     provider: "UCL",
@@ -1840,7 +1840,7 @@ export const opportunities: Opportunity[] = [
 
   entry("seo-london-empower", {
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "18 months, alongside school",
     name: "SEO Empower",
     provider: "SEO London",
@@ -1870,7 +1870,7 @@ export const opportunities: Opportunity[] = [
 
   entry("british-economics-olympiad", {
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "an hour for the first round",
     name: "British Economics Olympiad",
     provider: "Rochester Independent College",
@@ -1900,7 +1900,7 @@ export const opportunities: Opportunity[] = [
 
   entry("warwick-future-economist-essay", {
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "a few weeks of writing",
     name: "Warwick Future Economist Essay Competition",
     provider: "University of Warwick",
@@ -1965,7 +1965,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "Martin Lewis in conversation: to understand the causes of things, and then do something about them",
     provider: "LSE Department of Government",
@@ -1986,7 +1986,7 @@ export const opportunities: Opportunity[] = [
     recurring: false,
     eligibilitySummary: "Open to the public: in-person tickets by ballot, or watch online.",
     eligibilityDetails:
-      "To attend in person, request one ticket through the online ballot, which opens at 10am on Tuesday 5 January 2027 and stays open until at least 10am on Wednesday 6 January. The event is also streamed online, and registration to watch opens on Monday 21 December 2026.",
+      "To attend in person, request one ticket through the online ballot, which opens at 10am on Tuesday 5 January 2027 and stays open until at least 10am on Wednesday 6 January. You don't need the ballot to watch online: registration for that is open now.",
     description:
       "LSE alumnus Martin Lewis, the consumer champion and financial-education campaigner, talks with LSE President Larry Kramer about turning understanding into action: making complex financial advice accessible, campaigning for change, and the role of the social sciences in tackling the problems society faces.",
     whyRelevant:
@@ -1999,7 +1999,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "On the politics of desire and the economics of the other",
     provider: "LSE Department of Management",
@@ -2033,7 +2033,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-11-17",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "Cooperatives in the twenty-first century",
     provider: "LSE Department of Economics",
@@ -2066,7 +2066,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "Alumni Theatre, Chen Kin Ku Building, LSE, or online",
     addedOn: "2026-12-06",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "The international trade order and its discontents",
     provider: "LSE Department of Economic History",
@@ -2098,7 +2098,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders",
     addedOn: "2026-12-06",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "Just economics: a better deal for people and planet",
     provider: "LSE Economics of Environment and Energy Programme and STICERD",
@@ -2131,7 +2131,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-12-06",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "Is AI the death of behavioural science?",
     provider: "LSE Department of Psychological and Behavioural Science",
@@ -2164,7 +2164,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-12-06",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "Purpose-driven business and the impact economy",
     provider: "LSE Marshall Institute",
@@ -2197,7 +2197,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-12-06",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "The Stamp Lecture: Hélène Rey",
     provider: "London School of Economics and Political Science",
@@ -2230,7 +2230,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-12-06",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "Is wellbeing the central issue for public policy and social science?",
     provider: "London School of Economics and Political Science",
@@ -2259,11 +2259,45 @@ export const opportunities: Opportunity[] = [
     officialUrl: "https://www.lse.ac.uk/events/well-being-public-policy",
     dateConfidence: "confirmed",
   }),
+
+  entry("lse-climate-risk-banks", {
+    eventTime: "6.30pm to 8pm",
+    venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
+    addedOn: "2026-12-21",
+    sourceLastChecked: "2026-12-21",
+    timeNeeded: "1–2 hours",
+    name: "Climate risk in bank financial statements: practice and policy",
+    provider: "London School of Economics and Political Science",
+    type: "Taster / event",
+    subjects: ["Economics", "Finance"],
+    topics: ["Economics", "Banking", "Finance"],
+    yearGroups: ["Year 12"],
+    location: "London (LSE campus) / Online",
+    deliveryMode: "hybrid",
+    ukWide: true,
+    minAge: null,
+    maxAge: null,
+    costType: "free",
+    applicationsOpen: "2027-02-08",
+    eventStart: "2027-03-25",
+    eventEnd: "2027-03-25",
+    status: "open",
+    recurring: false,
+    eligibilitySummary: "Open to the public: in-person tickets requested online, or watch online.",
+    eligibilityDetails:
+      "To attend in person, request one ticket through the online form, which opens at 12 noon on Monday 8 February 2027. Registration to watch online opens on Wednesday 13 January 2027.",
+    description:
+      "Banks lend to companies and households, so climate risks to those borrowers are risks to the bank too. A panel looks at how banks measure those risks and report them in their accounts, and how central banks' expectations are changing. One of the speakers, Morgan Despres, spent 18 years in French central banking.",
+    whyRelevant:
+      "Links to financial stability and bank regulation. It's quite technical, so it suits you best if you already like finance.",
+    officialUrl: "https://www.lse.ac.uk/events/climate-risk-banks",
+    dateConfidence: "confirmed",
+  }),
   entry("lse-horse-power-pre-industrial-england", {
     eventTime: "6.30pm to 8pm",
     venue: "Old Theatre, Old Building, LSE, or online",
     addedOn: "2026-12-06",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "Horse power: the economic development of pre-industrial England",
     provider: "LSE Department of Economic History",
@@ -2295,7 +2329,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6pm to 7.15pm",
     venue: "LSE campus; check the official page for the room",
     addedOn: "2026-12-14",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "Macro: the economic models that shape our world",
     provider: "LSE Centre For Macroeconomics",
@@ -2326,7 +2360,7 @@ export const opportunities: Opportunity[] = [
     eventTime: "6.30pm to 8pm",
     venue: "LSE campus; the room is sent to ticket holders, or online on LSE Live",
     addedOn: "2026-12-14",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     timeNeeded: "1–2 hours",
     name: "Trade world",
     provider: "LSE Centre for Economic Performance",
@@ -2357,7 +2391,7 @@ export const opportunities: Opportunity[] = [
   }),
   entry("oxford-uniq", {
     addedOn: "2026-12-06",
-    sourceLastChecked: "2026-12-14",
+    sourceLastChecked: "2026-12-21",
     name: "UNIQ (Economics and Management, or PPE)",
     provider: "University of Oxford",
     type: "University programme",
